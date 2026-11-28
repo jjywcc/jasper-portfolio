@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Write a letter to Jasper — Artificial Intelligence, web design and games at Saint Francis University, Hong Kong.">
+  <meta name="theme-color" content="#050608">
+  <title>Let’s talk — Jasper</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/experience.css?v=content-atlas-final2">
+  <link rel="stylesheet" href="assets/cosmos-upgrade.css?v=v9">
+  <style>
+    body { background: #050608; color: #f4f0e8; }
+    .letter-stage {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 40px 24px 96px;
+      text-align: center;
+    }
+    .letter-stage h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      margin: 10px 0 12px;
+      color: #f4f0e8;
+    }
+    .letter-sub {
+      color: rgba(244, 240, 232, 0.72);
+      font-size: 15px;
+      max-width: 500px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+    .envelope-wrap {
+      position: relative;
+      width: min(560px, 94vw);
+      margin: 0 auto;
+      perspective: 1400px;
+      min-height: 360px;
+      transition: min-height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .envelope-wrap.is-open {
+      min-height: 620px;
+    }
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      background: linear-gradient(155deg, #12151e 0%, #090b10 100%);
+      border: 1px solid rgba(201, 174, 126, 0.38);
+      border-radius: 16px;
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.72);
+      overflow: visible;
+      margin-top: 20px;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+    }
+    .envelope-wrap.is-open .envelope-body {
+      transform: translateY(250px);
+    }
+    /* Envelope diagonal fold lines */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .envelope-pocket::before,
+    .envelope-pocket::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      width: 52%;
+      height: 100%;
+      background: linear-gradient(180deg, rgba(20, 24, 34, 0.85), rgba(9, 11, 16, 0.98));
+      border-top: 1px solid rgba(201, 174, 126, 0.22);
+    }
+    .envelope-pocket::before {
+      left: 0;
+      clip-path: polygon(0 0, 100% 62%, 100% 100%, 0 100%);
+    }
+    .envelope-pocket::after {
+      right: 0;
+      clip-path: polygon(100% 0, 0 62%, 0 100%, 100% 100%);
+    }
+    .envelope-address {
+      position: absolute;
+      bottom: 28px;
+      left: 0;
+      right: 0;
+      z-index: 4;
+      pointer-events: none;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(201, 174, 126, 0.78);
+    }
+    /* 3D Animated Top Flap */
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 185px;
+      background: linear-gradient(180deg, #181c28 0%, #0e1118 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-top: 1px solid rgba(201, 174, 126, 0.45);
+      transform-origin: top center;
+      transform: rotateX(0deg);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 5;
+      backface-visibility: hidden;
+    }
+    .envelope-wrap.is-open .envelope-flap {
+      transform: rotateX(-178deg);
+      z-index: 1;
+    }
+    /* Interactive Champagne-Gold Wax Seal Button */
+    #waxSealBtn {
+      position: absolute;
+      top: 146px;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 240, 205, 0.55);
+      background: radial-gradient(circle at 32% 30%, #ebd29d 0%, #c6a464 52%, #8e6d38 100%);
+      color: #1c1408;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 30px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), 0 0 0 8px rgba(201, 174, 126, 0.14);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease, box-shadow 0.3s ease;
+    }
+    #waxSealBtn:hover {
+      transform: translate(-50%, -50%) scale(1.09);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.68), 0 0 0 14px rgba(201, 174, 126, 0.24);
+    }
+    .envelope-wrap.is-open #waxSealBtn {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.4) rotate(35deg);
+      pointer-events: none;
+    }
+    .seal-hint {
+      margin-top: 18px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(201, 174, 126, 0.85);
+      transition: opacity 0.4s ease;
+    }
+    .envelope-wrap.is-open + .seal-hint {
+      opacity: 0;
+      pointer-events: none;
+    }
+    /* Sliding Luxury Cream Stationery Letter */
+    .stationery-letter {
+      position: absolute;
+      left: 5%;
+      right: 5%;
+      top: 18px;
+      z-index: 2;
+      background: linear-gradient(180deg, #faf6ee 0%, #f1eadc 100%);
+      color: #181a20;
+      border-radius: 12px;
+      padding: 28px 30px 24px;
+      text-align: left;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(180, 152, 102, 0.45);
+      opacity: 0;
+      transform: translateY(60px) scale(0.95);
+      pointer-events: none;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, opacity 0.55s ease 0.18s;
+    }
+    .envelope-wrap.is-open .stationery-letter {
+      opacity: 1;
+      transform: translateY(-255px) scale(1);
+      pointer-events: auto;
+      z-index: 9;
+    }
+    .letter-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(24, 26, 32, 0.12);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6b5a3c;
+    }
+    .letter-field {
+      margin-bottom: 14px;
+    }
+    .letter-field label {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #646873;
+      margin-bottom: 5px;
+    }
+    .letter-field input,
+    .letter-field textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(24, 26, 32, 0.16);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: Inter, sans-serif;
+      font-size: 14px;
+      color: #16181e;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .letter-field input:focus,
+    .letter-field textarea:focus {
+      border-color: #a98648;
+    }
+    .letter-field textarea {
+      min-height: 118px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .topic-chips button {
+      background: rgba(169, 134, 72, 0.12);
+      border: 1px solid rgba(169, 134, 72, 0.35);
+      color: #5b4828;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+    .topic-chips button:hover,
+    .topic-chips button.is-active {
+      background: #181a20;
+      color: #f4f0e8;
+      border-color: #181a20;
+    }
+    .letter-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(24, 26, 32, 0.12);
+    }
+    #foldLetterBtn {
+      background: transparent;
+      border: 1px solid rgba(24, 26, 32, 0.22);
+      color: #464952;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    #sendEmailBtn {
+      background: #11131a;
+      color: #f4e6c6;
+      border: 1px solid #c9ae7e;
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+    }
+    #sendEmailBtn:hover {
+      background: #c9ae7e;
+      color: #090b10;
+      transform: translateY(-1px);
+    }
+    #letterStatus {
+      margin-top: 10px;
+      font-size: 12.5px;
+      color: #2b6e4f;
+      min-height: 18px;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="Jasper home">J<span class="brand-dot">.</span><span class="brand-name">JASPER<br><small>PERSONAL COLLECTION</small></span></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#collection">Collection</a>
+      <a href="projects.html">Projects</a>
+      <a class="contact-link" href="contact.html" aria-current="page">Let’s talk</a>
+    </nav>
+  </header>
+
+  <main id="main" class="letter-stage">
+    <a class="back-link" href="index.html">Back to the collection</a>
+    <p class="eyebrow">NEW PEOPLE · NEW IDEAS</p>
+    <h1>Write a <em>letter.</em></h1>
+    <p class="letter-sub">Break the wax seal to open the stationery, compose your note right here, and send it straight to my inbox.</p>
+
+    <div id="envelopeWrap" class="envelope-wrap">
+      <div class="envelope-body">
+        <div class="envelope-flap" aria-hidden="true"></div>
+        <button type="button" id="waxSealBtn" aria-expanded="false" aria-label="Break the wax seal and open the letter">J</button>
+
+        <form id="letterForm" class="stationery-letter" novalidate>
+          <div class="letter-meta">
+            <span>TO · JASPER (HONG KONG)</span>
+            <span>a15034071711@gmail.com</span>
+          </div>
+
+          <div class="letter-field">
+            <label for="letterName">Your Name</label>
+            <input id="letterName" type="text" placeholder="e.g. Prof. Chan / Alex" autocomplete="name">
+          </div>
+
+          <div class="letter-field">
+            <label for="letterSubject">Topic</label>
+            <div class="topic-chips" role="group" aria-label="Quick topic suggestions">
+              <button type="button" data-topic="Portfolio Feedback">Portfolio Feedback</button>
+              <button type="button" data-topic="Project Collaboration">Project Collaboration</button>
+              <button type="button" data-topic="Unity Game Idea">Unity Game Idea</button>
+              <button type="button" data-topic="Just Saying Hello">Saying Hello</button>
+            </div>
+            <input id="letterSubject" type="text" value="Portfolio Feedback" placeholder="What would you like to talk about?">
+          </div>
+
+          <div class="letter-field">
+            <label for="letterMessage">Your Message</label>
+            <textarea id="letterMessage" placeholder="Dear Jasper,&#10;&#10;I just explored your interactive 3D portfolio and wanted to share..."></textarea>
+          </div>
+
+          <div class="letter-footer">
+            <button type="button" id="foldLetterBtn">Close envelope</button>
+            <button type="submit" id="sendEmailBtn">Send Email →</button>
+          </div>
+          <div id="letterStatus" role="status" aria-live="polite"></div>
+        </form>
+
+        <div class="envelope-pocket" aria-hidden="true"></div>
+        <div class="envelope-address">AIR MAIL · SAINT FRANCIS UNIVERSITY · HONG KONG</div>
+      </div>
+    </div>
+    <p class="seal-hint">Click the gold wax seal to open</p>
+  </main>
+
+  <footer class="site-footer">
+    <span>Made with curiosity, in Hong Kong.</span>
+    <nav aria-label="Footer navigation">
+      <a href="about.html">About</a>
+      <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
+      <a href="skills.html">Skills</a>
+      <a href="sitemap.html">Site map</a>
+    </nav>
+    <small>A student coursework portfolio. Some experience and achievements are illustrative.</small>
+  </footer>
+
+  <script>
+    const wrap = document.getElementById('envelopeWrap');
+    const sealBtn = document.getElementById('waxSealBtn');
+    const foldBtn = document.getElementById('foldLetterBtn');
+    const form = document.getElementById('letterForm');
+    const nameEl = document.getElementById('letterName');
+    const subjEl = document.getElementById('letterSubject');
+    const msgEl = document.getElementById('letterMessage');
+    const statusEl = document.getElementById('letterStatus');
+
+    sealBtn.addEventListener('click', () => {
+      wrap.classList.add('is-open');
+      sealBtn.setAttribute('aria-expanded', 'true');
+      setTimeout(() => nameEl.focus(), 420);
+    });
+
+    foldBtn.addEventListener('click', () => {
+      wrap.classList.remove('is-open');
+      sealBtn.setAttribute('aria-expanded', 'false');
+      statusEl.textContent = '';
+    });
+
+    document.querySelectorAll('.topic-chips button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.topic-chips button').forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        subjEl.value = btn.dataset.topic;
+      });
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const sender = nameEl.value.trim() || 'A visitor';
+      const subject = subjEl.value.trim() || 'Hello from your portfolio';
+      const bodyText = msgEl.value.trim() || 'Dear Jasper,\n\nI just visited your 3D portfolio and would love to connect!';
+      const fullBody = `${bodyText}\n\n— ${sender}`;
+      const mailto = `mailto:a15034071711@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(fullBody)}`;
+      statusEl.textContent = 'Letter sealed & opening your email app with your message pre-filled ✓';
+      window.location.href = mailto;
+    });
+  </script>
+</body>
+</html>

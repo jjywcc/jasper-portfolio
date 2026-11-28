@@ -1,0 +1,35 @@
+{
+  "tool": "built-in image_gen",
+  "images": [
+    {
+      "id": "about",
+      "prompt": "Generate one landscape 3:2 portfolio gallery image. A quiet creative student workspace overlooking Hong Kong at blue hour, open sketchbook of abstract website layouts, small game controller, warm desk lamp, cinematic editorial photograph, no people, no legible text. Restrained colors, rich tactile detail, professional composition, no typography, no watermark. The image must fill the frame.",
+      "path": "assets/gallery/about.png"
+    },
+    {
+      "id": "experience",
+      "prompt": "Generate one landscape 3:2 portfolio gallery image. Close-up of a young volunteer's hands helping an elderly person's hands plant a small green plant at a community table, warm humane natural light, cinematic documentary photograph, no faces, no legible text. Restrained colors, rich tactile detail, professional composition, no typography, no watermark. The image must fill the frame.",
+      "path": "assets/gallery/experience.png"
+    },
+    {
+      "id": "education",
+      "prompt": "Generate one landscape 3:2 portfolio gallery image. University artificial intelligence study desk, handwritten mathematical diagrams, laptop with abstract neural network visualization, pencil and statistics notes, moody warm light against dark blue surroundings, cinematic photograph, no legible text. Restrained colors, rich tactile detail, professional composition, no typography, no watermark. The image must fill the frame.",
+      "path": "assets/gallery/education.png"
+    },
+    {
+      "id": "skills",
+      "prompt": "Generate one landscape 3:2 portfolio gallery image. Beautiful intricate luminous neural network and algorithm pathways suspended above a dark glass surface, subtle gold and blue nodes, thoughtful sophisticated scientific visualization, dimensional cinematic artwork, no text. Restrained colors, rich tactile detail, professional composition, no typography, no watermark. The image must fill the frame.",
+      "path": "assets/gallery/skills.png"
+    },
+    {
+      "id": "projects",
+      "prompt": "Generate one landscape 3:2 portfolio gallery image. Two small adventurers exploring a lush mysterious forest with floating stone platforms and an ancient illuminated doorway, charming refined 3D game concept art, deep green and warm amber, cinematic composition, no text. Restrained colors, rich tactile detail, professional composition, no typography, no watermark. The image must fill the frame.",
+      "path": "assets/gallery/projects.png"
+    },
+    {
+      "id": "awards",
+      "prompt": "Generate one landscape 3:2 portfolio gallery image. Modest student achievement still life, small elegant bronze medal beside geometry notebook and business case chart papers, warm side lighting and dark navy background, realistic editorial photograph, no logos, no readable text. Restrained colors, rich tactile detail, professional composition, no typography, no watermark. The image must fill the frame.",
+      "path": "assets/gallery/awards.png"
+    }
+  ]
+}
