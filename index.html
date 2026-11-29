@@ -457,10 +457,10 @@ try{
  const dxTurn=spatial.tx-spatial.x,dyTurn=spatial.ty-spatial.y;
  const turnDist=Math.hypot(dxTurn,dyTurn);
  const motion=clamp(turnDist*.85,0,1);
- const turnT=turnMotion?clamp((now-turnMotion.born)/2600,0,1):0;
- const arcPeak=turnMotion?Math.pow(Math.sin(turnT*Math.PI),.72):clamp(Math.pow(Math.sin(clamp(turnDist/1.35,0,1)*Math.PI),.75)*1.12,0,1);
- const goalMorph=clamp(Math.max(arcPeak,drag?.moved?clamp(turnDist*1.25,.25,1):0),0,1);
- morphLevel+=(goalMorph-morphLevel)*(reduced.matches?1:(goalMorph>morphLevel?.16:.085));
+ const turnT=turnMotion?clamp((now-turnMotion.born)/1950,0,1):0;
+ const arcPeak=turnMotion?Math.sin(turnT*Math.PI):clamp(Math.sin(clamp(turnDist/1.35,0,1)*Math.PI)*1.05,0,1);
+ const goalMorph=clamp(Math.max(arcPeak,drag?.moved?clamp(turnDist*1.1,.18,.88):0),0,1);
+ morphLevel+=(goalMorph-morphLevel)*(reduced.matches?1:(goalMorph>morphLevel?.18:.10));
  if(portraitMorph){
   const chapterTints=[[1.0,.60,.20],[.46,.78,1.0],[.28,.90,.68],[.78,.58,1.0],[1.0,.52,.18],[1.0,.78,.30]];
   const tgtCol=chapterTints[selected]||chapterTints[0];
@@ -478,7 +478,7 @@ try{
  analysisNet.visible=revealed;analysisNet.scale.setScalar(mobile?.82:1);analysisNet.quaternion.copy(orbitQ).multiply(new T.Quaternion().setFromEuler(new T.Euler(.20,.26,-.10)));orbitGroup.updateMatrixWorld(true);updateWeb();stars.rotation.z=.04;renderer.render(scene,camera);
  objects.forEach((o,i)=>{const point=o.localToWorld(new T.Vector3(0,.70,0));point.project(camera);const x=(point.x+1)/2*width,y=(1-point.y)/2*height,b=cardLabels[i],onScreen=false&&revealed&&point.z<1&&x>40&&x<width-40&&y>130&&y<height-210;b.style.left=x+'px';b.style.top=y+'px';b.style.opacity=onScreen?'1':'0';b.style.visibility=onScreen?'visible':'hidden';b.classList.toggle('is-selected',i===spatial.index);});updateSpatialHUD();
  }
- function tick(now){const dt=Math.min(now-last||16,45);last=now;const smoothing=reduced.matches?1:1-Math.exp(-dt/480);if(turnMotion){const t=clamp((now-turnMotion.born)/(reduced.matches?1:2600),0,1),q=t*t*t*(t*(t*6-15)+10);spatial.x=T.MathUtils.lerp(turnMotion.x,turnMotion.tx,q);spatial.y=T.MathUtils.lerp(turnMotion.y,turnMotion.ty,q)+Math.sin(t*Math.PI)*.055*Math.sin(turnMotion.tx-turnMotion.x);if(t>=1)turnMotion=null;}else{spatial.x+=(spatial.tx-spatial.x)*smoothing;spatial.y+=(spatial.ty-spatial.y)*smoothing;}if(Math.abs(spatial.tx-spatial.x)<.0003)spatial.x=spatial.tx;if(Math.abs(spatial.ty-spatial.y)<.0003)spatial.y=spatial.ty;draw(now);const running=!!turnMotion||morphHold||morphLevel>.008||(revealed&&now-revealStart<1300)||Math.abs(spatial.tx-spatial.x)>.0001||Math.abs(spatial.ty-spatial.y)>.0001||spatial.hold>0||hoverBoost.some((v,i)=>Math.abs(v-(hoveredObj===i?1:0))>.01);if(running&&!chapterOpen)raf=requestAnimationFrame(tick);else{raf=0;last=0;}}
+ function tick(now){const dt=Math.min(now-last||16,45);last=now;const smoothing=reduced.matches?1:1-Math.exp(-dt/380);if(turnMotion){const t=clamp((now-turnMotion.born)/(reduced.matches?1:1950),0,1),q=t*t*t*(t*(t*6-15)+10);spatial.x=T.MathUtils.lerp(turnMotion.x,turnMotion.tx,q);spatial.y=T.MathUtils.lerp(turnMotion.y,turnMotion.ty,q)+Math.sin(t*Math.PI)*.045*Math.sin(turnMotion.tx-turnMotion.x);if(t>=1)turnMotion=null;}else{spatial.x+=(spatial.tx-spatial.x)*smoothing;spatial.y+=(spatial.ty-spatial.y)*smoothing;}if(Math.abs(spatial.tx-spatial.x)<.0003)spatial.x=spatial.tx;if(Math.abs(spatial.ty-spatial.y)<.0003)spatial.y=spatial.ty;draw(now);const running=!!turnMotion||morphHold||morphLevel>.008||(revealed&&now-revealStart<1300)||Math.abs(spatial.tx-spatial.x)>.0001||Math.abs(spatial.ty-spatial.y)>.0001||spatial.hold>0||hoverBoost.some((v,i)=>Math.abs(v-(hoveredObj===i?1:0))>.01);if(running&&!chapterOpen)raf=requestAnimationFrame(tick);else{raf=0;last=0;}}
  requestDraw=()=>{if(!raf)raf=requestAnimationFrame(tick);};
  function resize(){width=stage.clientWidth;height=stage.clientHeight;if(!width||!height)return;renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();requestDraw();}
  new ResizeObserver(resize).observe(stage);resize();window.addEventListener('orientationchange',()=>setTimeout(resize,220));
@@ -486,7 +486,7 @@ try{
  const portraitMorph={uMorph:{value:0},uTime:{value:0},uMouse:{value:new T.Vector2()},uTurnDir:{value:new T.Vector2()},uCoreColor:{value:new T.Color(1.0,.56,.16)}};
  const loader=new GLTFLoader();loadPortrait=()=>{if(portraitRequested)return;portraitRequested=true;const mobileAsset=true;loader.load('assets/jasper-mobile-stream.glb',async gltf=>{const head=gltf.scene;const box=new T.Box3().setFromObject(head),center=box.getCenter(new T.Vector3()),size=box.getSize(new T.Vector3());head.position.sub(center);const holder=new T.Group();holder.add(head);holder.scale.setScalar(maxHeadHeight/size.y);portrait.add(holder);
   createApprovedMiniature=()=>{const mini=holder.clone(true);mini.traverse(o=>{if(o.isMesh){o.userData.sharedGeometry=true;o.material=Array.isArray(o.material)?o.material.map(m=>m.clone()):o.material.clone();}});return mini;};
-  // Real Face -> Slow Layer-by-Layer Dissolve into Particle & Extended-Line Sculpture -> Reconstruct Back to Face!
+  // Luxury Editorial Turn Reconstruction: Clean Porcelain-Silver Fresnel + Silky Meridian Scan + Tangential Orbital Ribbons & Fine Micro-Stardust!
   const attachLiquidMorphShader=(m,isSkin)=>{
    m.onBeforeCompile=shader=>{
     shader.uniforms.uMorph=portraitMorph.uMorph;
@@ -503,49 +503,33 @@ try{
     shader.fragmentShader=`uniform float uMorph;uniform float uTime;uniform vec2 uTurnDir;uniform vec3 uCoreColor;varying float vPortraitFadeY;varying vec3 vScanPos;varying vec3 vScanNorm;varying vec3 vScanView;\n`+shader.fragmentShader
      .replace('#include <dithering_fragment>',`
       float mF = smoothstep(0.0, 1.0, uMorph);
-      if(mF > 0.015){
-       // Layered vertical-slice + fine organic dissolve so solid face cleanly becomes the particle & line model mid-turn!
-       float angleX = atan(vScanPos.x, vScanPos.z);
-       float sliceWave = 0.5 + 0.5 * sin(angleX * 28.0 + vScanPos.y * 4.5);
-       float dirBias = clamp((vScanPos.x * (uTurnDir.x >= 0.0 ? 1.0 : -1.0)) * 0.45 + 0.5, 0.0, 1.0);
-       float grain = fract(sin(dot(floor(vScanPos.xy * 65.0), vec2(12.9898, 78.233))) * 43758.5453);
-       float dissolveMap = sliceWave * 0.42 + dirBias * 0.30 + grain * 0.28;
-       float cut = smoothstep(0.06, 0.86, mF) * 1.05;
-       if(dissolveMap < cut) discard;
-       // Luminous pearl-amber reconstruction frontier glowing right where lines/particles rebuild the face!
-       float edge = 1.0 - smoothstep(0.0, 0.16, dissolveMap - cut);
-       float fres = pow(clamp(1.0 - abs(dot(normalize(vScanNorm), normalize(vScanView))), 0.0, 1.0), 2.2);
-       vec3 frontierCol = mix(vec3(1.0, 0.96, 0.90), uCoreColor, 0.55);
-       gl_FragColor.rgb += frontierCol * (edge * 1.75 + fres * 0.45 * mF);
+      if(mF > 0.01){
+       float fres = pow(clamp(1.0 - abs(dot(normalize(vScanNorm), normalize(vScanView))), 0.0, 1.0), 2.6);
+       // Silky luxury silver-champagne rim glow + razor-fine traveling contour veil (ZERO ugly noise or patchy holes!)
+       float sweepDir = uTurnDir.x >= 0.0 ? 1.0 : -1.0;
+       float waveCenter = sin(uTime * 2.2) * 0.72 * sweepDir;
+       float veilBand = exp(-pow((vScanPos.x - waveCenter) * 3.0, 2.0));
+       float fineRib = pow(0.5 + 0.5 * cos(atan(vScanPos.x, vScanPos.z) * 42.0), 16.0);
+       vec3 silkCol = mix(vec3(0.92, 0.94, 0.98), uCoreColor, 0.32);
+       gl_FragColor.rgb = mix(gl_FragColor.rgb, gl_FragColor.rgb * 0.76 + silkCol * 0.36, mF * (0.28 + 0.35 * fres));
+       gl_FragColor.rgb += silkCol * (fineRib * (0.22 + 0.55 * veilBand) + fres * 0.52) * mF;
       }
       ${isSkin?'float neckFade=smoothstep(-1.10,-.58,vPortraitFadeY);gl_FragColor.a*=neckFade;':''}
       #include <dithering_fragment>`);
    };
-   m.customProgramCacheKey=()=>isSkin?'jasper-dissolve-reconstruct-skin-v20':'jasper-dissolve-reconstruct-v20';
+   m.customProgramCacheKey=()=>isSkin?'jasper-silk-reconstruct-skin-v21':'jasper-silk-reconstruct-v21';
   };
   head.traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of mats){m.envMapIntensity=.30;if(/skin/i.test(m.name)){m.transparent=true;if(m.color)m.color.setRGB(.84,.82,.80);attachLiquidMorphShader(m,true);m.metalness=0;m.roughness=.84;if(m.normalScale)m.normalScale.multiplyScalar(.72);}else{m.roughness=Math.max(m.roughness??.6,.58);attachLiquidMorphShader(m,false);}for(const prop of ['map','normalMap','roughnessMap','metalnessMap'])if(m[prop])m[prop].anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),4);}}});
-  // 1) Sample 2,600 real 3D head surface vertices so Jasper's face becomes a recognizable 3D Particle Model mid-turn!
+  // 1) Sample 1,600 fine micro-stardust particles tightly aligned to Jasper's 3D head
   head.updateMatrixWorld(true);holder.updateMatrixWorld(true);
-  const SLICES=36,BANDS=26,yMin=-.84,yMax=.98;
-  const rSum=new Float32Array(SLICES*BANDS),rCnt=new Uint16Array(SLICES*BANDS);
+  const yMin=-.84,yMax=.98;
   const sporePos=[],sporeNorm=[],sporeSeed=[];
   const tmpV=new T.Vector3(),tmpN=new T.Vector3();
   head.traverse(o=>{
    if(!o.isMesh||!o.geometry?.attributes?.position)return;
    const pa=o.geometry.attributes.position,na=o.geometry.attributes.normal;
-   const step=Math.max(1,Math.floor(pa.count/4500));
-   const pStep=Math.max(1,Math.floor(pa.count/1000));
-   for(let i=0;i<pa.count;i+=step){
-    tmpV.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld);
-    if(tmpV.y<yMin||tmpV.y>yMax)continue;
-    const b=clamp(Math.floor(((tmpV.y-yMin)/(yMax-yMin))*BANDS),0,BANDS-1);
-    let ang=Math.atan2(tmpV.x,tmpV.z);if(ang<0)ang+=Math.PI*2;
-    const s=Math.floor((ang/(Math.PI*2))*SLICES)%SLICES;
-    const r=Math.hypot(tmpV.x,tmpV.z);
-    const idx=s*BANDS+b;
-    rSum[idx]+=r;rCnt[idx]++;
-   }
-   for(let i=0;i<pa.count&&sporePos.length<2600*3;i+=pStep){
+   const pStep=Math.max(1,Math.floor(pa.count/650));
+   for(let i=0;i<pa.count&&sporePos.length<1600*3;i+=pStep){
     tmpV.fromBufferAttribute(pa,i).applyMatrix4(o.matrixWorld);
     if(tmpV.y<-.82)continue;
     if(na)tmpN.fromBufferAttribute(na,i).transformDirection(o.matrixWorld);else tmpN.copy(tmpV).normalize();
@@ -555,58 +539,27 @@ try{
     sporeSeed.push(ang/(Math.PI*2),(tmpV.y-yMin)/(yMax-yMin),Math.random());
    }
   });
-  const rGrid=new Float32Array(SLICES*BANDS);
-  for(let s=0;s<SLICES;s++){
-   for(let b=0;b<BANDS;b++){
-    const idx=s*BANDS+b;
-    if(rCnt[idx]>0){rGrid[idx]=rSum[idx]/rCnt[idx];}
-    else{const v=(b/(BANDS-1))*2-1;rGrid[idx]=.44*Math.sqrt(Math.max(.08,1-v*v*.78));}
-   }
-  }
-  const rSmooth=new Float32Array(SLICES*BANDS);
-  for(let s=0;s<SLICES;s++){
-   const sPrev=(s+SLICES-1)%SLICES,sNext=(s+1)%SLICES;
-   for(let b=0;b<BANDS;b++){
-    const bPrev=Math.max(0,b-1),bNext=Math.min(BANDS-1,b+1);
-    rSmooth[s*BANDS+b]=(rGrid[s*BANDS+b]*4+rGrid[s*BANDS+bPrev]*2+rGrid[s*BANDS+bNext]*2+rGrid[sPrev*BANDS+b]+rGrid[sNext*BANDS+b])/10;
-   }
-  }
-  // 2) Build BOTH: 36 Sculptural Vertical Contour Ribs (kind=0) + 84 Long Sweeping Extension Lines shooting out from head & reconstructing face (kind=1)!
-  const ribPos=[],ribLayer=[],ribT=[],ribKind=[],ribDir=[];
-  const ptAt=(s,b,pad=1.02)=>{
-   const ang=(s/SLICES)*Math.PI*2;
-   const y=yMin+(b/(BANDS-1))*(yMax-yMin);
-   const r=rSmooth[s*BANDS+b]*pad;
-   return [Math.sin(ang)*r,y,Math.cos(ang)*r,Math.sin(ang),(y-.08)*.45,Math.cos(ang)];
-  };
-  for(let s=0;s<SLICES;s++){
-   const layerNorm=s/SLICES;
-   for(let b=0;b<BANDS-1;b++){
-    const p0=ptAt(s,b,1.025),p1=ptAt(s,b+1,1.025);
-    const t0=b/(BANDS-1),t1=(b+1)/(BANDS-1);
-    ribPos.push(p0[0],p0[1],p0[2],p1[0],p1[1],p1[2]);
-    ribLayer.push(layerNorm,layerNorm);
-    ribT.push(t0,t1);
-    ribKind.push(0,0);
-    ribDir.push(p0[3],p0[4],p0[5],p1[3],p1[4],p1[5]);
-   }
-  }
-  // 84 Long Sweeping Organic Extension Lines (just like the video's side->back->reconstruct sweeping hair/coral filaments!)
-  const EXT_COUNT=84,EXT_SEGS=14;
-  for(let e=0;e<EXT_COUNT;e++){
-   const s=Math.floor((e/EXT_COUNT)*SLICES)%SLICES;
-   const b=4+Math.floor(((e*7)%19));
-   const base=ptAt(s,b,1.01);
-   const layerNorm=s/SLICES;
-   const len=1.05+((e*13)%11)*.11;
-   for(let seg=0;seg<EXT_SEGS;seg++){
-    for(const k of [seg,seg+1]){
-     const t=k/EXT_SEGS;
-     ribPos.push(base[0],base[1],base[2]);
-     ribLayer.push(layerNorm);
+  // 2) Build 28 Sleek Aerodynamic Orbital Silk-Ribbons wrapping smoothly & tangentially around the head (ZERO messy spikes!)
+  const ribPos=[],ribLayer=[],ribT=[];
+  const RIBBONS=28,SEGS=28;
+  for(let rIdx=0;rIdx<RIBBONS;rIdx++){
+   const f=rIdx/(RIBBONS-1);
+   const yBase=-.72+f*1.58;
+   const rad=.66+Math.sin(f*Math.PI)*.34+((rIdx%3)*.06);
+   const tilt=(f-.5)*.28;
+   const span=Math.PI*(.85+(rIdx%4)*.18);
+   const startA=rIdx*.42;
+   for(let s=0;s<SEGS;s++){
+    for(const k of [s,s+1]){
+     const t=k/SEGS;
+     const a=startA+t*span;
+     const rr=rad*(1+Math.sin(t*Math.PI)*.14);
+     const x=Math.sin(a)*rr;
+     const z=Math.cos(a)*rr;
+     const y=yBase+Math.sin(a)*tilt+Math.cos(t*Math.PI*2)*.035;
+     ribPos.push(x,y,z);
+     ribLayer.push(f);
      ribT.push(t);
-     ribKind.push(1);
-     ribDir.push(base[3]*len,base[4]*len,base[5]*len);
     }
    }
   }
@@ -614,53 +567,36 @@ try{
   fGeo.setAttribute('position',new T.Float32BufferAttribute(ribPos,3));
   fGeo.setAttribute('aLayer',new T.Float32BufferAttribute(ribLayer,1));
   fGeo.setAttribute('aT',new T.Float32BufferAttribute(ribT,1));
-  fGeo.setAttribute('aKind',new T.Float32BufferAttribute(ribKind,1));
-  fGeo.setAttribute('aDir',new T.Float32BufferAttribute(ribDir,3));
   const fMat=new T.ShaderMaterial({
    uniforms:{uMorph:portraitMorph.uMorph,uTime:portraitMorph.uTime,uTurnDir:portraitMorph.uTurnDir,uCoreColor:portraitMorph.uCoreColor},
    transparent:true,depthWrite:false,blending:T.AdditiveBlending,
    vertexShader:`
-    attribute float aLayer;attribute float aT;attribute float aKind;attribute vec3 aDir;
+    attribute float aLayer;attribute float aT;
     uniform float uMorph;uniform float uTime;uniform vec2 uTurnDir;
-    varying float vT;varying float vKind;varying float vM;varying float vWave;
+    varying float vT;varying float vM;varying float vLayer;
     void main(){
      float m = smoothstep(0.02, 1.0, uMorph);
      float dir = uTurnDir.x >= 0.0 ? 1.0 : -1.0;
-     float sweep = fract(aLayer * dir - uTime * 0.55);
-     float wave = pow(sin(sweep * 3.14159), 1.8);
+     float ang = dir * (uTime * 1.1 + m * 1.45) + aLayer * 0.6;
+     float ca = cos(ang), sa = sin(ang);
      vec3 p = position;
-     if(aKind < 0.5){
-      // Sculptural 36 vertical contour ribs forming the wireframe head cage during dissolve -> reconstruct!
-      float lift = (0.015 + 0.12 * wave) * m * sin(aT * 3.14159);
-      p += normalize(aDir + vec3(0.0001)) * lift;
-     }else{
-      // 84 long sweeping organic extension lines shooting dramatically outward from the head & curving back in!
-      float ext = aT * m * (0.65 + 0.55 * wave);
-      vec3 trail = vec3(-uTurnDir.x * 0.55 * aT * aT * m, -0.22 * aT * aT * m - uTurnDir.y * 0.35 * aT * m, 0.0);
-      float curl = sin(aT * 5.2 - uTime * 2.4 + aLayer * 18.0) * 0.16 * aT * m;
-      p += aDir * ext + trail + vec3(curl, cos(aT * 4.0 + aLayer * 14.0 + uTime * 1.8) * 0.12 * aT * m, curl * 0.6);
-     }
+     p.xz = mat2(ca, -sa, sa, ca) * p.xz;
+     // Gently breathe outward into a cohesive orbital halo mid-turn, then wrap cleanly back into the portrait
+     float expand = mix(0.86, 1.16, m);
+     p.xz *= expand;
+     p.y += sin(aT * 3.14159 + uTime * 2.0 + aLayer * 6.0) * 0.03 * m;
      gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
-     vT = aT;vKind = aKind;vM = m;vWave = wave;
+     vT = aT;vM = m;vLayer = aLayer;
     }`,
    fragmentShader:`
     uniform vec3 uCoreColor;
-    varying float vT;varying float vKind;varying float vM;varying float vWave;
+    varying float vT;varying float vM;varying float vLayer;
     void main(){
-     vec3 pearl = vec3(0.98, 0.96, 0.93);
-     if(vKind < 0.5){
-      float edgeFade = smoothstep(0.0, 0.12, vT) * smoothstep(1.0, 0.88, vT);
-      vec3 col = mix(pearl, uCoreColor, 0.35 + 0.55 * vWave);
-      float alpha = (0.32 + 0.58 * vWave) * edgeFade * vM;
-      if(alpha < 0.01) discard;
-      gl_FragColor = vec4(col, alpha);
-     }else{
-      // Glowing amber/chapter root -> luminous silk-white tip on the long sweeping extension lines!
-      vec3 col = mix(uCoreColor, pearl, smoothstep(0.10, 0.72, vT));
-      float alpha = sin(vT * 3.14159) * (0.45 + 0.55 * vWave) * smoothstep(0.08, 0.85, vM) * 0.88;
-      if(alpha < 0.01) discard;
-      gl_FragColor = vec4(col, alpha);
-     }
+     vec3 pearl = vec3(0.96, 0.97, 1.0);
+     vec3 col = mix(pearl, uCoreColor, 0.35 + 0.45 * sin(vT * 3.14159));
+     float alpha = pow(sin(vT * 3.14159), 1.4) * smoothstep(0.04, 0.85, vM) * 0.56;
+     if(alpha < 0.01) discard;
+     gl_FragColor = vec4(col, alpha);
     }`
   });
   portraitFilaments=new T.LineSegments(fGeo,fMat);
@@ -677,34 +613,32 @@ try{
    vertexShader:`
     attribute vec3 aNorm;attribute vec3 aSeed;
     uniform float uMorph;uniform float uTime;uniform vec2 uTurnDir;
-    varying float vM;varying float vWarm;varying float vWave;
+    varying float vM;varying float vWarm;
     void main(){
      float m = smoothstep(0.02, 1.0, uMorph);
-     float aLayer = aSeed.x, rnd = aSeed.z;
-     float dir = uTurnDir.x >= 0.0 ? 1.0 : -1.0;
-     float sweep = fract(aLayer * dir - uTime * 0.55);
-     float wave = pow(sin(sweep * 3.14159), 1.8);
-     // Keep 75% of particles tightly sculpted to Jasper's recognizable 3D face; let 25% stream out along the sweeping lines!
-     float drift = rnd > 0.72 ? (0.14 + 0.65 * (rnd - 0.72) * 3.2) : (0.015 + 0.07 * wave);
-     vec3 swirl = vec3(sin(position.y * 4.0 + uTime * 1.8 + rnd * 6.28), cos(position.x * 4.0 - uTime * 1.5), sin(position.z * 3.5 + uTime * 1.4));
-     vec3 p = position + aNorm * (drift * m) + swirl * (0.045 * m * (0.4 + rnd));
-     if(rnd > 0.72){p.x -= uTurnDir.x * 0.35 * m * (rnd - 0.65);}
+     float rnd = aSeed.z, dir = uTurnDir.x >= 0.0 ? 1.0 : -1.0;
+     // Fine micro-stardust drifting tangentially around the head in sync with the silk ribbons
+     vec3 tangent = normalize(vec3(-aNorm.z, 0.0, aNorm.x));
+     float lift = (0.04 + 0.24 * rnd) * m;
+     float flow = dir * (0.18 + 0.28 * rnd) * m;
+     vec3 p = position + aNorm * lift + tangent * flow;
+     p.y += sin(uTime * 2.2 + rnd * 6.283) * 0.03 * m;
      vec4 mv = modelViewMatrix * vec4(p, 1.0);
      gl_Position = projectionMatrix * mv;
-     float sz = mix(1.4, 4.4, m) * (0.65 + rnd * 0.75);
-     gl_PointSize = clamp(sz * (3.9 / max(1.0, -mv.z)), 1.0, 6.2);
-     vM = m;vWarm = rnd;vWave = wave;
+     float sz = mix(1.0, 2.6, m) * (0.65 + rnd * 0.65);
+     gl_PointSize = clamp(sz * (3.6 / max(1.0, -mv.z)), 1.0, 3.2);
+     vM = m;vWarm = rnd;
     }`,
    fragmentShader:`
     uniform vec3 uCoreColor;
-    varying float vM;varying float vWarm;varying float vWave;
+    varying float vM;varying float vWarm;
     void main(){
      float d = length(gl_PointCoord - 0.5);
      if(d > 0.5) discard;
-     float alpha = smoothstep(0.5, 0.06, d) * smoothstep(0.02, 0.45, vM) * (0.55 + 0.45 * vWave);
+     float alpha = pow(1.0 - d * 2.0, 1.8) * smoothstep(0.04, 0.65, vM) * 0.72;
      if(alpha < 0.01) discard;
-     vec3 pearl = vec3(0.99, 0.97, 0.94);
-     vec3 col = mix(pearl, uCoreColor, smoothstep(0.35, 0.88, vWarm));
+     vec3 pearl = vec3(0.98, 0.98, 1.0);
+     vec3 col = mix(pearl, uCoreColor, smoothstep(0.35, 0.90, vWarm));
      gl_FragColor = vec4(col, alpha);
     }`
   });
@@ -803,13 +737,6 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
   ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
   const travel=t*1.32;
   function project(a,z,rad=1){const r=unit*.24*rad/z;const twist=.14*Math.log(z+.25)+t*.045;return{x:cx+Math.cos(a+twist)*r,y:cy+Math.sin(a+twist)*r*.88};}
-  for(let k=0;k<12;k++){
-   const z=.28+((k*.65-travel)%7.8+7.8)%7.8,r=unit*.22/z;
-   const fade=clamp(1-z/7.8,0,1);
-   ctx.strokeStyle=k%2===0?`rgba(138,164,192,${fade*.18})`:`rgba(182,168,150,${fade*.11})`;
-   ctx.lineWidth=Math.max(.5,1.4/z);
-   ctx.beginPath();ctx.ellipse(cx,cy,r,r*.88,0,0,Math.PI*2);ctx.stroke();
-  }
   for(let i=0;i<360;i++){
    const m=motes[i%motes.length],z=.16+((m.z-travel*1.22)%8.5+8.5)%8.5;
    const p=project(m.a,z),q=project(m.a,z+.26);
@@ -818,35 +745,27 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
    ctx.lineWidth=Math.max(.6,1.6/z);
    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
   }
-  drawAccretionRing(cx,cy,Math.max(46,unit*.085*(1+Math.sin(t*.8)*.07)),alpha*.92,t*.16);
-  // 6 Rotating Spiral Light-Arm Chapter Lines orbiting smoothly around the black hole!
+  const bhPulse=1+Math.sin(t*2.1)*.15+Math.sin(t*.9)*.06;
+  drawAccretionRing(cx,cy,Math.max(46,unit*.088*bhPulse),alpha*.92,t*.16);
+  // 6 Clean Chapter Titles orbiting directly around the black hole & breathing/scaling in lockstep with the black hole!
   const order=[0,2,3,4,1,5];
   for(let idx=0;idx<6;idx++){
    const sec=sections[order[idx]];
-   const ang=idx*(Math.PI/3)+t*.22;
-   const emerge=ease(clamp((t-.6-idx*.18)/1.1,0,1));
+   const ang=idx*(Math.PI/3)-Math.PI/2+t*.14;
+   const emerge=ease(clamp((t-.45-idx*.14)/1.0,0,1));
    if(emerge<=.01)continue;
-   const dist=T.MathUtils.lerp(unit*.12,unit*.33,emerge);
-   const tx=cx+Math.cos(ang)*dist,ty=cy+Math.sin(ang)*dist*.74;
-   const scale=T.MathUtils.lerp(.45,1.08,emerge);
+   const baseDist=T.MathUtils.lerp(unit*.13,unit*.28,emerge);
+   const dist=baseDist*bhPulse;
+   const tx=cx+Math.cos(ang)*dist,ty=cy+Math.sin(ang)*dist*.76;
+   const scale=T.MathUtils.lerp(.55,1.06,emerge)*bhPulse;
    ctx.save();
    ctx.globalAlpha=alpha*emerge;
-   // Curved glowing spiral arm filament swirling from the event horizon out to the chapter name
-   ctx.strokeStyle='rgba(168,192,216,0.34)';ctx.lineWidth=1.0;
-   ctx.beginPath();
-   for(let s=0;s<=12;s++){
-    const f=s/12,sa=ang-(1-f)*.55,sr=T.MathUtils.lerp(unit*.07,dist,f);
-    const px=cx+Math.cos(sa)*sr,py=cy+Math.sin(sa)*sr*.74;
-    if(s===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);
-   }
-   ctx.stroke();
    ctx.translate(tx,ty);ctx.scale(scale,scale);
-   const isLeft=Math.cos(ang)<0;
-   ctx.textAlign=isLeft?'right':'left';ctx.textBaseline='middle';
+   ctx.textAlign='center';ctx.textBaseline='middle';
    ctx.font=`500 ${w<640?8.5:9.5}px Inter, sans-serif`;ctx.fillStyle='#9eb8d2';
-   ctx.fillText('0'+(idx+1)+' · ORBIT',isLeft?-10:10,-10);
+   ctx.fillText('0'+(idx+1)+' · ORBIT',0,-11);
    ctx.font=`400 ${w<640?14:19}px "Playfair Display", Georgia, serif`;ctx.fillStyle='#f4f6fa';
-   ctx.fillText(sec.name,isLeft?-10:10,9);
+   ctx.fillText(sec.name,0,9);
    ctx.restore();
   }
   ctx.restore();
@@ -1259,7 +1178,7 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
    const row=7.4;assembly.children.forEach((o,i)=>{const d=i-progress,vis=Math.abs(d)<.72,sc=vis?ease(1-Math.abs(d)/.72):0;o.visible=vis;o.position.set(.65+d*row,-Math.abs(d)*.35,-Math.abs(d)*2.4);o.scale.setScalar(Math.max(.001,sc));o.rotation.y=-.16+d*.32;o.userData.cover.rotation.y=-2.85*ease(clamp(1-Math.abs(d)*1.2,0,1));});eye.set(.15+Math.sin(progress)*.4,.30,small?10.6:8.1);
   }
   if(seq==='awards'){
-   assembly.userData.components.forEach((o,i)=>{const d=i-progress,vis=Math.abs(d)<.68,sc=vis?1.12*ease(1-Math.abs(d)/.68):0;o.visible=vis;o.position.set(d*7.8,-Math.abs(d)*.35,-Math.abs(d)*3.4);o.scale.setScalar(Math.max(.001,sc));o.rotation.y=d*.45;});eye.set(.25+Math.sin(progress*1.2)*.5,.65,small?9.6:7.7);
+   assembly.userData.components.forEach((o,i)=>{const d=i-progress,vis=Math.abs(d)<.68,mag=(i===0&&trophyLit)?1.28:1.0,lift=(i===0&&trophyLit)?.24:0,sc=vis?1.12*mag*ease(1-Math.abs(d)/.68):0;o.visible=vis;o.position.set(d*7.8,-Math.abs(d)*.35+lift,-Math.abs(d)*3.4+(i===0&&trophyLit?.45:0));o.scale.setScalar(Math.max(.001,sc));o.rotation.y=d*.45+(i===0&&trophyLit?.22:0);});eye.set(.25+Math.sin(progress*1.2)*.5,.65,small?9.6:7.7);
   }
   if(seq==='skills'){
    const hub=assembly.userData.masterHub;
@@ -1471,13 +1390,15 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
    const targetComp=assembly?.userData.components?.[st];
    if(targetComp){
     if(st===0){
-     targetComp.position.y=trophyLit?.22:0;
      if(!targetComp.userData.backHalo){
-      const halo=mesh(new T.CircleGeometry(1.45,64),new T.MeshBasicMaterial({color:0xf3d8a3,transparent:true,opacity:.22,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending}),targetComp);
-      halo.position.set(0,.25,-.75);targetComp.userData.backHalo=halo;
+      const hg=group(targetComp);hg.position.set(0,.22,-.62);
+      mesh(new T.CircleGeometry(1.55,64),new T.MeshBasicMaterial({color:0xf3d8a3,transparent:true,opacity:.42,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending}),hg);
+      torus(1.32,.024,0xf8e2b2,hg,0,0,.04);
+      const glowLight=new T.PointLight(0xffd88c,14,7,1.8);glowLight.position.set(0,.5,1.2);hg.add(glowLight);
+      targetComp.userData.backHalo=hg;
      }
      targetComp.userData.backHalo.visible=trophyLit;
-     inspect.textContent=trophyLit?'Trophy Backlight Halo Active · Illuminated cleanly behind the brass cup!':'Halo Restored.';
+     inspect.textContent=trophyLit?'Trophy Magnified (1.28×) & Golden Spotlight Active · Illuminated cleanly behind the brass cup!':'Trophy Restored.';
     }else if(st===1){
      if(!targetComp.userData.mathRings){
       const r1=torus(1.15,.018,0x38bdf8,targetComp,0,.1,0);r1.rotation.x=Math.PI/3;
