@@ -202,7 +202,7 @@ function enhanceRadialMenu(host){
 const _glbLoader=new GLTFLoader(),_glbCache=new Map();
 function _loadGlb(name){
  if(!_glbCache.has(name)){
-  const attempt=n=>new Promise((res,rej)=>_glbLoader.load(`assets/models/${name}.glb?v=v16${n?'&r='+n:''}`,gltf=>res(gltf.scene),undefined,err=>n<2?setTimeout(()=>attempt(n+1).then(res,rej),420):rej(err)));
+  const attempt=n=>new Promise((res,rej)=>_glbLoader.load(`assets/models/${name}.glb?v=v23${n?'&r='+n:''}`,gltf=>res(gltf.scene),undefined,err=>n<2?setTimeout(()=>attempt(n+1).then(res,rej),420):rej(err)));
   _glbCache.set(name,attempt(0).catch(err=>{_glbCache.delete(name);console.warn('Blender model load failed:',name,err);return null;}));
  }
  return _glbCache.get(name);
@@ -937,14 +937,8 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
  }
  function controller(parent){const g=group(parent);loadSingleBlenderModel('controller',g);return g;}
  function buildIdentity(){
-  assembly=group();assembly.userData.sequence='identity-atlas';assembly.userData.stackMerged=false;
+  assembly=group();assembly.userData.sequence='identity-atlas';
   for(let i=0;i<4;i++){const station=group(assembly);station.userData.step=i;
-   // Sleek translucent obsidian-glass architectural slice + champagne-gold frame for Layered Deconstruction
-   const slicePlate=mesh(new T.BoxGeometry(3.25,2.25,.05),new T.MeshPhysicalMaterial({color:0x0c1118,metalness:.25,roughness:.18,transparent:true,opacity:.42,clearcoat:.8}),station);
-   slicePlate.position.set(0,-.02,-.42);
-   const sliceRim=mesh(new T.BoxGeometry(3.30,2.30,.025),new T.MeshBasicMaterial({color:0xc9ae7e,wireframe:true,transparent:true,opacity:.28}),station);
-   sliceRim.position.set(0,-.02,-.42);
-   station.userData.sliceRim=sliceRim;
    if(i===0){
     const bustHolder=group(station);bustHolder.position.set(-.82,.02,.10);
     const mini=createApprovedMiniature?createApprovedMiniature():null;
@@ -1118,11 +1112,13 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
   const visitor=human(forest,0x9bb8d3);visitor.scale.setScalar(.66);visitor.position.set(-.38,-.42,.95);visitor.rotation.y=Math.PI-.18;
   const light=new T.PointLight(0xffcf7a,9,9,2);light.position.set(.2,2.1,-2.1);forest.add(light);
  }
- function buildRoom(){room=group();room.visible=false;box(6,.12,5,0x4d4035,room,0,-1,0);for(let i=0;i<12;i++)wire([-3,-.93,-2.5+i*.42],[3,-.93,-2.5+i*.42],0x75614d,room);box(6,3.7,.16,0x35404a,room,0,.82,-2.45);box(.16,3.7,5,0x283640,room,-2.95,.82,0);box(1.1,2.4,.12,0x483f36,room,1.65,.25,-2.30);orb(.055,0xc8ae75,room,1.24,.2,-2.2);const desk=group(room);box(2,.13,1.1,0x79634a,desk);for(let x of [-.85,.85])for(let z of [-.4,.4])box(.09,1.05,.09,0x3c3834,desk,x,-.58,z);desk.position.set(-.7,.12,-1);const notebook=box(.47,.035,.35,0xaaa28c,room,-.9,.22,-.9);namePart(notebook,'Notebook clue',4,'A notebook gives the player a clue without a long instruction panel.');const key=group(room);const ring=mesh(new T.TorusGeometry(.065,.016,8,20),mat(0xd7b873,.7,.3),key);box(.16,.025,.025,0xd7b873,key,.1,0,0);key.position.set(-.2,.23,-1.0);namePart(key,'The key',4,'Object selection confirms what can be collected and used.');const lamp=group(room);cylinder(.14,.19,.06,0x8b785c,lamp,0,0,0);cylinder(.025,.025,.50,0xbaa477,lamp,0,.27,0);const shade=mesh(new T.ConeGeometry(.25,.28,28,1,true),new T.MeshStandardMaterial({color:0xba9b68,side:T.DoubleSide}),lamp);shade.position.y=.55;lamp.position.set(-1.35,.23,-1.15);const bulb=new T.PointLight(0xffcf8e,8,4,2);bulb.position.set(-1.35,.73,-1.15);room.add(bulb);for(let i=0;i<5;i++)box(.16,.52+i%2*.1,.26,[0x6f4944,0x636849,0x365663][i%3],room,1+i*.19,-.62,-2.2);namePart(room.children[room.children.length-1],'Room objects',4,'Placement, lighting, and feedback guide attention.');const rug=box(2.8,.018,1.5,mat(0x3b4e57,0,.95),room,-.3,-.91,.6);for(let i=0;i<20;i++)wire([-1.65+i*.14,-.895,-.1],[-1.65+i*.14,-.895,1.3],0x6d7980,room);for(let y of [-.75,2.58])box(5.8,.065,.055,0x8a9292,room,0,y,-2.34);for(let x of [-2.75,2.75])box(.065,3.3,.055,0x8a9292,room,x,.9,-2.34);
- box(1.55,1.75,.09,0x9aaab5,room,-1.45,1.26,-2.29);box(1.38,1.58,.035,new T.MeshBasicMaterial({color:0x3d6076}),room,-1.45,1.26,-2.23);box(.045,1.62,.065,0xa9b3b9,room,-1.45,1.26,-2.18);box(1.42,.045,.065,0xa9b3b9,room,-1.45,1.26,-2.18);for(let i=0;i<7;i++)box(1.38,.025,.03,0x617a8a,room,-1.45,.60+i*.22,-2.17);
- const chair=group(room);box(.72,.12,.70,0x4d5e62,chair);box(.72,.8,.12,0x4d5e62,chair,0,.4,-.30);for(let x of [-.27,.27])for(let z of [-.24,.24])cylinder(.025,.035,.65,0x7c8588,chair,x,-.37,z);chair.position.set(-.6,-.25,.08);chair.rotation.y=-.24;
- const mug=group(room);cylinder(.09,.08,.18,0x9aa6a6,mug,0,0,0);torus(.065,.015,0x9aa6a6,mug,.10,0,0);mug.position.set(-.48,.3,-1.32);for(let i=0;i<6;i++){box(.23,.64+(i%3)*.08,.34,[0x52616b,0x6d6258,0x465854][i%3],room,-2.62+i*.25,-.45,-2.1);}box(1.75,.08,.55,0x64594b,room,-1.9,-.81,-2.10);
- const honours=group(room);honours.position.set(.5,.65,.25);honours.visible=false;room.userData.honours=honours;['Mathematics','Physics','Business cases'].forEach((label,i)=>{const medal=group(honours);medal.position.x=(i-1)*.75;const coin=cylinder(.22,.22,.065,0xbca16a,medal,0,0,0);coin.rotation.x=Math.PI/2;const ring=mesh(new T.TorusGeometry(.18,.015,8,28),mat(0xead3a0,.7,.25),medal);ring.position.z=.045;box(.11,.37,.035,i===2?0x7f6a55:0x405d77,medal,-.10,.31,-.03);box(.11,.37,.035,0x405d77,medal,.10,.31,-.03);namePart(medal,label+' recognition',5,'Modest school-level and student case recognition; illustrative coursework content.');});} 
+ function buildRoom(){
+  room=group();room.visible=false;
+  loadSingleBlenderModel('study_room',room);
+  const bulb=new T.PointLight(0xffcf8e,11,8,1.8);bulb.position.set(-.95,.85,-.55);room.add(bulb);
+  const fillL=new T.PointLight(0x88b4d8,4,10,1.6);fillL.position.set(1.8,1.4,1.5);room.add(fillL);
+  const honours=group(room);honours.visible=false;room.userData.honours=honours;
+ } 
  function buildProjectDetails(){
   const mechanism=group();mechanism.position.z=-18;projectDetails.push(mechanism);
   const fallbackGate=group(mechanism);mechanism.userData.platform=fallbackGate;
@@ -1149,11 +1145,7 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
  let customBox=dialog.querySelector('#journeyCustomWidget');
  if(!customBox){customBox=document.createElement('div');customBox.id='journeyCustomWidget';dialog.querySelector('#journeyInspect').before(customBox);}
  customBox.innerHTML='';
- if(activeChapter===0){
-  customBox.innerHTML=`<button type="button" class="key-hint-pill" id="toggleStackMerge" style="cursor:pointer;pointer-events:auto;">${assembly?.userData.stackMerged?'✦ Expand 4 Layers':'✦ Reassemble Core'}</button>`;
-  const mBtn=customBox.querySelector('#toggleStackMerge');
-  if(mBtn)mBtn.onclick=()=>{if(!assembly)return;assembly.userData.stackMerged=!assembly.userData.stackMerged;window._sfx?.gateSwitch(assembly.userData.stackMerged);mBtn.textContent=assembly.userData.stackMerged?'✦ Expand 4 Layers':'✦ Reassemble Core';renderSoon();};
- }else if(activeChapter===5){
+ if(activeChapter===5){
   customBox.innerHTML=`<div class="key-hint-pill">✦ Spotlight Gallery · Sweep mouse across all 4 exhibits to illuminate & magnify</div>`;
  }else if(activeChapter===4&&step<=2){
   customBox.innerHTML=`<div class="key-hint-pill">✦ 3D Spatial Flythrough · Move mouse to steer flight camera · Scroll to fly forward</div>`;
@@ -1196,23 +1188,7 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
  else if(assembly?.userData.sequence){
   const seq=assembly.userData.sequence;look.set(0,0,0);eye.set(.4,.7,small?9.3:7.3);assembly.rotation.set(0,0,0);
   if(seq==='identity-atlas'){
-   // Layered Deconstruction & Reassembly: All 4 glass-framed identity layers visible along Z-depth; active layer slides forward or all 4 merge into one core!
-   const merged=!!assembly.userData.stackMerged;
-   assembly.children.forEach((o,i)=>{
-    const d=i-progress,active=Math.max(0,1-Math.abs(d));
-    o.visible=true;
-    if(merged){
-     o.position.set(0,.05,(1.5-i)*.42);
-     o.scale.setScalar(.86);
-     o.rotation.y=hoverMX*.32+(i-1.5)*.06;
-    }else{
-     o.position.set(d*2.15,-Math.abs(d)*.24,active*.65-Math.abs(d)*2.25);
-     o.scale.setScalar(.66+active*.38);
-     o.rotation.y=d*-.24+hoverMX*.14;
-    }
-    if(o.userData.sliceRim?.material){o.userData.sliceRim.material.opacity=merged?.48:(.16+active*.48);}
-   });
-   eye.set(.18+hoverMX*.45,.52+hoverMY*.25,small?10.4:8.2);
+   assembly.children.forEach((o,i)=>{const d=i-progress,vis=Math.abs(d)<.68,sc=vis?ease(1-Math.abs(d)/.68):0;o.visible=vis;o.position.set(d*7.8,-Math.abs(d)*.45,-Math.abs(d)*3.6);o.scale.setScalar(Math.max(.001,sc));o.rotation.y=d*.42;});eye.set(.25+Math.sin(progress*1.1)*.55,.55+Math.cos(progress)*.18,small?9.8:7.8);
   }
   if(seq==='work'){
    const open=ease(clamp(progress*1.8,0,1)),away=ease(clamp((progress-.45)*1.8,0,1));
@@ -1281,34 +1257,14 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
    }else if(st===1&&assembly?.userData.sysGroup){
     assembly.userData.sysExploded=!assembly.userData.sysExploded;
     const ex=assembly.userData.sysExploded;
-    const core=assembly.userData.sysGroup.getObjectByName('NeuralCore');
-    const spark=assembly.userData.sysGroup.getObjectByName('NeuralCenterSpark');
-    if(core){core.rotation.y+=Math.PI*.5;core.rotation.x+=Math.PI*.25;}
-    if(spark){spark.scale.setScalar(ex?1.45:1.0);}
-    [0,1,2].forEach(li=>{
-     setTimeout(()=>{
-      assembly?.userData.sysGroup?.traverse(o=>{
-       if(o.name&&o.name.startsWith(`NeuralNode_${li}_`)){
-        o.scale.setScalar(ex?1.35:1.0);
-       }
-      });
-      renderSoon();
-     },li*110);
-    });
-    inspect.textContent=ex?'Neural Network Forward-Pass · Input → Hidden → Output reasoning nodes activated in 3D!':'Neural Cube Restored.';
+    assembly.userData.sysGroup.scale.setScalar(ex?1.36:1.22);
+    spinTarget+=Math.PI*.5;
+    inspect.textContent=ex?'Systems Transceiver Engaged · Signal logic & analytical controls magnified in 3D!':'Systems Console Restored.';
    }else if(st===2&&assembly?.userData.ctrlGroup){
     const cg=assembly.userData.ctrlGroup;
-    assembly.userData.ctrlColorIdx=((assembly.userData.ctrlColorIdx||0)+1)%3;
-    const ledCols=[0x38bdf8,0xfbbf24,0x34d399],colNames=['Cyan Co-op','Gold Precision','Emerald Play'];
-    const led=cg.getObjectByName('TouchLED');
-    if(led&&led.material){
-     if(led.material.emissive)led.material.emissive.setHex(ledCols[assembly.userData.ctrlColorIdx]);
-     if(led.material.color)led.material.color.setHex(ledCols[assembly.userData.ctrlColorIdx]);
-    }
-    const cube=cg.getObjectByName('CoopPuzzleCube');
-    if(cube){cube.rotation.y+=Math.PI*.5;cube.rotation.x+=Math.PI*.25;cube.position.z=assembly.userData.ctrlColorIdx%2?.98:.78;}
-    cg.rotation.z=.14;cg.position.y=.14;setTimeout(()=>{cg.rotation.z=0;cg.position.y=0;renderSoon();},220);
-    inspect.textContent=`DualSense & Co-op Cube Active · LED switched to ${colNames[assembly.userData.ctrlColorIdx]} + tactile impulse!`;
+    cg.rotation.z=.18;cg.position.y=.18;spinTarget+=Math.PI*.4;
+    setTimeout(()=>{cg.rotation.z=0;cg.position.y=0;renderSoon();},240);
+    inspect.textContent='Gamepad Impulse Fired · Tactile rumble & 3D controller inspection!';
    }else if(st===3&&assembly?.userData.lapDisplay){
     assembly.userData.lapShowCode=!assembly.userData.lapShowCode;
     assembly.userData.lapDisplay.material.map=assembly.userData.lapShowCode?assembly.userData.lapCodeTex:assembly.userData.lapUiTex;
@@ -1323,14 +1279,8 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
    window._sfx?.hover(st);
    if(st===0){
     eduUnfolded=!eduUnfolded;
-    const b0=assembly?.children?.[0];
-    if(b0){
-     const orb=b0.getObjectByName('AICoreOrb'),r1=b0.getObjectByName('SynapseRing1'),r2=b0.getObjectByName('SynapseRing2');
-     if(orb){orb.scale.setScalar(eduUnfolded?1.38:1.0);}
-     if(r1){r1.rotation.z+=Math.PI*.5;r1.scale.setScalar(eduUnfolded?1.18:1.0);}
-     if(r2){r2.rotation.x+=Math.PI*.5;r2.scale.setScalar(eduUnfolded?1.18:1.0);}
-    }
-    inspect.textContent=eduUnfolded?'AI Neural Chip Core Active · Silicon die & synapse orbital rings energized in 3D!':'AI Processor Core Idle.';
+    spinTarget+=Math.PI*.45;
+    inspect.textContent=eduUnfolded?'AI Optical Sensor Active · Computer Vision focus & angle swept in 3D!':'AI Sensor Restored.';
    }else if(st===1){
     const bars=assembly?.userData.algoBars||[];
     let [lo,hi]=assembly?.userData.algoRange||[0,7];
@@ -1386,52 +1336,25 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
    window._sfx?.gateSwitch(true);
    if(st===0&&assembly?.userData.masterHub){
     skillsExploded=!skillsExploded;
-    const hub=assembly.userData.masterHub;
-    const center=hub.getObjectByName('HubCenter');
-    if(center){center.rotation.y+=Math.PI*.5;center.scale.setScalar(skillsExploded?1.25:1.0);}
-    const dirs=[[-1,1],[1,1],[-1,-1],[1,-1]];
-    dirs.forEach(([dx,dz],i)=>{
-     ['HubTile_'+i,'HubGlow_'+i].forEach(nm=>{
-      const obj=hub.getObjectByName(nm);
-      if(obj){
-       if(!obj.userData.origPos)obj.userData.origPos=obj.position.clone();
-       obj.position.copy(obj.userData.origPos).add(skillsExploded?new T.Vector3(dx*.34,0,dz*.26):new T.Vector3());
-      }
-     });
-    });
-    inspect.textContent=skillsExploded?'4-Core Modular Hub Expanded · Python/C# · Web · Unity · Teamwork modules separated in 3D!':'4-Core Modular Hub Docked.';
+    spinTarget+=Math.PI*.5;
+    assembly.userData.masterHub.scale.setScalar(skillsExploded?1.18:1.0);
+    inspect.textContent=skillsExploded?'Workshop Tool Chest Magnified · Core technical toolkit inspected in 3D!':'Tool Chest Restored.';
    }else if(st===1){
     codeLineIdx=(codeLineIdx+1)%4;
-    const item=assembly?.userData.skillItems?.[0];
-    if(item){
-     for(let k=0;k<4;k++){
-      const bar=item.getObjectByName('CodeLine_'+k);
-      if(bar)bar.scale.setScalar(k===codeLineIdx?1.28:1.0);
-     }
-     const slash=item.getObjectByName('Slash');
-     if(slash)slash.rotation.y+=Math.PI*.25;
-    }
+    spinTarget+=Math.PI*.35;
     const lines=['def solve(problem):','  steps = decompose(problem)','  results = [test(s) for s in steps]','  return verify(results) # PASS'];
     const cw=dialog.querySelector('#journeyCustomWidget');
     if(cw){
      cw.innerHTML=`<div class="live-code-overlay"><div class="live-code-tabs"><button type="button" class="is-on">trace_0${codeLineIdx+1}.py</button></div>${lines.map((l,k)=>k===codeLineIdx?`▸ ${l}`:`  ${l}`).join('\n')}</div>`;
     }
-    inspect.textContent=`Code Monolith Line 0${codeLineIdx+1} Active · ${lines[codeLineIdx]}`;
+    inspect.textContent=`Logic Trace 0${codeLineIdx+1} Active · ${lines[codeLineIdx]}`;
    }else if(st===2){
     domExpanded=!domExpanded;
-    const item=assembly?.userData.skillItems?.[1];
-    if(item){
-     const dTop=item.getObjectByName('DOM_Desktop'),dNav=item.getObjectByName('DOM_Nav'),dMob=item.getObjectByName('DOM_Mobile'),dMobS=item.getObjectByName('DOM_MobScr');
-     [dTop,dNav].forEach(o=>{if(o){if(!o.userData.origY)o.userData.origY=o.position.y;o.position.y=o.userData.origY+(domExpanded?.42:0);}});
-     [dMob,dMobS].forEach(o=>{if(o){if(!o.userData.origY)o.userData.origY=o.position.y;o.position.y=o.userData.origY-(domExpanded?.42:0);}});
-    }
-    inspect.textContent=domExpanded?'3D Z-Depth DOM Stack Expanded · Desktop / CSS Grid / Mobile layers separated along Z!':'DOM Stack Collapsed.';
+    spinTarget+=Math.PI*.4;
+    inspect.textContent=domExpanded?'Studio Display Rotated · Responsive HTML / CSS / JS canvas inspected!':'Display Restored.';
    }else if(st===3){
     const item=assembly?.userData.skillItems?.[2];
     if(item){
-     const ub=item.getObjectByName('UnityBlock'),pad=item.getObjectByName('UnitySwitchPad');
-     if(ub){ub.rotation.y+=Math.PI*.5;ub.rotation.x+=Math.PI*.25;}
-     if(pad){pad.scale.z=pad.scale.z<0.8?1.0:0.55;}
      if(!item.userData.cinemaScreen){
       const screenGrp=group(item);screenGrp.position.set(0,.42,-1.35);screenGrp.visible=false;
       mesh(new T.BoxGeometry(2.65,1.62,.05),new T.MeshStandardMaterial({color:0x11151d,metalness:.7,roughness:.3}),screenGrp);
@@ -1441,21 +1364,10 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
      }
      item.userData.cinemaScreen.visible=!item.userData.cinemaScreen.visible;
     }
-    inspect.textContent=item?.userData.cinemaScreen?.visible?'Unity 3D Stage & Preview Active · Transform gizmo rotated & live project screen projected!':'Unity Stage Gizmo Rotated · Preview Screen Hidden.';
+    inspect.textContent=item?.userData.cinemaScreen?.visible?'3D Scene Camera Projected · Live Unity Forest Partners preview active behind camera!':'Preview Screen Hidden.';
    }else{
-    const item=assembly?.userData.skillItems?.[3];
-    if(item){
-     item.userData.teamSync=!item.userData.teamSync;
-     ['Bridge_01','Bridge_02','Bridge_12'].forEach(nm=>{
-      const b=item.getObjectByName(nm);
-      if(b)b.scale.set(item.userData.teamSync?1.6:1,item.userData.teamSync?1.6:1,1);
-     });
-     [0,1,2].forEach(k=>{
-      const h=item.getObjectByName('TeamHead_'+k);
-      if(h){if(!h.userData.origZ)h.userData.origZ=h.position.z;h.position.z=h.userData.origZ+(item.userData.teamSync?.22:0);}
-     });
-    }
-    inspect.textContent=item?.userData.teamSync?'3-Node Collaboration Bridge Active · Shared light-bridges & team nodes synchronized!':'Team Hub Restored (Move mouse to rotate).';
+    spinTarget+=Math.PI*.5;
+    inspect.textContent='Communication Megaphone Active · Move mouse or click to inspect in 3D!';
    }
    inspect.hidden=false;
   }else if(activeChapter===5){
@@ -1553,11 +1465,11 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
   obj.traverse(n=>{if(n.isMesh&&n.material&&'emissive' in n.material){n.material.emissive.setHex(on?0x6e5424:0x000000);}});
  }
  const hoverHints={
-  0:['✦ Click 3D Frame to Flip Bio Card','✦ Click Neural Cube to Pulse Layers','✦ Click DualSense to Cycle LED & Co-op Cube','✦ Click Laptop Screen for Code ↔ UI'],
+  0:['✦ Click 3D Frame to Flip Bio Card','✦ Click Transceiver to Inspect Systems','✦ Click Gamepad to Trigger Impulse','✦ Click Laptop Screen for Code ↔ UI'],
   1:['✦ Click Case to Unpack Experience','✦ Click to Highlight Each Work Artifact','✦ Click Notebook to Inspect QA Notes','✦ Click Laptop or Drag QA Slider','✦ Click Clipboard to Rotate 360°'],
-  2:['✦ Click AI Chip to Energize Neural Core','✦ Click Chess to Halve Binary Search','✦ Click Circuit to Run n=100 Statistics','✦ Click Multi-Device to Morph 3D Viewport'],
-  3:['✦ Click 4-Core Hub to Expand Skills','✦ Click Code Monolith to Trace Logic','✦ Click DOM Stack to Expand Z-Layers','✦ Click Unity Stage to Project Preview','✦ Click or Move Mouse on Team Bridge'],
-  4:['✦ Click Laptop to Enter Game Worlds','✦ Click Forest Screen to Step Inside','✦ Click Brass Lantern to Light Forest','✦ Click Gate or Use W/A/S/D Keys','✦ Click Desk Lamp to Toggle Room Light','✦ Hover Any Clue Object to Inspect'],
+  2:['✦ Click AI Camera to Sweep Vision','✦ Click Chess to Halve Binary Search','✦ Click Circuit to Run n=100 Statistics','✦ Click Design Board to Morph Viewport'],
+  3:['✦ Click Tool Chest to Inspect Toolkit','✦ Click Console to Run Python Trace','✦ Click Studio Screen to Inspect Web','✦ Click Cinema Camera to Project Unity','✦ Click or Move Mouse on Megaphone'],
+  4:['✦ Click Laptop to Enter Game Worlds','✦ Click Forest Screen to Step Inside','✦ Click Brass Lantern to Light Forest','✦ Click Iron Gate or Use W/A/S/D Keys','✦ Click Desk Lamp to Toggle Study Light','✦ Hover Any Clue Object to Inspect'],
   5:['✦ Click Trophy to Elevate Spotlight','✦ Click Science Set to Orbit Math Rings','✦ Click Sci-Fi Helmet to Scan Visor HUD','✦ Click Pocket Watch to Rotate 360°']
  };
  mount.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;dragState={x:e.clientX,y:e.clientY,spin:spinTarget,progress:targetProgress,moved:false};mount.setPointerCapture(e.pointerId);});

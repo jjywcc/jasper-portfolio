@@ -5,7 +5,7 @@ const _glbLoader=new GLTFLoader(),_glbCache=new Map();
 function _loadGlb(name){
  if(!_glbCache.has(name)){
   _glbCache.set(name,new Promise((resolve,reject)=>{
-   _glbLoader.load(`assets/models/${name}.glb?v=v16`,gltf=>resolve(gltf.scene),undefined,reject);
+   _glbLoader.load(`assets/models/${name}.glb?v=v23`,gltf=>resolve(gltf.scene),undefined,reject);
   }).catch(err=>{console.warn('Blender model load failed:',name,err);return null;}));
  }
  return _glbCache.get(name);
