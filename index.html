@@ -202,9 +202,8 @@ function enhanceRadialMenu(host){
 const _glbLoader=new GLTFLoader(),_glbCache=new Map();
 function _loadGlb(name){
  if(!_glbCache.has(name)){
-  _glbCache.set(name,new Promise((resolve,reject)=>{
-   _glbLoader.load(`assets/models/${name}.glb?v=v16`,gltf=>resolve(gltf.scene),undefined,reject);
-  }).catch(err=>{console.warn('Blender model load failed:',name,err);return null;}));
+  const attempt=n=>new Promise((res,rej)=>_glbLoader.load(`assets/models/${name}.glb?v=v16${n?'&r='+n:''}`,gltf=>res(gltf.scene),undefined,err=>n<2?setTimeout(()=>attempt(n+1).then(res,rej),420):rej(err)));
+  _glbCache.set(name,attempt(0).catch(err=>{_glbCache.delete(name);console.warn('Blender model load failed:',name,err);return null;}));
  }
  return _glbCache.get(name);
 }
@@ -1151,7 +1150,7 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
  if(!customBox){customBox=document.createElement('div');customBox.id='journeyCustomWidget';dialog.querySelector('#journeyInspect').before(customBox);}
  customBox.innerHTML='';
  if(activeChapter===0){
-  customBox.innerHTML=`<div class="gamepad-hud"><button type="button" id="toggleStackMerge">${assembly?.userData.stackMerged?'✦ Expand 4 Layers':'✦ Reassemble Core'}</button></div>`;
+  customBox.innerHTML=`<button type="button" class="key-hint-pill" id="toggleStackMerge" style="cursor:pointer;pointer-events:auto;">${assembly?.userData.stackMerged?'✦ Expand 4 Layers':'✦ Reassemble Core'}</button>`;
   const mBtn=customBox.querySelector('#toggleStackMerge');
   if(mBtn)mBtn.onclick=()=>{if(!assembly)return;assembly.userData.stackMerged=!assembly.userData.stackMerged;window._sfx?.gateSwitch(assembly.userData.stackMerged);mBtn.textContent=assembly.userData.stackMerged?'✦ Expand 4 Layers':'✦ Reassemble Core';renderSoon();};
  }else if(activeChapter===5){
