@@ -938,8 +938,14 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
  }
  function controller(parent){const g=group(parent);loadSingleBlenderModel('controller',g);return g;}
  function buildIdentity(){
-  assembly=group();assembly.userData.sequence='identity-atlas';
+  assembly=group();assembly.userData.sequence='identity-atlas';assembly.userData.stackMerged=false;
   for(let i=0;i<4;i++){const station=group(assembly);station.userData.step=i;
+   // Sleek translucent obsidian-glass architectural slice + champagne-gold frame for Layered Deconstruction
+   const slicePlate=mesh(new T.BoxGeometry(3.25,2.25,.05),new T.MeshPhysicalMaterial({color:0x0c1118,metalness:.25,roughness:.18,transparent:true,opacity:.42,clearcoat:.8}),station);
+   slicePlate.position.set(0,-.02,-.42);
+   const sliceRim=mesh(new T.BoxGeometry(3.30,2.30,.025),new T.MeshBasicMaterial({color:0xc9ae7e,wireframe:true,transparent:true,opacity:.28}),station);
+   sliceRim.position.set(0,-.02,-.42);
+   station.userData.sliceRim=sliceRim;
    if(i===0){
     const bustHolder=group(station);bustHolder.position.set(-.82,.02,.10);
     const mini=createApprovedMiniature?createApprovedMiniature():null;
@@ -1014,12 +1020,24 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
   }base();
  }
  function buildHonours(){
-  assembly=group();assembly.userData.components=[];assembly.userData.sequence='awards';
-  for(let i=0;i<4;i++){const object=group(assembly);object.userData.step=i;assembly.userData.components.push(object);
-   if(i===0){const trophy=createPortfolioProduct('trophy');object.add(trophy);}
-   if(i===1){const sci=group(object);sci.scale.setScalar(1.08);loadSingleBlenderModel('award_science',sci);}
-   if(i===2){const proj=group(object);proj.scale.setScalar(1.08);loadSingleBlenderModel('award_projects',proj);}
-   if(i===3){const biz=group(object);biz.scale.setScalar(1.08);loadSingleBlenderModel('award_business',biz);}
+  assembly=group();assembly.userData.components=[];assembly.userData.pedestals=[];assembly.userData.sequence='awards';
+  const arcX=[-2.75,-.92,.92,2.75],arcZ=[-.58,.24,.24,-.58];
+  const spot=new T.SpotLight(0xffe2a8,28,16,Math.PI*.22,.65,1.2);
+  spot.position.set(0,5.2,3.4);spot.target.position.set(-2.75,0,-.58);
+  assembly.add(spot,spot.target);assembly.userData.museumSpot=spot;
+  const pool=mesh(new T.CircleGeometry(1.15,48),new T.MeshBasicMaterial({color:0xf3d8a3,transparent:true,opacity:.18,side:T.DoubleSide,depthWrite:false,blending:T.AdditiveBlending}),assembly);
+  pool.rotation.x=-Math.PI/2;pool.position.set(-2.75,-1.18,-.58);assembly.userData.spotPool=pool;
+  for(let i=0;i<4;i++){
+   const ped=group(assembly);ped.position.set(arcX[i],-1.22,arcZ[i]);
+   mesh(new T.CylinderGeometry(.76,.86,.18,48),new T.MeshPhysicalMaterial({color:0x0e1118,metalness:.72,roughness:.24,clearcoat:.5}),ped);
+   const rimMat=new T.MeshStandardMaterial({color:0xc9ae7e,emissive:0xc9ae7e,emissiveIntensity:.2,metalness:.9,roughness:.2});
+   const rim=mesh(new T.TorusGeometry(.79,.016,12,64),rimMat,ped);rim.rotation.x=Math.PI/2;rim.position.y=.10;
+   ped.userData.rimMat=rimMat;assembly.userData.pedestals.push(ped);
+   const object=group(assembly);object.userData.step=i;object.userData.arcPos=new T.Vector3(arcX[i],0,arcZ[i]);assembly.userData.components.push(object);
+   if(i===0){const trophy=createPortfolioProduct('trophy');trophy.scale.setScalar(.86);object.add(trophy);}
+   if(i===1){const sci=group(object);sci.scale.setScalar(.92);loadSingleBlenderModel('award_science',sci);}
+   if(i===2){const proj=group(object);proj.scale.setScalar(.92);loadSingleBlenderModel('award_projects',proj);}
+   if(i===3){const biz=group(object);biz.scale.setScalar(.92);loadSingleBlenderModel('award_business',biz);}
   }base();
  }
  function buildNetwork(){
@@ -1039,6 +1057,16 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
  }
  function screenTexture(){const c=document.createElement('canvas');c.width=1024;c.height=640;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,1024,640);g.addColorStop(0,'#0b1822');g.addColorStop(.5,'#34516a');g.addColorStop(1,'#07111b');x.fillStyle=g;x.fillRect(0,0,1024,640);for(let i=0;i<16;i++){x.beginPath();x.ellipse(550,320,80+i*26,40+i*13,-.45,0,Math.PI*2);x.strokeStyle='rgba(195,220,240,'+(.13-i*.006)+')';x.lineWidth=2;x.stroke();}x.fillStyle='#e3edf5';x.font='500 56px sans-serif';x.fillText('Two worlds.',80,135);x.font='25px sans-serif';x.fillStyle='#b1c5d6';x.fillText('Forest Partners   /   Hidden Rooms',80,188);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.userData.owned=true;return t;}
  function buildComputer(){computer=createPortfolioProduct('laptop');world.add(computer);computer.userData.components.forEach(o=>{movable(o,o.userData.assembled.toArray(),o.userData.exploded.toArray());namePart(o,({0:'Precision aluminium base',1:'Display / cover',2:'Logic board',3:'CPU / Forest Partners',5:'Memory / Hidden Rooms'})[o.userData.part],o.userData.part===0?1:o.userData.part===3?2:o.userData.part===5?4:o.userData.part);});base();buildForest();buildRoom();buildProjectDetails();
+  // Spatial Flythrough 3D Firefly & Speed-Mote Corridor spanning Laptop -> Forest -> Gate -> Study Room!
+  const fPos=[],fCol=[];
+  for(let i=0;i<220;i++){
+   const a=i*2.39996,r=1.6+(i%11)*.42,z=3.5-(i/220)*45;
+   fPos.push(Math.cos(a)*r,Math.sin(a)*r*.65+.5,z);
+   const warm=i%3===0;fCol.push(warm?.98:.52,warm?.82:.94,warm?.46:.78);
+  }
+  const fmGeo=new T.BufferGeometry();fmGeo.setAttribute('position',new T.Float32BufferAttribute(fPos,3));fmGeo.setAttribute('color',new T.Float32BufferAttribute(fCol,3));
+  const flightMotes=new T.Points(fmGeo,new T.PointsMaterial({size:.085,vertexColors:true,transparent:true,opacity:.68,depthWrite:false,blending:T.AdditiveBlending}));
+  world.add(flightMotes);computer.userData.flightMotes=flightMotes;
  const display=computer.userData.display;display.position.z=.044;display.material=new T.ShaderMaterial({uniforms:{uTime:{value:0},uReveal:{value:0}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 vUv;uniform float uTime;uniform float uReveal;
  float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
  void main(){
@@ -1122,7 +1150,15 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
  let customBox=dialog.querySelector('#journeyCustomWidget');
  if(!customBox){customBox=document.createElement('div');customBox.id='journeyCustomWidget';dialog.querySelector('#journeyInspect').before(customBox);}
  customBox.innerHTML='';
- if(activeChapter===4&&step===3){
+ if(activeChapter===0){
+  customBox.innerHTML=`<div class="gamepad-hud"><button type="button" id="toggleStackMerge">${assembly?.userData.stackMerged?'✦ Expand 4 Layers':'✦ Reassemble Core'}</button></div>`;
+  const mBtn=customBox.querySelector('#toggleStackMerge');
+  if(mBtn)mBtn.onclick=()=>{if(!assembly)return;assembly.userData.stackMerged=!assembly.userData.stackMerged;window._sfx?.gateSwitch(assembly.userData.stackMerged);mBtn.textContent=assembly.userData.stackMerged?'✦ Expand 4 Layers':'✦ Reassemble Core';renderSoon();};
+ }else if(activeChapter===5){
+  customBox.innerHTML=`<div class="key-hint-pill">✦ Spotlight Gallery · Sweep mouse across all 4 exhibits to illuminate & magnify</div>`;
+ }else if(activeChapter===4&&step<=2){
+  customBox.innerHTML=`<div class="key-hint-pill">✦ 3D Spatial Flythrough · Move mouse to steer flight camera · Scroll to fly forward</div>`;
+ }else if(activeChapter===4&&step===3){
   customBox.innerHTML=`<div class="key-hint-pill">⌨ Click the 3D gate or use W / A / S / D keys to walk onto the switch</div>`;
  }else if(activeChapter===1&&step>=2&&step<=3){
   customBox.innerHTML=`<div class="qa-split-card"><div class="qa-split-head"><span>Website QA Fixer</span><span id="qaPctLabel">50% Fixed</span></div><div class="qa-split-stage" id="qaSplitStage" style="--qa-pct:50%"><div class="qa-before"><strong>BEFORE QA</strong><span>Broken mobile nav · Low contrast · Overflow</span></div><div class="qa-after"><strong>AFTER JASPER QA ✓</strong><span>Clean responsive grid · WCAG AA contrast · 0 errors</span></div></div><input id="qaSplitRange" type="range" min="0" max="100" value="50" aria-label="Slide to compare website before and after QA fixes"></div>`;
@@ -1150,17 +1186,34 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
  const travel=progress;computer.visible=travel<1.55;forest.visible=travel>=1.55&&travel<2.55;projectDetails[0].visible=travel>=2.55&&travel<3.55;room.visible=travel>=3.55&&travel<4.55;projectDetails[1].visible=travel>=4.55;forest.position.z=-18;room.position.z=-36;
  parts.forEach(o=>{o.position.copy(o.userData.assembled);o.scale.setScalar(1);});
  computer.userData.animatedScreen.uniforms.uTime.value=performance.now()*.001;computer.userData.animatedScreen.uniforms.uReveal.value=ease(clamp(progress*1.6,0,1));
- if(travel<1.55){const q=ease(clamp(travel,0,1));eye.set(.35*(1-q),T.MathUtils.lerp(1.1,.45,q),T.MathUtils.lerp(small?10:7.2,small?7.4:4.8,q));look.set(0,q*.32,-q*.65);computer.rotation.y=-.10*(1-q);}
- else if(travel<2.55){eye.set(.9,1.8,-18+(small?10.5:8.5));look.set(0,.20,-19);}
- else if(travel<3.55){eye.set(.7,1.9,-18+(small?8.8:6.8));look.set(0,-.1,-18);projectDetails[0].userData.platform.position.y=switched?2.35:.25;projectDetails[0].userData.signal.material.color.setHex(switched?0xffd97d:0x528275);}
- else if(travel<4.55){eye.set(4.6,2.6,-36+(small?9:7.2));look.set(-.25,.2,-36.7);}
- else{eye.set(.8,3.6,-36+(small?7.7:5.2));look.set(0,-.45,-36);}
+ if(travel<1.55){const q=ease(clamp(travel,0,1));eye.set(.35*(1-q)+hoverMX*.55,T.MathUtils.lerp(1.1,.45,q)+hoverMY*.32,T.MathUtils.lerp(small?10:7.2,small?7.4:4.6,q));look.set(hoverMX*.25,q*.32+hoverMY*.15,-q*.85);computer.rotation.y=-.10*(1-q);}
+ else if(travel<2.55){eye.set(.9+hoverMX*1.15,1.8+hoverMY*.55,-18+(small?10.5:8.2));look.set(hoverMX*.45,.20+hoverMY*.2,-19.2);}
+ else if(travel<3.55){eye.set(.7+hoverMX*.95,1.9+hoverMY*.48,-18+(small?8.8:6.6));look.set(hoverMX*.35,-.1,-18);projectDetails[0].userData.platform.position.y=switched?2.35:.25;projectDetails[0].userData.signal.material.color.setHex(switched?0xffd97d:0x528275);}
+ else if(travel<4.55){eye.set(4.6+hoverMX*.85,2.6+hoverMY*.45,-36+(small?9:7.0));look.set(-.25+hoverMX*.3,.2,-36.7);}
+ else{eye.set(.8+hoverMX*.65,3.6+hoverMY*.35,-36+(small?7.7:5.2));look.set(0,-.45,-36);}
+ if(computer.userData.flightMotes){computer.userData.flightMotes.rotation.z=performance.now()*.00018+hoverMX*.12;}
  room.userData.honours.visible=false;
  }
  else if(assembly?.userData.sequence){
   const seq=assembly.userData.sequence;look.set(0,0,0);eye.set(.4,.7,small?9.3:7.3);assembly.rotation.set(0,0,0);
   if(seq==='identity-atlas'){
-   assembly.children.forEach((o,i)=>{const d=i-progress,vis=Math.abs(d)<.68,sc=vis?ease(1-Math.abs(d)/.68):0;o.visible=vis;o.position.set(d*7.8,-Math.abs(d)*.45,-Math.abs(d)*3.6);o.scale.setScalar(Math.max(.001,sc));o.rotation.y=d*.42;});eye.set(.25+Math.sin(progress*1.1)*.55,.55+Math.cos(progress)*.18,small?9.8:7.8);
+   // Layered Deconstruction & Reassembly: All 4 glass-framed identity layers visible along Z-depth; active layer slides forward or all 4 merge into one core!
+   const merged=!!assembly.userData.stackMerged;
+   assembly.children.forEach((o,i)=>{
+    const d=i-progress,active=Math.max(0,1-Math.abs(d));
+    o.visible=true;
+    if(merged){
+     o.position.set(0,.05,(1.5-i)*.42);
+     o.scale.setScalar(.86);
+     o.rotation.y=hoverMX*.32+(i-1.5)*.06;
+    }else{
+     o.position.set(d*2.15,-Math.abs(d)*.24,active*.65-Math.abs(d)*2.25);
+     o.scale.setScalar(.66+active*.38);
+     o.rotation.y=d*-.24+hoverMX*.14;
+    }
+    if(o.userData.sliceRim?.material){o.userData.sliceRim.material.opacity=merged?.48:(.16+active*.48);}
+   });
+   eye.set(.18+hoverMX*.45,.52+hoverMY*.25,small?10.4:8.2);
   }
   if(seq==='work'){
    const open=ease(clamp(progress*1.8,0,1)),away=ease(clamp((progress-.45)*1.8,0,1));
@@ -1178,7 +1231,28 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
    const row=7.4;assembly.children.forEach((o,i)=>{const d=i-progress,vis=Math.abs(d)<.72,sc=vis?ease(1-Math.abs(d)/.72):0;o.visible=vis;o.position.set(.65+d*row,-Math.abs(d)*.35,-Math.abs(d)*2.4);o.scale.setScalar(Math.max(.001,sc));o.rotation.y=-.16+d*.32;o.userData.cover.rotation.y=-2.85*ease(clamp(1-Math.abs(d)*1.2,0,1));});eye.set(.15+Math.sin(progress)*.4,.30,small?10.6:8.1);
   }
   if(seq==='awards'){
-   assembly.userData.components.forEach((o,i)=>{const d=i-progress,vis=Math.abs(d)<.68,mag=(i===0&&trophyLit)?1.28:1.0,lift=(i===0&&trophyLit)?.24:0,sc=vis?1.12*mag*ease(1-Math.abs(d)/.68):0;o.visible=vis;o.position.set(d*7.8,-Math.abs(d)*.35+lift,-Math.abs(d)*3.4+(i===0&&trophyLit?.45:0));o.scale.setScalar(Math.max(.001,sc));o.rotation.y=d*.45+(i===0&&trophyLit?.22:0);});eye.set(.25+Math.sin(progress*1.2)*.5,.65,small?9.6:7.7);
+   // 360° Dark-Room Museum Spotlight Gallery: ALL 4 honors on pedestals simultaneously; mouse spotlight elevates & magnifies the focused exhibit!
+   const focusIdx=clamp(Math.round(progress),0,3);
+   const spot=assembly.userData.museumSpot,pool=assembly.userData.spotPool;
+   const focusComp=assembly.userData.components[focusIdx];
+   if(spot&&focusComp){
+    const tp=focusComp.userData.arcPos;
+    spot.target.position.lerp(new T.Vector3(tp.x,0,tp.z),.18);
+    spot.position.lerp(new T.Vector3(tp.x*.75,4.8,3.2),.18);
+    if(pool)pool.position.lerp(new T.Vector3(tp.x,-1.18,tp.z),.18);
+   }
+   assembly.userData.components.forEach((o,i)=>{
+    const isFocus=i===focusIdx,ap=o.userData.arcPos;
+    const mag=isFocus?(trophyLit?1.32:1.18):.78;
+    const lift=isFocus?(trophyLit?.38:.24):-.08;
+    o.visible=true;
+    o.position.set(ap.x,lift,ap.z+(isFocus?.42:0));
+    o.scale.setScalar(mag);
+    o.rotation.y=(isFocus?hoverMX*.45:.18*(i-1.5));
+    const ped=assembly.userData.pedestals?.[i];
+    if(ped?.userData.rimMat){ped.userData.rimMat.emissiveIntensity=isFocus?1.15:.12;}
+   });
+   eye.set(hoverMX*.55,.95+hoverMY*.25,small?11.2:8.6);look.set(0,-.15,0);
   }
   if(seq==='skills'){
    const hub=assembly.userData.masterHub;
@@ -1495,6 +1569,13 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
   if(dragState){const dx=e.clientX-dragState.x,dy=e.clientY-dragState.y;if(Math.hypot(dx,dy)>8)dragState.moved=true;if(Math.abs(dx)>Math.abs(dy))spinTarget=dragState.spin+dx*.006;else targetProgress=clamp(dragState.progress-dy/260,0,chapters[activeChapter].steps.length-1);renderSoon();return;}
   renderSoon();
   cursor.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(cursor,camera);
+  if(activeChapter===5&&assembly?.userData.components){
+   const awHits=ray.intersectObjects(assembly.userData.components,true);
+   if(awHits.length){
+    let n=awHits[0].object;while(n&&n!==assembly&&n.userData.step===undefined)n=n.parent;
+    if(n?.userData.step!==undefined&&Math.round(targetProgress)!==n.userData.step){targetProgress=n.userData.step;window._sfx?.hover(n.userData.step);renderSoon();}
+   }
+  }
   if(activeChapter===4&&Math.round(progress)===5&&projectDetails[1]?.visible){
    const hits=ray.intersectObject(projectDetails[1],true);
    let found=null;
@@ -1528,6 +1609,10 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
   // Every direct click on ANY 3D model fires a 3D golden shockwave ripple + particle burst right at the collision point!
   spawn3DBurst(hits[0].point);
   const st=Math.round(progress),inspect=dialog.querySelector('#journeyInspect');
+  if(activeChapter===0&&assembly){
+   let n=hits[0].object;while(n&&n!==assembly&&n.userData.step===undefined)n=n.parent;
+   if(n?.userData.step!==undefined&&n.userData.step!==st){go(n.userData.step);window._sfx?.hover(n.userData.step);return;}
+  }
   for(const hit of hits){
    let o=hit.object;
    while(o&&o!==world&&!o.userData.clueKey&&o.userData.qaId===undefined&&o.name!=='forest_lantern')o=o.parent;
