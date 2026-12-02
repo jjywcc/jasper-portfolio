@@ -164,14 +164,14 @@
     /* Scrolling Track with Alternating 50/50 Split-Screen Editorial Cards */
     .tour-chapters { position: relative; z-index: 10; margin-top: -100vh; pointer-events: none; }
     .chapter-step {
-      min-height: 135vh;
+      min-height: 138vh;
       display: flex; align-items: center;
-      padding: 12vh clamp(18px, 4vw, 56px);
+      padding: 14vh clamp(18px, 4vw, 56px) 18vh;
     }
     .chapter-step.step-hero {
-      min-height: 108vh;
+      min-height: 112vh;
       align-items: flex-end;
-      padding-bottom: 12vh;
+      padding-bottom: 92px;
     }
     .chapter-step.align-right { justify-content: flex-end; }
     .chapter-step.align-left { justify-content: flex-start; }
@@ -312,7 +312,10 @@
       position: fixed; inset: auto 0 18px; z-index: 60;
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 clamp(16px, 3vw, 36px); pointer-events: none;
+      transition: opacity .35s;
     }
+    .bottom-dock.is-hidden { opacity: 0; }
+    .bottom-dock.is-hidden > * { pointer-events: none; }
     .bottom-dock > * { pointer-events: auto; }
     .chapter-pills {
       display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px;
@@ -587,7 +590,7 @@
     // Step 3 (Right card): Pan report left + zoom cleanly into Bottom-Left Article 03
     // Step 4 (Left card):  Pan report right + zoom cleanly into Bottom-Right Article 04
     const poses = [
-      { tx: 0,    ty: 0,    sc: 0.96, rx: 4,  ry: 0  },
+      { tx: 0,    ty: -6,   sc: 0.86, rx: 4,  ry: 0  },
       { tx: 2,    ty: 14,   sc: 1.48, rx: 2,  ry: 6  },
       { tx: -2,   ty: 14,   sc: 1.48, rx: 2,  ry: -6 },
       { tx: 2,    ty: -19,  sc: 1.48, rx: -2, ry: 6  },
@@ -631,6 +634,11 @@
           t.classList.toggle('is-focus', best > 0 && i === best - 1);
           t.classList.toggle('is-dim', best > 0 && i !== best - 1);
         });
+      }
+      const summaryEl = document.getElementById('profile-facts');
+      const dockEl = document.querySelector('.bottom-dock');
+      if (summaryEl && dockEl) {
+        dockEl.classList.toggle('is-hidden', summaryEl.getBoundingClientRect().top < window.innerHeight * 0.72);
       }
       target = getPose(activeIdx);
     }
