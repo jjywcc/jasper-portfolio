@@ -99,7 +99,7 @@
     .chapter-step.step-hero {
       min-height: 112vh;
       align-items: flex-end;
-      padding-bottom: 92px;
+      padding-bottom: 124px;
     }
     .chapter-step.align-right { justify-content: flex-end; }
     .chapter-step.align-left { justify-content: flex-start; }
@@ -530,7 +530,7 @@
       } else if (i === 2) {
         loadInto('assets/models/controller.glb?v=v23', modelHolder, 1.72, 0.28, 0.38);
       } else {
-        loadInto('assets/models/laptop.glb?v=v23', modelHolder, 1.82, 0.05, -0.45);
+        loadInto('assets/models/skill_web.glb?v=v23', modelHolder, 1.82, 0.02, -0.45);
       }
     });
 
@@ -599,6 +599,8 @@
         topBadge.textContent = steps[best].dataset.label;
         nextBtn.textContent = 'Next: ' + steps[best].dataset.next + ' ↓';
         pills.forEach((b, i) => b.classList.toggle('is-active', i === best));
+        const swayEl = document.querySelector('.sway-hint');
+        if (swayEl) swayEl.style.opacity = best === 0 ? '1' : '0';
         hotspots.forEach((h, i) => h.classList.toggle('is-dim', best > 0 && i !== best - 1));
         pedRings.forEach((m, i) => { m.emissiveIntensity = (best === 0 || i === best - 1) ? 0.95 : 0.12; });
         targetPose = getCameraPose(best);
