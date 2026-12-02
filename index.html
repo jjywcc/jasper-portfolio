@@ -937,32 +937,67 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
  }
  function controller(parent){const g=group(parent);loadSingleBlenderModel('controller',g);return g;}
  function buildIdentity(){
-  assembly=group();assembly.userData.sequence='identity-atlas';
-  for(let i=0;i<4;i++){const station=group(assembly);station.userData.step=i;
-   if(i===0){
-    const bustHolder=group(station);bustHolder.position.set(-.82,.02,.10);
-    const mini=createApprovedMiniature?createApprovedMiniature():null;
-    if(mini){mini.scale.multiplyScalar(.62);bustHolder.add(mini);}else{const f=human(bustHolder);f.scale.setScalar(.84);}
-    const plinth=mesh(new T.CylinderGeometry(.55,.64,.16,48),new T.MeshPhysicalMaterial({color:0x11141b,metalness:.7,roughness:.25,clearcoat:.5}),bustHolder);plinth.position.y=-.92;
-    const plinthRim=torus(.58,.012,0xc9ae7e,bustHolder,0,-.84,0);plinthRim.rotation.x=Math.PI/2;
-    const frame=group(station);frame.position.set(.74,.18,.15);
-    box(1.55,1.75,.10,0x17202b,frame);
-    printedPlane(texture('assets/profile-me.jpg'),1.40,1.60,frame,0,0,.065);
-    const backCard=printedPlane(printTexture(['JASPER · HK','Year 2 · Artificial Intelligence','Saint Francis University','Unity 3D · Creative Web','Build. Play. Connect.'],'#c9ae7e',true),1.40,1.60,frame,0,0,-.065);
-    backCard.rotation.y=Math.PI;
-    for(const x of[-.74,.74])box(.025,1.65,.03,0xc9ae7e,frame,x,0,.08);
-    assembly.userData.bioFrame=frame;assembly.userData.bioFlipped=false;
+  assembly=group();assembly.userData.sequence='identity-atlas';assembly.userData.reportOverview=false;
+  // Photorealistic 3D Editorial Personal Report / Dossier Sheet
+  const board=group(assembly);
+  box(4.86,3.38,.08,0x0c1017,board,0,0,-.06);
+  // Subtle champagne-gold perimeter trim
+  box(4.90,.028,.09,0xc9ae7e,board,0,1.69,-.05);
+  box(4.90,.028,.09,0xc9ae7e,board,0,-1.69,-.05);
+  box(.028,3.40,.09,0xc9ae7e,board,-2.43,0,-.05);
+  box(.028,3.40,.09,0xc9ae7e,board,2.43,0,-.05);
+  // Crisp Masthead Banner across the top of the Personal Report
+  const headC=document.createElement('canvas');headC.width=1600;headC.height=160;
+  const hx=headC.getContext('2d');
+  hx.fillStyle='#0c1017';hx.fillRect(0,0,1600,160);
+  hx.fillStyle='#c9ae7e';hx.fillRect(48,136,1504,2);
+  hx.fillStyle='#c9ae7e';hx.font='600 26px Inter, sans-serif';hx.fillText('PERSONAL REPORT  ·  DOSSIER 01',48,54);
+  hx.fillStyle='#f4f2ee';hx.font='500 50px Georgia, serif';hx.fillText('Jasper — Artificial Intelligence · Saint Francis University, Hong Kong',48,112);
+  const headTex=new T.CanvasTexture(headC);headTex.colorSpace=T.SRGBColorSpace;headTex.userData.owned=true;
+  printedPlane(headTex,4.55,.44,board,0,1.40,.01);
+
+  const reportArticles=[
+   {num:'01',tag:'IDENTITY',title:'A curious mind.',lead:'Year 2 · Artificial Intelligence · Hong Kong',lines:['Studying Artificial Intelligence at Saint Francis','University. I enjoy gaming, designing thoughtful','websites, and connecting with new people.','• Learning through code, play & conversation'],pos:[-1.12,.48,.05],photo:true},
+   {num:'02',tag:'SYSTEMS',title:'Think in systems.',lead:'Mathematics · Code · Statistics · Algorithms',lines:['Building a rigorous foundation for practical AI','by breaking complex challenges into clear steps.','• Decompose problems into testable modules','• Measure assumptions before optimizing'],pos:[1.12,.48,.05],photo:false},
+   {num:'03',tag:'GAMES',title:'Play, then build.',lead:'Unity 3D · Cooperative Puzzles · Interaction',lines:['Exploring how great games guide attention and','make every interaction feel tactile and clear.','• Cooperative 2D & 3D puzzle mechanics','• Environmental storytelling without clutter'],pos:[-1.12,-.88,.05],photo:false},
+   {num:'04',tag:'WEB CRAFT',title:'Make it worth exploring.',lead:'HTML · CSS · JavaScript · Three.js',lines:['Dedicated to crafting interactive websites that','feel memorable, responsive, and effortless to use.','• Editorial typography meets real-time 3D','• Feedback and curiosity keep every build moving'],pos:[1.12,-.88,.05],photo:false}
+  ];
+  assembly.userData.reportCards=[];
+  reportArticles.forEach((art,i)=>{
+   const card=group(assembly);
+   card.userData.step=i;
+   card.userData.basePos=new T.Vector3(...art.pos);
+   card.position.copy(card.userData.basePos);
+   const cw=2.12,ch=1.24;
+   // Backing slate plate
+   box(cw,ch,.045,0x121822,card,0,0,0);
+   // Glowing gold active border
+   const rimMat=new T.MeshStandardMaterial({color:0xc9ae7e,emissive:0xc9ae7e,emissiveIntensity:.15,metalness:.85,roughness:.22});
+   const topR=mesh(new T.BoxGeometry(cw+.04,.024,.055),rimMat,card);topR.position.set(0,ch/2,0);
+   const botR=mesh(new T.BoxGeometry(cw+.04,.024,.055),rimMat,card);botR.position.set(0,-ch/2,0);
+   const lR=mesh(new T.BoxGeometry(.024,ch+.04,.055),rimMat,card);lR.position.set(-cw/2,0,0);
+   const rR=mesh(new T.BoxGeometry(.024,ch+.04,.055),rimMat,card);rR.position.set(cw/2,0,0);
+   card.userData.rimMat=rimMat;
+   // High-resolution 1024x600 editorial article canvas texture
+   const c=document.createElement('canvas');c.width=1024;c.height=600;
+   const x=c.getContext('2d');
+   x.fillStyle='#131924';x.fillRect(0,0,1024,600);
+   x.fillStyle='#c9ae7e';x.fillRect(46,48,72,6);
+   x.font='600 24px Inter, sans-serif';x.fillText(`${art.num}  ·  ${art.tag}`,134,58);
+   const textLeft=art.photo?332:46;
+   x.fillStyle='#f5f3ef';x.font='500 46px Georgia, serif';x.fillText(art.title,textLeft,136);
+   x.fillStyle='#c9ae7e';x.font='500 25px Inter, sans-serif';x.fillText(art.lead,textLeft,186);
+   x.fillStyle='#cbd5e1';x.font='400 27px Inter, sans-serif';
+   art.lines.forEach((ln,li)=>x.fillText(ln,textLeft,254+li*52));
+   const tex=new T.CanvasTexture(c);tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=4;tex.userData.owned=true;
+   printedPlane(tex,cw-.06,ch-.06,card,0,0,.028);
+   if(art.photo){
+    const photoM=printedPlane(texture('assets/profile-me.jpg'),.54,.68,card,-.68,-.04,.034);
+    const pRim=box(.57,.71,.01,0xc9ae7e,card,-.68,-.04,.029);
    }
-   if(i===1){const sys=group(station);sys.scale.setScalar(1.22);loadSingleBlenderModel('systems',sys);assembly.userData.sysGroup=sys;assembly.userData.sysExploded=false;}
-   if(i===2){const game=controller(station);game.scale.setScalar(1.12);station.rotation.x=-.08;assembly.userData.ctrlGroup=game;assembly.userData.ctrlColorIdx=0;}
-   if(i===3){
-    const laptop=createPortfolioProduct('laptop');laptop.scale.setScalar(.85);station.add(laptop);
-    const uiTex=printTexture(['MAKE IT CLEAR.','HTML: meaningful structure','CSS: responsive layouts','JavaScript: useful feedback','Build. Test. Refine.'],'#c9ae7e',true);
-    const codeTex=printTexture(['<section id="orbit">','  <canvas class="webgl" />','  <nav aria-label="Worlds">','    display: grid;','    backdrop-filter: blur(22px);','</section>'],'#38bdf8',true);
-    const display=laptop.userData.display;display.material=new T.MeshBasicMaterial({map:uiTex});display.position.z=.044;
-    assembly.userData.lapDisplay=display;assembly.userData.lapUiTex=uiTex;assembly.userData.lapCodeTex=codeTex;assembly.userData.lapShowCode=false;
-   }
-  }base();
+   assembly.userData.reportCards.push(card);
+  });
+  base();
  }
  function buildSheets(){
   assembly=createPortfolioProduct('briefcase');world.add(assembly);assembly.userData.sequence='work';
@@ -1170,7 +1205,7 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
  }
  dialog.querySelector('#journeyCopy').scrollTop=0;if(!reduced.matches)dialog.querySelector('#journeyCopy').animate([{opacity:.35,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:450,easing:'cubic-bezier(.2,.65,.3,1)'});}
  function size(){if(!renderer||!dialog.open)return;const w=mount.clientWidth,h=mount.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();renderSoon();}
- function go(step){targetProgress=clamp(step,0,chapters[activeChapter].steps.length-1);renderSoon();}
+ function go(step){if(assembly)assembly.userData.reportOverview=false;targetProgress=clamp(step,0,chapters[activeChapter].steps.length-1);renderSoon();}
  function showScene(){const c=chapters[activeChapter],part=Math.round(progress);world.rotation.y=0;world.rotation.x=0;
  let eye=new T.Vector3(.25,1.2,8.7),look=new T.Vector3(0,0,0);const small=mount.clientWidth<600;if(small)eye.z+=2.1;
  if(c.kind==='computer'){
@@ -1188,7 +1223,27 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
  else if(assembly?.userData.sequence){
   const seq=assembly.userData.sequence;look.set(0,0,0);eye.set(.4,.7,small?9.3:7.3);assembly.rotation.set(0,0,0);
   if(seq==='identity-atlas'){
-   assembly.children.forEach((o,i)=>{const d=i-progress,vis=Math.abs(d)<.68,sc=vis?ease(1-Math.abs(d)/.68):0;o.visible=vis;o.position.set(d*7.8,-Math.abs(d)*.45,-Math.abs(d)*3.6);o.scale.setScalar(Math.max(.001,sc));o.rotation.y=d*.42;});eye.set(.25+Math.sin(progress*1.1)*.55,.55+Math.cos(progress)*.18,small?9.8:7.8);
+   // Scroll-to-Magnify Personal Report: scrolling smoothly zooms the 3D camera into each article & elevates it off the report sheet!
+   const cards=assembly.userData.reportCards||[];
+   const idx=clamp(Math.round(progress),0,Math.max(0,cards.length-1));
+   const ov=!!assembly.userData.reportOverview;
+   cards.forEach((card,i)=>{
+    const bp=card.userData.basePos;
+    const isFocus=!ov&&i===idx;
+    const liftZ=isFocus?.36:.05;
+    const sc=isFocus?1.15:(.98);
+    card.position.lerp(new T.Vector3(bp.x,bp.y,liftZ),.22);
+    card.scale.lerp(new T.Vector3(sc,sc,sc),.22);
+    if(card.userData.rimMat){card.userData.rimMat.emissiveIntensity=isFocus?1.15:.12;}
+   });
+   if(ov||!cards[idx]){
+    eye.set(hoverMX*.45,.08+hoverMY*.25,small?8.6:6.4);
+    look.set(0,.05,0);
+   }else{
+    const bp=cards[idx].userData.basePos;
+    eye.set(bp.x*.78+hoverMX*.22,bp.y*.78+hoverMY*.14,small?5.4:3.95);
+    look.set(bp.x*.92,bp.y*.92,.28);
+   }
   }
   if(seq==='work'){
    const open=ease(clamp(progress*1.8,0,1)),away=ease(clamp((progress-.45)*1.8,0,1));
@@ -1243,33 +1298,16 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
  function renderSoon(){if(dialog.open&&!frame)frame=requestAnimationFrame(tick);}
  window.addEventListener('portfolio-asset-ready',()=>renderSoon());
  function close(){if(!dialog.open)return;const oldTip=dialog.querySelector('#clueHoverTip');if(oldTip)oldTip.hidden=true;cancelAnimationFrame(frame);frame=0;dialog.close();if(orbitSnapshot)Object.assign(spatial,orbitSnapshot);chapterOpen=false;body.classList.remove('chapter-exploring');stage.inert=false;requestDraw();savedFocus?.focus({preventScroll:true});}
- launchChapter=index=>{if(index<0||index>=chapters.length)return;if(menuOpen)closeMenu(false);if(gridOpen)showGrid(false);savedFocus=document.activeElement;orbitSnapshot={...spatial};chapterOpen=true;body.classList.add('chapter-exploring');stage.inert=true;activeChapter=index;journeyBorn=performance.now();progress=targetProgress=0;activeStep=-1;spin=spinTarget=-.09;switched=false;init();clear();switch(chapters[index].kind){case'identity':buildIdentity();break;case'sheets':buildSheets();break;case'book':buildBook();break;case'network':buildNetwork();break;case'computer':buildComputer();break;case'honours':buildHonours();break;}dialog.showModal();if(chapterGalaxy){chapterGalaxy.resize();chapterGalaxy.start();}size();setCopy(0);renderSoon();dialog.querySelector('#closeJourney').focus({preventScroll:true});};
+ launchChapter=index=>{if(index<0||index>=chapters.length)return;if(index===0){location.href='about.html';return;}if(menuOpen)closeMenu(false);if(gridOpen)showGrid(false);savedFocus=document.activeElement;orbitSnapshot={...spatial};chapterOpen=true;body.classList.add('chapter-exploring');stage.inert=true;activeChapter=index;journeyBorn=performance.now();progress=targetProgress=0;activeStep=-1;spin=spinTarget=-.09;switched=false;init();clear();switch(chapters[index].kind){case'identity':buildIdentity();break;case'sheets':buildSheets();break;case'book':buildBook();break;case'network':buildNetwork();break;case'computer':buildComputer();break;case'honours':buildHonours();break;}dialog.showModal();if(chapterGalaxy){chapterGalaxy.resize();chapterGalaxy.start();}size();setCopy(0);renderSoon();dialog.querySelector('#closeJourney').focus({preventScroll:true});};
  dialog.querySelector('#closeJourney').addEventListener('click',close);dialog.addEventListener('cancel',e=>{e.preventDefault();close();});dialog.querySelector('#journeyPrevious').addEventListener('click',()=>go(Math.round(targetProgress)-1));dialog.querySelector('#journeyNext').addEventListener('click',()=>go(Math.round(targetProgress)+1));
  let binRange=1024,webMorphIdx=0,eduUnfolded=false,skillsExploded=false,domExpanded=false,codeLineIdx=0,trophyLit=false;
  dialog.querySelector('#journeyTest').addEventListener('click',()=>{
   const inspect=dialog.querySelector('#journeyInspect'),st=Math.round(progress);
   if(activeChapter===0){
    window._sfx?.gateSwitch(true);
-   if(st===0&&assembly?.userData.bioFrame){
-    assembly.userData.bioFlipped=!assembly.userData.bioFlipped;
-    assembly.userData.bioFrame.rotation.y=assembly.userData.bioFlipped?Math.PI:0;
-    inspect.textContent=assembly.userData.bioFlipped?'3D Profile Flipped · Laser-etched SFU Hong Kong bio card revealed!':'Front Portrait View restored.';
-   }else if(st===1&&assembly?.userData.sysGroup){
-    assembly.userData.sysExploded=!assembly.userData.sysExploded;
-    const ex=assembly.userData.sysExploded;
-    assembly.userData.sysGroup.scale.setScalar(ex?1.36:1.22);
-    spinTarget+=Math.PI*.5;
-    inspect.textContent=ex?'Systems Transceiver Engaged · Signal logic & analytical controls magnified in 3D!':'Systems Console Restored.';
-   }else if(st===2&&assembly?.userData.ctrlGroup){
-    const cg=assembly.userData.ctrlGroup;
-    cg.rotation.z=.18;cg.position.y=.18;spinTarget+=Math.PI*.4;
-    setTimeout(()=>{cg.rotation.z=0;cg.position.y=0;renderSoon();},240);
-    inspect.textContent='Gamepad Impulse Fired · Tactile rumble & 3D controller inspection!';
-   }else if(st===3&&assembly?.userData.lapDisplay){
-    assembly.userData.lapShowCode=!assembly.userData.lapShowCode;
-    assembly.userData.lapDisplay.material.map=assembly.userData.lapShowCode?assembly.userData.lapCodeTex:assembly.userData.lapUiTex;
-    assembly.userData.lapDisplay.material.needsUpdate=true;
-    inspect.textContent=assembly.userData.lapShowCode?'3D Screen Switched → Live HTML5 / CSS Glassmorphism Source Code.':'3D Screen Switched → Rendered Editorial UI Preview.';
+   if(assembly){
+    assembly.userData.reportOverview=!assembly.userData.reportOverview;
+    inspect.textContent=assembly.userData.reportOverview?'Full Personal Report Overview · Scroll or click any of the 4 articles to zoom in!':`Magnified Article 0${st+1} · Scroll to glide & zoom to the next section.`;
    }
    inspect.hidden=false;
   }else if(activeChapter===4){
@@ -1465,7 +1503,7 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
   obj.traverse(n=>{if(n.isMesh&&n.material&&'emissive' in n.material){n.material.emissive.setHex(on?0x6e5424:0x000000);}});
  }
  const hoverHints={
-  0:['✦ Click 3D Frame to Flip Bio Card','✦ Click Transceiver to Inspect Systems','✦ Click Gamepad to Trigger Impulse','✦ Click Laptop Screen for Code ↔ UI'],
+  0:['✦ Scroll to Magnify Next Article · Click for Full Report','✦ Scroll to Magnify Next Article · Click for Full Report','✦ Scroll to Magnify Next Article · Click for Full Report','✦ Scroll to Magnify Next Article · Click for Full Report'],
   1:['✦ Click Case to Unpack Experience','✦ Click to Highlight Each Work Artifact','✦ Click Notebook to Inspect QA Notes','✦ Click Laptop or Drag QA Slider','✦ Click Clipboard to Rotate 360°'],
   2:['✦ Click AI Camera to Sweep Vision','✦ Click Chess to Halve Binary Search','✦ Click Circuit to Run n=100 Statistics','✦ Click Design Board to Morph Viewport'],
   3:['✦ Click Tool Chest to Inspect Toolkit','✦ Click Console to Run Python Trace','✦ Click Studio Screen to Inspect Web','✦ Click Cinema Camera to Project Unity','✦ Click or Move Mouse on Megaphone'],
@@ -1522,7 +1560,7 @@ if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.ya
   const st=Math.round(progress),inspect=dialog.querySelector('#journeyInspect');
   if(activeChapter===0&&assembly){
    let n=hits[0].object;while(n&&n!==assembly&&n.userData.step===undefined)n=n.parent;
-   if(n?.userData.step!==undefined&&n.userData.step!==st){go(n.userData.step);window._sfx?.hover(n.userData.step);return;}
+   if(n?.userData.step!==undefined&&(assembly.userData.reportOverview||n.userData.step!==st)){assembly.userData.reportOverview=false;go(n.userData.step);window._sfx?.hover(n.userData.step);return;}
   }
   for(const hit of hits){
    let o=hit.object;

@@ -1,1 +1,683 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Jasper’s interactive portfolio: artificial intelligence, web design and games at Saint Francis University, Hong Kong."><meta name="theme-color" content="#000000"><title>About me — Jasper</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/experience.css?v=content-atlas-final2"><link rel="stylesheet" href="assets/cosmos-upgrade.css?v=cosmic2"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html" aria-label="Jasper home">J<span class="brand-dot">.</span><span class="brand-name">JASPER<br><small>PERSONAL COLLECTION</small></span></a><nav aria-label="Main navigation"><a href="index.html#collection">Collection</a><a href="projects.html" >Projects</a><a class="contact-link" href="contact.html">Let’s talk</a></nav></header><main id="main" class="document-main story-document" data-layout="profile"><a class="back-link" href="index.html?section=about">Back to the collection</a><header class="document-heading"><p class="eyebrow">JASPER’S PERSONAL COLLECTION</p><h1>Personal Information</h1><p>The person behind the projects.</p></header><section class="story-content"><figure class="chosen-profile-image"><img src="assets/profile-me.jpg" alt="Jasper’s chosen profile image"></figure><div class="profile-intro"><span class="story-eyebrow">HELLO, I’M JASPER</span><h3>A curious mind.<br>A creative habit.</h3><p>I’m a second-year Artificial Intelligence student at Saint Francis University in Hong Kong. I enjoy building playful websites, making games, and meeting new people.</p></div><dl class="profile-facts"><div><dt>University</dt><dd>Saint Francis University</dd></div><div><dt>Programme</dt><dd>Artificial Intelligence · Year 2</dd></div><div><dt>Based in</dt><dd>Hong Kong</dd></div><div><dt>Currently exploring</dt><dd>Algorithms, AI applications & Web development</dd></div></dl><div class="interest-tags"><span>Gaming</span><span>Creative websites</span><span>New connections</span></div><a class="contact-cta" href="mailto:a15034071711@gmail.com">Say hello · a15034071711@gmail.com</a></section><nav class="next-story" aria-label="Explore the portfolio"><a href="sitemap.html">Explore all sections</a><a href="awards.html">Achievements</a><a href="contact.html">Contact Jasper</a></nav></main><footer class="site-footer"><span>Made with curiosity, in Hong Kong.</span><nav aria-label="Footer navigation"><a href="about.html">About</a><a href="experience.html">Experience</a><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="sitemap.html">Site map</a></nav><small>A student coursework portfolio. Some experience and achievements are illustrative.</small></footer><script type="module" src="assets/page-experience.js?v=cosmic2"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Jasper’s Personal Report — Artificial Intelligence, Unity 3D, and Creative Web at Saint Francis University, Hong Kong.">
+  <meta name="theme-color" content="#070a10">
+  <title>Personal Report — Jasper</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    :root {
+      --bg: #080c14;
+      --stage-bg: #111827;
+      --card: rgba(12, 16, 25, 0.94);
+      --card-solid: #0d121c;
+      --ink: #f4f2ee;
+      --muted: #98a4b5;
+      --gold: #d4b986;
+      --gold-soft: rgba(212, 185, 134, 0.22);
+      --line: rgba(244, 242, 238, 0.12);
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+    body { margin: 0; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    /* Fixed Top Bar */
+    .top-bar {
+      position: fixed; inset: 0 0 auto; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px clamp(16px, 3vw, 36px);
+      background: linear-gradient(180deg, rgba(8,12,20,0.88) 0%, rgba(8,12,20,0) 100%);
+      pointer-events: none;
+    }
+    .top-bar > * { pointer-events: auto; }
+    .back-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 16px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(13,18,28,0.78);
+      backdrop-filter: blur(16px); font-size: 13px; letter-spacing: 0.02em;
+      transition: border-color .25s, background .25s;
+    }
+    .back-pill:hover { border-color: var(--gold); background: rgba(212,185,134,0.12); }
+    .journal-pill {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 7px 16px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(13,18,28,0.72);
+      backdrop-filter: blur(16px); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--muted);
+    }
+    .journal-pill strong { color: var(--gold); font-weight: 600; }
+    .top-links { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
+    .top-links a:hover { color: var(--ink); }
+
+    /* Sticky 100vh 3D Personal Report Stage */
+    .report-tour { position: relative; background: radial-gradient(ellipse 80% 70% at 50% 45%, #182336 0%, #0a0f18 72%, #06090f 100%); }
+    .sticky-stage {
+      position: sticky; top: 0; height: 100vh; width: 100%;
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+      perspective: 1500px; z-index: 1;
+    }
+    .stage-glow {
+      position: absolute; width: 720px; height: 720px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,185,134,0.16) 0%, rgba(56,189,248,0.06) 42%, transparent 72%);
+      pointer-events: none; transition: transform 0.8s cubic-bezier(.22,.61,.36,1);
+    }
+
+    /* 3D Dossier Sheet that pans, tilts & zooms smoothly on trackpad scroll! */
+    .dossier-rig {
+      position: relative;
+      width: min(860px, 86vw);
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.12s linear;
+    }
+    .dossier-sheet {
+      position: relative;
+      background: linear-gradient(155deg, #121926 0%, #0c111b 100%);
+      border: 1px solid rgba(212,185,134,0.34);
+      border-radius: 22px;
+      padding: clamp(18px, 2.4vw, 28px);
+      box-shadow: 0 38px 90px rgba(0,0,0,0.68), 0 0 0 1px rgba(255,255,255,0.04) inset;
+    }
+    .sheet-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
+      padding-bottom: 14px; margin-bottom: 18px;
+      border-bottom: 1px solid rgba(212,185,134,0.30);
+    }
+    .sheet-head small {
+      display: block; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 5px;
+    }
+    .sheet-head h2 {
+      margin: 0; font-family: var(--serif); font-size: clamp(18px, 2.2vw, 26px); font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+    .sheet-meta { text-align: right; font-size: 11px; color: var(--muted); line-height: 1.5; }
+
+    /* 2x2 Report Articles Grid */
+    .sheet-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .article-tile {
+      position: relative;
+      background: rgba(18, 25, 38, 0.82);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 14px;
+      padding: 18px;
+      transition: transform 0.6s cubic-bezier(.22,.61,.36,1), border-color 0.45s, opacity 0.45s, box-shadow 0.5s, background 0.45s;
+      cursor: pointer;
+    }
+    .article-tile.is-dim { opacity: 0.34; transform: scale(0.97); }
+    .article-tile.is-focus {
+      opacity: 1;
+      border-color: var(--gold);
+      background: linear-gradient(160deg, rgba(24,33,49,0.98) 0%, rgba(14,20,31,0.98) 100%);
+      box-shadow: 0 22px 54px rgba(0,0,0,0.62), 0 0 28px rgba(212,185,134,0.18);
+      transform: translateZ(26px) scale(1.03);
+      z-index: 4;
+    }
+    .tile-eyebrow {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+    }
+    .tile-plus {
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1px solid rgba(212,185,134,0.55);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14px; color: var(--gold); background: rgba(212,185,134,0.08);
+      transition: transform .3s, background .3s;
+    }
+    .article-tile:hover .tile-plus, .article-tile.is-focus .tile-plus {
+      background: var(--gold); color: #0a0f18; transform: scale(1.1);
+    }
+    .tile-row { display: flex; gap: 14px; align-items: flex-start; }
+    .tile-photo {
+      width: 74px; height: 92px; object-fit: cover; border-radius: 9px;
+      border: 1px solid rgba(212,185,134,0.4); flex-shrink: 0;
+    }
+    .article-tile h3 {
+      margin: 0 0 5px; font-family: var(--serif); font-size: clamp(16px, 1.6vw, 20px); font-weight: 500;
+    }
+    .article-tile .tile-lead {
+      font-size: 11px; color: var(--gold); margin: 0 0 8px; font-weight: 500;
+    }
+    .article-tile p {
+      margin: 0; font-size: 12px; line-height: 1.58; color: #c7d1de;
+    }
+    .tile-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
+    .tile-tags span {
+      font-size: 10px; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12); color: var(--muted);
+    }
+    .article-tile.is-focus .tile-tags span { border-color: rgba(212,185,134,0.42); color: var(--ink); }
+
+    /* Scrolling Track with Alternating 50/50 Split-Screen Editorial Cards */
+    .tour-chapters { position: relative; z-index: 10; margin-top: -100vh; pointer-events: none; }
+    .chapter-step {
+      min-height: 135vh;
+      display: flex; align-items: center;
+      padding: 12vh clamp(18px, 4vw, 56px);
+    }
+    .chapter-step.step-hero {
+      min-height: 108vh;
+      align-items: flex-end;
+      padding-bottom: 12vh;
+    }
+    .chapter-step.align-right { justify-content: flex-end; }
+    .chapter-step.align-left { justify-content: flex-start; }
+
+    .hero-caption {
+      max-width: 440px; pointer-events: auto;
+      background: rgba(10, 15, 24, 0.72); backdrop-filter: blur(18px);
+      border: 1px solid var(--line); border-radius: 22px; padding: 24px 28px;
+    }
+    .hero-caption small {
+      display: block; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 8px;
+    }
+    .hero-caption h1 {
+      margin: 0 0 10px; font-family: var(--serif); font-size: clamp(32px, 4vw, 48px);
+      font-weight: 500; line-height: 1.08;
+    }
+    .hero-caption p { margin: 0 0 16px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+    .cta-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 18px; border-radius: 999px;
+      background: var(--gold); color: #0a0f18; font-size: 13px; font-weight: 600;
+      transition: transform .2s, filter .2s;
+    }
+    .cta-pill:hover { transform: translateY(-1px); filter: brightness(1.06); }
+
+    /* Alternating 50% Dark Rounded Story Panel (Reference Site Signature!) */
+    .story-panel {
+      pointer-events: auto;
+      width: min(500px, 45vw);
+      background: var(--card);
+      backdrop-filter: blur(24px);
+      border: 1px solid rgba(212,185,134,0.22);
+      border-radius: 28px;
+      padding: clamp(26px, 3vw, 40px);
+      box-shadow: 0 32px 80px rgba(0,0,0,0.58);
+    }
+    /* Isometric Wireframe Motif Header */
+    .wire-motif {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
+    }
+    .wire-stack {
+      position: relative; width: 42px; height: 28px;
+    }
+    .wire-stack i {
+      position: absolute; left: 4px; width: 32px; height: 12px;
+      border: 1px solid rgba(244,242,238,0.42);
+      transform: skewX(-28deg) rotate(-12deg);
+    }
+    .wire-stack i:nth-child(1) { top: 0; }
+    .wire-stack i:nth-child(2) { top: 6px; opacity: 0.7; }
+    .wire-stack i:nth-child(3) { top: 12px; border-color: var(--gold); border-bottom-width: 2.5px; }
+    .wire-motif span {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--gold);
+    }
+    .story-panel h2 {
+      margin: 0 0 12px; font-family: var(--serif); font-size: clamp(28px, 3vw, 40px);
+      font-weight: 500; line-height: 1.12;
+    }
+    .story-panel .lead {
+      margin: 0 0 14px; font-size: 15px; color: var(--gold); font-weight: 400;
+    }
+    .story-panel p {
+      margin: 0 0 18px; font-size: 14.5px; line-height: 1.72; color: #c7d1de;
+    }
+    .story-points {
+      list-style: none; padding: 0; margin: 0 0 22px;
+      border-top: 1px solid var(--line);
+    }
+    .story-points li {
+      padding: 11px 0; border-bottom: 1px solid var(--line);
+      font-size: 13.5px; color: var(--ink);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .story-points li small { color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+    .panel-foot {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
+    }
+    .panel-foot button {
+      color: var(--gold); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: none;
+    }
+    .panel-foot button:hover { text-decoration: underline; }
+
+    /* Post-Tour Editorial Profile Summary Section (like #about on reference site) */
+    .profile-summary {
+      position: relative; z-index: 20;
+      background: var(--bg);
+      border-top: 1px solid var(--line);
+      padding: clamp(64px, 9vw, 112px) clamp(20px, 6vw, 88px);
+    }
+    .summary-grid {
+      max-width: 1160px; margin: 0 auto;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+    .summary-left .eyebrow {
+      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .summary-left h2 {
+      margin: 0 0 20px; font-family: var(--serif); font-size: clamp(34px, 4.2vw, 52px);
+      font-weight: 500; line-height: 1.08;
+    }
+    .summary-left p {
+      margin: 0 0 18px; font-size: 15.5px; line-height: 1.75; color: #c4cfdd; max-width: 560px;
+    }
+    .summary-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 24px; }
+    .summary-links a {
+      font-size: 14px; color: var(--gold); border-bottom: 1px solid rgba(212,185,134,0.45);
+      padding-bottom: 3px;
+    }
+    .facts-card {
+      background: var(--card-solid);
+      border: 1px solid var(--line);
+      border-radius: 22px; padding: 28px 30px;
+    }
+    .facts-card h3 {
+      margin: 0 0 16px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
+    }
+    .facts-list { margin: 0; padding: 0; }
+    .facts-row {
+      display: flex; justify-content: space-between; gap: 16px;
+      padding: 13px 0; border-top: 1px solid var(--line); font-size: 14px;
+    }
+    .facts-row dt { color: var(--muted); }
+    .facts-row dd { margin: 0; text-align: right; color: var(--ink); font-weight: 400; }
+    .facts-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .ghost-pill {
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line);
+      font-size: 13px; color: var(--ink); transition: border-color .2s, background .2s;
+    }
+    .ghost-pill:hover { border-color: var(--gold); background: var(--gold-soft); }
+
+    /* Fixed Bottom Chrome: 01-05 Chapter Pills + Next Pill + Thin Progress Bar */
+    .bottom-dock {
+      position: fixed; inset: auto 0 18px; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 clamp(16px, 3vw, 36px); pointer-events: none;
+    }
+    .bottom-dock > * { pointer-events: auto; }
+    .chapter-pills {
+      display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px;
+      background: rgba(12,16,25,0.82); border: 1px solid var(--line);
+      backdrop-filter: blur(16px);
+    }
+    .chapter-pills button {
+      padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 500;
+      color: var(--muted); transition: background .25s, color .25s;
+    }
+    .chapter-pills button.is-active { background: var(--gold); color: #090d16; font-weight: 600; }
+    .sway-hint {
+      font-size: 11px; color: var(--muted); letter-spacing: 0.03em;
+      background: rgba(12,16,25,0.68); padding: 7px 14px; border-radius: 999px;
+      border: 1px solid var(--line); backdrop-filter: blur(14px);
+    }
+    .next-pill {
+      padding: 9px 18px; border-radius: 999px;
+      background: rgba(12,16,25,0.84); border: 1px solid rgba(212,185,134,0.42);
+      color: var(--ink); font-size: 12px; font-weight: 500; backdrop-filter: blur(16px);
+      transition: background .2s;
+    }
+    .next-pill:hover { background: rgba(212,185,134,0.18); }
+    .scroll-progress {
+      position: fixed; left: 0; bottom: 0; height: 3px; width: 0%;
+      background: linear-gradient(90deg, var(--gold), #f4f2ee);
+      z-index: 70; pointer-events: none;
+    }
+
+    footer {
+      background: #06090f; border-top: 1px solid var(--line);
+      padding: 28px clamp(20px, 6vw, 88px) 78px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      font-size: 13px; color: var(--muted);
+    }
+    footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+    footer nav a:hover { color: var(--ink); }
+
+    @media (max-width: 900px) {
+      .sheet-grid { grid-template-columns: 1fr; }
+      .story-panel { width: 100%; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .sway-hint, .top-links { display: none; }
+      .chapter-step { min-height: 115vh; align-items: flex-end; padding-bottom: 14vh; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="back-pill" href="index.html?section=about">← Back to 3D Orbit</a>
+    <div class="journal-pill"><span>PERSONAL DOSSIER</span> <strong id="topChapterBadge">01 / 05 · Overview</strong></div>
+    <nav class="top-links" aria-label="Portfolio sections">
+      <a href="projects.html">Projects</a>
+      <a href="sitemap.html">Star Map</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="report-tour" id="reportTour">
+    <!-- Sticky 100vh 3D Personal Report that smoothly pans & magnifies each article as you scroll! -->
+    <div class="sticky-stage" aria-label="Interactive Personal Report">
+      <div class="stage-glow" id="stageGlow"></div>
+      <div class="dossier-rig" id="dossierRig">
+        <div class="dossier-sheet">
+          <div class="sheet-head">
+            <div>
+              <small>PERSONAL REPORT · ISSUE 2026</small>
+              <h2>Jasper — Artificial Intelligence &amp; Creative Web</h2>
+            </div>
+            <div class="sheet-meta">
+              Saint Francis University<br>Year 2 · Hong Kong
+            </div>
+          </div>
+          <div class="sheet-grid">
+            <article class="article-tile" data-tile="1" tabindex="0">
+              <div class="tile-eyebrow"><span>01 / IDENTITY</span><span class="tile-plus">+</span></div>
+              <div class="tile-row">
+                <img class="tile-photo" src="assets/profile-me.jpg" alt="Jasper portrait">
+                <div>
+                  <h3>A curious mind.</h3>
+                  <p class="tile-lead">Year 2 · BSc Artificial Intelligence</p>
+                  <p>Building playful websites, Unity 3D experiences, and meaningful connections in Hong Kong.</p>
+                </div>
+              </div>
+              <div class="tile-tags"><span>SFU Hong Kong</span><span>AI Student</span><span>Creator</span></div>
+            </article>
+
+            <article class="article-tile" data-tile="2" tabindex="0">
+              <div class="tile-eyebrow"><span>02 / SYSTEMS</span><span class="tile-plus">+</span></div>
+              <h3>Think in systems.</h3>
+              <p class="tile-lead">Math · Code · Statistics · Algorithms</p>
+              <p>Breaking complex ideas into testable modules, comparing methods rigorously, and checking assumptions before optimizing.</p>
+              <div class="tile-tags"><span>Python</span><span>Algorithms</span><span>Statistics</span></div>
+            </article>
+
+            <article class="article-tile" data-tile="3" tabindex="0">
+              <div class="tile-eyebrow"><span>03 / GAMES</span><span class="tile-plus">+</span></div>
+              <h3>Play, then build.</h3>
+              <p class="tile-lead">Unity 3D · Cooperative Puzzles</p>
+              <p>Studying how games guide player attention and make every interaction feel tactile—then bringing those principles into my own Unity worlds.</p>
+              <div class="tile-tags"><span>Unity 3D</span><span>C#</span><span>Level Design</span></div>
+            </article>
+
+            <article class="article-tile" data-tile="4" tabindex="0">
+              <div class="tile-eyebrow"><span>04 / WEB CRAFT</span><span class="tile-plus">+</span></div>
+              <h3>Make it worth exploring.</h3>
+              <p class="tile-lead">HTML · CSS · JavaScript · Three.js</p>
+              <p>Crafting responsive, memorable websites where editorial clarity meets interactive 3D motion and real user feedback.</p>
+              <div class="tile-tags"><span>Three.js</span><span>Responsive UI</span><span>Interaction</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Native Trackpad Scroll Chapters: Alternating 50/50 Split-Screen Panels -->
+    <div class="tour-chapters">
+      <section class="chapter-step step-hero" id="ch-0" data-step="0" data-label="01 / 05 · Overview" data-next="Identity">
+        <div class="hero-caption">
+          <small>JASPER · PERSONAL INFORMATION</small>
+          <h1>Personal Report.</h1>
+          <p>Swipe down gently on your trackpad—each scroll magnifies one article on my personal dossier.</p>
+          <button type="button" class="cta-pill" data-jump="#ch-1">Scroll to magnify ↓</button>
+        </div>
+      </section>
+
+      <section class="chapter-step align-right" id="ch-1" data-step="1" data-label="02 / 05 · Identity" data-next="Think in systems">
+        <div class="story-panel">
+          <div class="wire-motif"><div class="wire-stack"><i></i><i></i><i></i></div><span>01 / IDENTITY</span></div>
+          <h2>A curious mind.</h2>
+          <p class="lead">Jasper · Artificial Intelligence · Hong Kong</p>
+          <p>I’m a second-year Artificial Intelligence student at Saint Francis University. I enjoy gaming, designing interesting websites, and meeting new people who challenge how I think.</p>
+          <ul class="story-points">
+            <li>Year 2 at Saint Francis University <small>SFU HK</small></li>
+            <li>Learning through code, play, and conversation <small>HABIT</small></li>
+          </ul>
+          <div class="panel-foot">
+            <span>ARTICLE 01 OF 04</span>
+            <button type="button" data-jump="#ch-2">Next: Think in systems ↓</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter-step align-left" id="ch-2" data-step="2" data-label="03 / 05 · Systems" data-next="Play, then build">
+        <div class="story-panel">
+          <div class="wire-motif"><div class="wire-stack"><i></i><i></i><i></i></div><span>02 / SYSTEMS</span></div>
+          <h2>Think in systems.</h2>
+          <p class="lead">The student behind the ideas</p>
+          <p>Mathematics, programming, statistics, and algorithms are helping me build a solid, practical foundation for real-world AI applications.</p>
+          <ul class="story-points">
+            <li>Break a problem into smaller steps <small>METHOD</small></li>
+            <li>Test assumptions before improving a solution <small>RIGOUR</small></li>
+          </ul>
+          <div class="panel-foot">
+            <span>ARTICLE 02 OF 04</span>
+            <button type="button" data-jump="#ch-3">Next: Play, then build ↓</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter-step align-right" id="ch-3" data-step="3" data-label="04 / 05 · Games" data-next="Web craft">
+        <div class="story-panel">
+          <div class="wire-motif"><div class="wire-stack"><i></i><i></i><i></i></div><span>03 / GAMES</span></div>
+          <h2>Play, then build.</h2>
+          <p class="lead">Games are a source of ideas</p>
+          <p>I love discovering how games guide attention, explain a challenge without walls of text, and make interaction feel genuinely satisfying. Those details inspire my own Unity projects.</p>
+          <ul class="story-points">
+            <li>Cooperative 2D puzzles (Forest Partners) <small>UNITY</small></li>
+            <li>Interactive 3D exploration (Hidden Rooms) <small>3D</small></li>
+          </ul>
+          <div class="panel-foot">
+            <span>ARTICLE 03 OF 04</span>
+            <button type="button" data-jump="#ch-4">Next: Make it worth exploring ↓</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter-step align-left" id="ch-4" data-step="4" data-label="05 / 05 · Web Craft" data-next="Profile facts">
+        <div class="story-panel">
+          <div class="wire-motif"><div class="wire-stack"><i></i><i></i><i></i></div><span>04 / WEB CRAFT</span></div>
+          <h2>Make something worth exploring.</h2>
+          <p class="lead">Websites, people, and the next idea</p>
+          <p>I’m putting extra effort into web development. My aim is to craft thoughtful interactive websites that feel alive, responsive, and effortless to explore.</p>
+          <ul class="story-points">
+            <li>Creative experiments with HTML, CSS &amp; JS <small>WEB</small></li>
+            <li>Feedback and friendship keep the work moving <small>PEOPLE</small></li>
+          </ul>
+          <div class="panel-foot">
+            <span>ARTICLE 04 OF 04</span>
+            <button type="button" data-jump="#profile-facts">View full profile summary ↓</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Post-Tour 2-Column Editorial Summary (Reference Site #about style) -->
+  <section class="profile-summary" id="profile-facts">
+    <div class="summary-grid">
+      <div class="summary-left">
+        <div class="eyebrow">01 / THE PERSON BEHIND THE ORBIT</div>
+        <h2>Hello, I’m Jasper.</h2>
+        <p>I’m a second-year Artificial Intelligence student at Saint Francis University in Hong Kong. Whether I’m debugging a responsive layout, designing a cooperative puzzle in Unity, or experimenting with Three.js, I care most about making technology clear, warm, and genuinely enjoyable to use.</p>
+        <p>Every project in this portfolio started from curiosity—asking how something works, testing a prototype, and refining it through real feedback.</p>
+        <div class="summary-links">
+          <a href="projects.html">See what I am making ↗</a>
+          <a href="education.html">Open my study notebook ↗</a>
+          <a href="index.html?section=about">Return to 3D Head Orbit ↗</a>
+        </div>
+      </div>
+
+      <aside class="facts-card">
+        <h3>A FEW THINGS ABOUT ME</h3>
+        <dl class="facts-list">
+          <div class="facts-row"><dt>Based in</dt><dd>Hong Kong</dd></div>
+          <div class="facts-row"><dt>University</dt><dd>Saint Francis University</dd></div>
+          <div class="facts-row"><dt>Programme</dt><dd>Artificial Intelligence</dd></div>
+          <div class="facts-row"><dt>Study year</dt><dd>Year 2</dd></div>
+          <div class="facts-row"><dt>Interests</dt><dd>Gaming · Creative Web · AI</dd></div>
+          <div class="facts-row"><dt>Contact</dt><dd><a href="mailto:a15034071711@gmail.com" style="color:var(--gold)">a15034071711@gmail.com</a></dd></div>
+        </dl>
+        <div class="facts-actions">
+          <button type="button" class="cta-pill" id="copyEmailBtn">Copy email</button>
+          <a class="ghost-pill" href="contact.html">Write a letter ↗</a>
+          <a class="ghost-pill" href="experience.html">Next: Work Experience →</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    <span>IN ORBIT · Made with curiosity in Hong Kong.</span>
+    <nav aria-label="Footer navigation">
+      <a href="index.html?section=about">3D Orbit</a>
+      <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Projects</a>
+      <a href="awards.html">Achievements</a>
+      <a href="sitemap.html">Star Map</a>
+    </nav>
+  </footer>
+
+  <!-- Bottom Fixed Controls -->
+  <div class="bottom-dock">
+    <div class="chapter-pills" role="navigation" aria-label="Report sections">
+      <button type="button" class="is-active" data-pill="0">01</button>
+      <button type="button" data-pill="1">02</button>
+      <button type="button" data-pill="2">03</button>
+      <button type="button" data-pill="3">04</button>
+      <button type="button" data-pill="4">05</button>
+    </div>
+    <div class="sway-hint">Move mouse for gentle sway · Swipe trackpad to magnify each article</div>
+    <button type="button" class="next-pill" id="nextChapterBtn">Next: Identity ↓</button>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <script>
+    const rig = document.getElementById('dossierRig');
+    const glow = document.getElementById('stageGlow');
+    const tiles = [...document.querySelectorAll('.article-tile')];
+    const steps = [...document.querySelectorAll('.chapter-step')];
+    const pills = [...document.querySelectorAll('[data-pill]')];
+    const topBadge = document.getElementById('topChapterBadge');
+    const nextBtn = document.getElementById('nextChapterBtn');
+    const progressEl = document.getElementById('scrollProgress');
+
+    // Target 3D camera transforms for each scroll stage:
+    // Step 0: Full report overview
+    // Step 1 (Right card): Pan report left + zoom cleanly into Top-Left Article 01
+    // Step 2 (Left card):  Pan report right + zoom cleanly into Top-Right Article 02
+    // Step 3 (Right card): Pan report left + zoom cleanly into Bottom-Left Article 03
+    // Step 4 (Left card):  Pan report right + zoom cleanly into Bottom-Right Article 04
+    const poses = [
+      { tx: 0,    ty: 0,    sc: 0.96, rx: 4,  ry: 0  },
+      { tx: 2,    ty: 14,   sc: 1.48, rx: 2,  ry: 6  },
+      { tx: -2,   ty: 14,   sc: 1.48, rx: 2,  ry: -6 },
+      { tx: 2,    ty: -19,  sc: 1.48, rx: -2, ry: 6  },
+      { tx: -2,   ty: -19,  sc: 1.48, rx: -2, ry: -6 }
+    ];
+    // On wide screens shift the magnified article cleanly to the opposite half from the 50% card!
+    function getPose(idx) {
+      const p = poses[idx] || poses[0];
+      const wide = window.innerWidth > 900;
+      if (!wide || idx === 0) return p;
+      const sideShift = (idx === 1 || idx === 3) ? -14 : 14;
+      const quadShiftX = (idx === 1 || idx === 3) ? 16 : -16;
+      return { tx: sideShift + quadShiftX, ty: p.ty, sc: p.sc, rx: p.rx, ry: p.ry };
+    }
+
+    let cur = { tx: 0, ty: 0, sc: 0.96, rx: 4, ry: 0 };
+    let target = { ...cur };
+    let mx = 0, my = 0, activeIdx = 0;
+
+    window.addEventListener('pointermove', e => {
+      mx = (e.clientX / window.innerWidth - 0.5) * 2;
+      my = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    function updateFromScroll() {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+      progressEl.style.width = pct + '%';
+
+      const mid = window.scrollY + window.innerHeight * 0.52;
+      let best = 0;
+      steps.forEach((sec, i) => {
+        if (mid >= sec.offsetTop) best = i;
+      });
+      if (best !== activeIdx) {
+        activeIdx = best;
+        topBadge.textContent = steps[best].dataset.label;
+        nextBtn.textContent = 'Next: ' + steps[best].dataset.next + ' ↓';
+        pills.forEach((b, i) => b.classList.toggle('is-active', i === best));
+        tiles.forEach((t, i) => {
+          t.classList.toggle('is-focus', best > 0 && i === best - 1);
+          t.classList.toggle('is-dim', best > 0 && i !== best - 1);
+        });
+      }
+      target = getPose(activeIdx);
+    }
+
+    function animate() {
+      const k = 0.085;
+      cur.tx += (target.tx - cur.tx) * k;
+      cur.ty += (target.ty - cur.ty) * k;
+      cur.sc += (target.sc - cur.sc) * k;
+      cur.rx += (target.rx - cur.rx) * k;
+      cur.ry += (target.ry - cur.ry) * k;
+      const swayY = mx * 3.8;
+      const swayX = -my * 2.6;
+      rig.style.transform = `translate3d(${cur.tx}vw, ${cur.ty}vh, 0) scale(${cur.sc}) rotateX(${cur.rx + swayX}deg) rotateY(${cur.ry + swayY}deg)`;
+      glow.style.transform = `translate3d(${cur.tx * 0.6 + mx * 18}px, ${cur.ty * 0.6 + my * 14}px, 0)`;
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('scroll', updateFromScroll, { passive: true });
+    window.addEventListener('resize', updateFromScroll);
+    updateFromScroll();
+    requestAnimationFrame(animate);
+
+    // Clicking any article tile on the report or any pill smoothly scrolls & magnifies it!
+    tiles.forEach((t, i) => {
+      t.addEventListener('click', () => document.getElementById('ch-' + (i + 1))?.scrollIntoView({ behavior: 'smooth' }));
+    });
+    pills.forEach((b, i) => {
+      b.addEventListener('click', () => document.getElementById('ch-' + i)?.scrollIntoView({ behavior: 'smooth' }));
+    });
+    document.querySelectorAll('[data-jump]').forEach(btn => {
+      btn.addEventListener('click', () => document.querySelector(btn.dataset.jump)?.scrollIntoView({ behavior: 'smooth' }));
+    });
+    nextBtn.addEventListener('click', () => {
+      const nextEl = activeIdx < 4 ? document.getElementById('ch-' + (activeIdx + 1)) : document.getElementById('profile-facts');
+      nextEl?.scrollIntoView({ behavior: 'smooth' });
+    });
+
+    const copyBtn = document.getElementById('copyEmailBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText('a15034071711@gmail.com').then(() => {
+          copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = 'Copy email'; }, 1800);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
