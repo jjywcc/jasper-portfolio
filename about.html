@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="Jasper’s Personal Report — Artificial Intelligence, Unity 3D, and Creative Web at Saint Francis University, Hong Kong.">
+  <meta name="description" content="Jasper’s 3D Personal Studio — Artificial Intelligence, Unity 3D, and Creative Web at Saint Francis University, Hong Kong.">
   <meta name="theme-color" content="#070a10">
-  <title>Personal Report — Jasper</title>
+  <title>Personal Information — Jasper’s 3D Studio</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,8 +13,7 @@
   <style>
     :root {
       --bg: #080c14;
-      --stage-bg: #111827;
-      --card: rgba(12, 16, 25, 0.94);
+      --card: rgba(11, 16, 26, 0.90);
       --card-solid: #0d121c;
       --ink: #f4f2ee;
       --muted: #98a4b5;
@@ -58,113 +57,42 @@
     .top-links { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
     .top-links a:hover { color: var(--ink); }
 
-    /* Sticky 100vh 3D Personal Report Stage */
-    .report-tour { position: relative; background: radial-gradient(ellipse 80% 70% at 50% 45%, #182336 0%, #0a0f18 72%, #06090f 100%); }
+    /* Sticky 100vh Real Three.js 3D Studio Stage */
+    .report-tour { position: relative; background: radial-gradient(ellipse 80% 70% at 50% 45%, #192438 0%, #0b101b 70%, #06090f 100%); }
     .sticky-stage {
       position: sticky; top: 0; height: 100vh; width: 100%;
-      overflow: hidden; display: flex; align-items: center; justify-content: center;
-      perspective: 1500px; z-index: 1;
+      overflow: hidden; z-index: 1;
     }
-    .stage-glow {
-      position: absolute; width: 720px; height: 720px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(212,185,134,0.16) 0%, rgba(56,189,248,0.06) 42%, transparent 72%);
-      pointer-events: none; transition: transform 0.8s cubic-bezier(.22,.61,.36,1);
+    #studio3D {
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
     }
-
-    /* 3D Dossier Sheet that pans, tilts & zooms smoothly on trackpad scroll! */
-    .dossier-rig {
-      position: relative;
-      width: min(860px, 86vw);
-      transform-style: preserve-3d;
-      will-change: transform;
-      transition: transform 0.12s linear;
+    /* Interactive 3D (+) Hotspots projected directly onto the 4 3D models */
+    .hotspot-layer {
+      position: absolute; inset: 0; pointer-events: none; z-index: 5;
     }
-    .dossier-sheet {
-      position: relative;
-      background: linear-gradient(155deg, #121926 0%, #0c111b 100%);
-      border: 1px solid rgba(212,185,134,0.34);
-      border-radius: 22px;
-      padding: clamp(18px, 2.4vw, 28px);
-      box-shadow: 0 38px 90px rgba(0,0,0,0.68), 0 0 0 1px rgba(255,255,255,0.04) inset;
+    .hotspot-btn {
+      position: absolute; transform: translate(-50%, -50%);
+      pointer-events: auto;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px 6px 7px; border-radius: 999px;
+      background: rgba(11,16,26,0.78); border: 1px solid rgba(212,185,134,0.52);
+      backdrop-filter: blur(12px); color: var(--ink);
+      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      transition: transform .25s, background .25s, opacity .35s;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.45);
     }
-    .sheet-head {
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px;
-      padding-bottom: 14px; margin-bottom: 18px;
-      border-bottom: 1px solid rgba(212,185,134,0.30);
-    }
-    .sheet-head small {
-      display: block; font-size: 10px; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 5px;
-    }
-    .sheet-head h2 {
-      margin: 0; font-family: var(--serif); font-size: clamp(18px, 2.2vw, 26px); font-weight: 500;
-      letter-spacing: -0.01em;
-    }
-    .sheet-meta { text-align: right; font-size: 11px; color: var(--muted); line-height: 1.5; }
-
-    /* 2x2 Report Articles Grid */
-    .sheet-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    .article-tile {
-      position: relative;
-      background: rgba(18, 25, 38, 0.82);
-      border: 1px solid rgba(255,255,255,0.09);
-      border-radius: 14px;
-      padding: 18px;
-      transition: transform 0.6s cubic-bezier(.22,.61,.36,1), border-color 0.45s, opacity 0.45s, box-shadow 0.5s, background 0.45s;
-      cursor: pointer;
-    }
-    .article-tile.is-dim { opacity: 0.34; transform: scale(0.97); }
-    .article-tile.is-focus {
-      opacity: 1;
-      border-color: var(--gold);
-      background: linear-gradient(160deg, rgba(24,33,49,0.98) 0%, rgba(14,20,31,0.98) 100%);
-      box-shadow: 0 22px 54px rgba(0,0,0,0.62), 0 0 28px rgba(212,185,134,0.18);
-      transform: translateZ(26px) scale(1.03);
-      z-index: 4;
-    }
-    .tile-eyebrow {
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--gold); margin-bottom: 10px;
-    }
-    .tile-plus {
-      width: 24px; height: 24px; border-radius: 50%;
-      border: 1px solid rgba(212,185,134,0.55);
+    .hotspot-btn i {
+      width: 22px; height: 22px; border-radius: 50%; font-style: normal;
+      background: var(--gold); color: #080c14; font-weight: 700; font-size: 14px;
       display: inline-flex; align-items: center; justify-content: center;
-      font-size: 14px; color: var(--gold); background: rgba(212,185,134,0.08);
-      transition: transform .3s, background .3s;
     }
-    .article-tile:hover .tile-plus, .article-tile.is-focus .tile-plus {
-      background: var(--gold); color: #0a0f18; transform: scale(1.1);
-    }
-    .tile-row { display: flex; gap: 14px; align-items: flex-start; }
-    .tile-photo {
-      width: 74px; height: 92px; object-fit: cover; border-radius: 9px;
-      border: 1px solid rgba(212,185,134,0.4); flex-shrink: 0;
-    }
-    .article-tile h3 {
-      margin: 0 0 5px; font-family: var(--serif); font-size: clamp(16px, 1.6vw, 20px); font-weight: 500;
-    }
-    .article-tile .tile-lead {
-      font-size: 11px; color: var(--gold); margin: 0 0 8px; font-weight: 500;
-    }
-    .article-tile p {
-      margin: 0; font-size: 12px; line-height: 1.58; color: #c7d1de;
-    }
-    .tile-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
-    .tile-tags span {
-      font-size: 10px; padding: 3px 9px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.12); color: var(--muted);
-    }
-    .article-tile.is-focus .tile-tags span { border-color: rgba(212,185,134,0.42); color: var(--ink); }
+    .hotspot-btn:hover { transform: translate(-50%, -50%) scale(1.08); background: rgba(212,185,134,0.22); }
+    .hotspot-btn.is-dim { opacity: 0.25; }
 
-    /* Scrolling Track with Alternating 50/50 Split-Screen Editorial Cards */
+    /* Native Trackpad Scroll Chapters: Alternating 50/50 Split-Screen Editorial Panels */
     .tour-chapters { position: relative; z-index: 10; margin-top: -100vh; pointer-events: none; }
     .chapter-step {
-      min-height: 138vh;
+      min-height: 142vh;
       display: flex; align-items: center;
       padding: 14vh clamp(18px, 4vw, 56px) 18vh;
     }
@@ -177,7 +105,7 @@
     .chapter-step.align-left { justify-content: flex-start; }
 
     .hero-caption {
-      max-width: 440px; pointer-events: auto;
+      max-width: 430px; pointer-events: auto;
       background: rgba(10, 15, 24, 0.72); backdrop-filter: blur(18px);
       border: 1px solid var(--line); border-radius: 22px; padding: 24px 28px;
     }
@@ -198,24 +126,18 @@
     }
     .cta-pill:hover { transform: translateY(-1px); filter: brightness(1.06); }
 
-    /* Alternating 50% Dark Rounded Story Panel (Reference Site Signature!) */
     .story-panel {
       pointer-events: auto;
-      width: min(500px, 45vw);
+      width: min(490px, 44vw);
       background: var(--card);
       backdrop-filter: blur(24px);
-      border: 1px solid rgba(212,185,134,0.22);
+      border: 1px solid rgba(212,185,134,0.24);
       border-radius: 28px;
       padding: clamp(26px, 3vw, 40px);
       box-shadow: 0 32px 80px rgba(0,0,0,0.58);
     }
-    /* Isometric Wireframe Motif Header */
-    .wire-motif {
-      display: flex; align-items: center; gap: 14px; margin-bottom: 18px;
-    }
-    .wire-stack {
-      position: relative; width: 42px; height: 28px;
-    }
+    .wire-motif { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+    .wire-stack { position: relative; width: 42px; height: 28px; }
     .wire-stack i {
       position: absolute; left: 4px; width: 32px; height: 12px;
       border: 1px solid rgba(244,242,238,0.42);
@@ -224,40 +146,22 @@
     .wire-stack i:nth-child(1) { top: 0; }
     .wire-stack i:nth-child(2) { top: 6px; opacity: 0.7; }
     .wire-stack i:nth-child(3) { top: 12px; border-color: var(--gold); border-bottom-width: 2.5px; }
-    .wire-motif span {
-      font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
-      color: var(--gold);
-    }
-    .story-panel h2 {
-      margin: 0 0 12px; font-family: var(--serif); font-size: clamp(28px, 3vw, 40px);
-      font-weight: 500; line-height: 1.12;
-    }
-    .story-panel .lead {
-      margin: 0 0 14px; font-size: 15px; color: var(--gold); font-weight: 400;
-    }
-    .story-panel p {
-      margin: 0 0 18px; font-size: 14.5px; line-height: 1.72; color: #c7d1de;
-    }
-    .story-points {
-      list-style: none; padding: 0; margin: 0 0 22px;
-      border-top: 1px solid var(--line);
-    }
+    .wire-motif span { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+    .story-panel h2 { margin: 0 0 12px; font-family: var(--serif); font-size: clamp(28px, 3vw, 40px); font-weight: 500; line-height: 1.12; }
+    .story-panel .lead { margin: 0 0 14px; font-size: 15px; color: var(--gold); font-weight: 400; }
+    .story-panel p { margin: 0 0 18px; font-size: 14.5px; line-height: 1.72; color: #c7d1de; }
+    .story-points { list-style: none; padding: 0; margin: 0 0 22px; border-top: 1px solid var(--line); }
     .story-points li {
       padding: 11px 0; border-bottom: 1px solid var(--line);
       font-size: 13.5px; color: var(--ink);
       display: flex; justify-content: space-between; align-items: center;
     }
     .story-points li small { color: var(--muted); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
-    .panel-foot {
-      display: flex; align-items: center; justify-content: space-between;
-      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
-    }
-    .panel-foot button {
-      color: var(--gold); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: none;
-    }
+    .panel-foot { display: flex; align-items: center; justify-content: space-between; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .panel-foot button { color: var(--gold); font-size: 12px; font-weight: 500; letter-spacing: 0.04em; text-transform: none; }
     .panel-foot button:hover { text-decoration: underline; }
 
-    /* Post-Tour Editorial Profile Summary Section (like #about on reference site) */
+    /* Post-Tour 2-Column Editorial Profile Summary */
     .profile-summary {
       position: relative; z-index: 20;
       background: var(--bg);
@@ -269,58 +173,34 @@
       display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(32px, 5vw, 72px);
       align-items: start;
     }
-    .summary-left .eyebrow {
-      font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
-      margin-bottom: 14px;
-    }
-    .summary-left h2 {
-      margin: 0 0 20px; font-family: var(--serif); font-size: clamp(34px, 4.2vw, 52px);
-      font-weight: 500; line-height: 1.08;
-    }
-    .summary-left p {
-      margin: 0 0 18px; font-size: 15.5px; line-height: 1.75; color: #c4cfdd; max-width: 560px;
-    }
+    .summary-left .eyebrow { font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .summary-left h2 { margin: 0 0 20px; font-family: var(--serif); font-size: clamp(34px, 4.2vw, 52px); font-weight: 500; line-height: 1.08; }
+    .summary-left p { margin: 0 0 18px; font-size: 15.5px; line-height: 1.75; color: #c4cfdd; max-width: 560px; }
     .summary-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 24px; }
-    .summary-links a {
-      font-size: 14px; color: var(--gold); border-bottom: 1px solid rgba(212,185,134,0.45);
-      padding-bottom: 3px;
-    }
-    .facts-card {
-      background: var(--card-solid);
-      border: 1px solid var(--line);
-      border-radius: 22px; padding: 28px 30px;
-    }
-    .facts-card h3 {
-      margin: 0 0 16px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold);
-    }
+    .summary-links a { font-size: 14px; color: var(--gold); border-bottom: 1px solid rgba(212,185,134,0.45); padding-bottom: 3px; }
+    .facts-card { background: var(--card-solid); border: 1px solid var(--line); border-radius: 22px; padding: 28px 30px; }
+    .facts-card h3 { margin: 0 0 16px; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
     .facts-list { margin: 0; padding: 0; }
-    .facts-row {
-      display: flex; justify-content: space-between; gap: 16px;
-      padding: 13px 0; border-top: 1px solid var(--line); font-size: 14px;
-    }
+    .facts-row { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid var(--line); font-size: 14px; }
     .facts-row dt { color: var(--muted); }
-    .facts-row dd { margin: 0; text-align: right; color: var(--ink); font-weight: 400; }
+    .facts-row dd { margin: 0; text-align: right; color: var(--ink); }
     .facts-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
-    .ghost-pill {
-      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line);
-      font-size: 13px; color: var(--ink); transition: border-color .2s, background .2s;
-    }
+    .ghost-pill { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; color: var(--ink); transition: border-color .2s, background .2s; }
     .ghost-pill:hover { border-color: var(--gold); background: var(--gold-soft); }
 
-    /* Fixed Bottom Chrome: 01-05 Chapter Pills + Next Pill + Thin Progress Bar */
+    /* Fixed Bottom Chrome */
     .bottom-dock {
       position: fixed; inset: auto 0 18px; z-index: 60;
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 clamp(16px, 3vw, 36px); pointer-events: none;
       transition: opacity .35s;
     }
+    .bottom-dock > * { pointer-events: auto; }
     .bottom-dock.is-hidden { opacity: 0; }
     .bottom-dock.is-hidden > * { pointer-events: none; }
-    .bottom-dock > * { pointer-events: auto; }
     .chapter-pills {
       display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px;
-      background: rgba(12,16,25,0.82); border: 1px solid var(--line);
-      backdrop-filter: blur(16px);
+      background: rgba(12,16,25,0.82); border: 1px solid var(--line); backdrop-filter: blur(16px);
     }
     .chapter-pills button {
       padding: 6px 11px; border-radius: 999px; font-size: 11px; font-weight: 500;
@@ -355,18 +235,17 @@
     footer nav a:hover { color: var(--ink); }
 
     @media (max-width: 900px) {
-      .sheet-grid { grid-template-columns: 1fr; }
       .story-panel { width: 100%; }
       .summary-grid { grid-template-columns: 1fr; }
       .sway-hint, .top-links { display: none; }
-      .chapter-step { min-height: 115vh; align-items: flex-end; padding-bottom: 14vh; }
+      .chapter-step { min-height: 118vh; align-items: flex-end; padding-bottom: 14vh; }
     }
   </style>
 </head>
 <body>
   <header class="top-bar">
     <a class="back-pill" href="index.html?section=about">← Back to 3D Orbit</a>
-    <div class="journal-pill"><span>PERSONAL DOSSIER</span> <strong id="topChapterBadge">01 / 05 · Overview</strong></div>
+    <div class="journal-pill"><span>3D STUDIO DOSSIER</span> <strong id="topChapterBadge">01 / 05 · Overview</strong></div>
     <nav class="top-links" aria-label="Portfolio sections">
       <a href="projects.html">Projects</a>
       <a href="sitemap.html">Star Map</a>
@@ -375,70 +254,25 @@
   </header>
 
   <main class="report-tour" id="reportTour">
-    <!-- Sticky 100vh 3D Personal Report that smoothly pans & magnifies each article as you scroll! -->
-    <div class="sticky-stage" aria-label="Interactive Personal Report">
-      <div class="stage-glow" id="stageGlow"></div>
-      <div class="dossier-rig" id="dossierRig">
-        <div class="dossier-sheet">
-          <div class="sheet-head">
-            <div>
-              <small>PERSONAL REPORT · ISSUE 2026</small>
-              <h2>Jasper — Artificial Intelligence &amp; Creative Web</h2>
-            </div>
-            <div class="sheet-meta">
-              Saint Francis University<br>Year 2 · Hong Kong
-            </div>
-          </div>
-          <div class="sheet-grid">
-            <article class="article-tile" data-tile="1" tabindex="0">
-              <div class="tile-eyebrow"><span>01 / IDENTITY</span><span class="tile-plus">+</span></div>
-              <div class="tile-row">
-                <img class="tile-photo" src="assets/profile-me.jpg" alt="Jasper portrait">
-                <div>
-                  <h3>A curious mind.</h3>
-                  <p class="tile-lead">Year 2 · BSc Artificial Intelligence</p>
-                  <p>Building playful websites, Unity 3D experiences, and meaningful connections in Hong Kong.</p>
-                </div>
-              </div>
-              <div class="tile-tags"><span>SFU Hong Kong</span><span>AI Student</span><span>Creator</span></div>
-            </article>
-
-            <article class="article-tile" data-tile="2" tabindex="0">
-              <div class="tile-eyebrow"><span>02 / SYSTEMS</span><span class="tile-plus">+</span></div>
-              <h3>Think in systems.</h3>
-              <p class="tile-lead">Math · Code · Statistics · Algorithms</p>
-              <p>Breaking complex ideas into testable modules, comparing methods rigorously, and checking assumptions before optimizing.</p>
-              <div class="tile-tags"><span>Python</span><span>Algorithms</span><span>Statistics</span></div>
-            </article>
-
-            <article class="article-tile" data-tile="3" tabindex="0">
-              <div class="tile-eyebrow"><span>03 / GAMES</span><span class="tile-plus">+</span></div>
-              <h3>Play, then build.</h3>
-              <p class="tile-lead">Unity 3D · Cooperative Puzzles</p>
-              <p>Studying how games guide player attention and make every interaction feel tactile—then bringing those principles into my own Unity worlds.</p>
-              <div class="tile-tags"><span>Unity 3D</span><span>C#</span><span>Level Design</span></div>
-            </article>
-
-            <article class="article-tile" data-tile="4" tabindex="0">
-              <div class="tile-eyebrow"><span>04 / WEB CRAFT</span><span class="tile-plus">+</span></div>
-              <h3>Make it worth exploring.</h3>
-              <p class="tile-lead">HTML · CSS · JavaScript · Three.js</p>
-              <p>Crafting responsive, memorable websites where editorial clarity meets interactive 3D motion and real user feedback.</p>
-              <div class="tile-tags"><span>Three.js</span><span>Responsive UI</span><span>Interaction</span></div>
-            </article>
-          </div>
-        </div>
+    <!-- Sticky 100vh Real Three.js 3D Isometric Studio Stage -->
+    <div class="sticky-stage" aria-label="Interactive 3D Personal Studio">
+      <canvas id="studio3D"></canvas>
+      <div class="hotspot-layer" id="hotspotLayer">
+        <button type="button" class="hotspot-btn" data-hs="1"><i>+</i><span>01 · Identity</span></button>
+        <button type="button" class="hotspot-btn" data-hs="2"><i>+</i><span>02 · Systems</span></button>
+        <button type="button" class="hotspot-btn" data-hs="3"><i>+</i><span>03 · Games</span></button>
+        <button type="button" class="hotspot-btn" data-hs="4"><i>+</i><span>04 · Web Craft</span></button>
       </div>
     </div>
 
-    <!-- Native Trackpad Scroll Chapters: Alternating 50/50 Split-Screen Panels -->
+    <!-- Native Trackpad Scroll Chapters: Alternating 50/50 Split-Screen Editorial Cards -->
     <div class="tour-chapters">
-      <section class="chapter-step step-hero" id="ch-0" data-step="0" data-label="01 / 05 · Overview" data-next="Identity">
+      <section class="chapter-step step-hero" id="ch-0" data-step="0" data-label="01 / 05 · Studio Overview" data-next="Identity">
         <div class="hero-caption">
-          <small>JASPER · PERSONAL INFORMATION</small>
-          <h1>Personal Report.</h1>
-          <p>Swipe down gently on your trackpad—each scroll magnifies one article on my personal dossier.</p>
-          <button type="button" class="cta-pill" data-jump="#ch-1">Scroll to magnify ↓</button>
+          <small>JASPER · 3D PERSONAL STUDIO</small>
+          <h1>Meet Jasper.</h1>
+          <p>Swipe down gently on your trackpad—the 3D camera glides and zooms into each object in my personal studio.</p>
+          <button type="button" class="cta-pill" data-jump="#ch-1">Scroll to enter 3D studio ↓</button>
         </div>
       </section>
 
@@ -453,7 +287,7 @@
             <li>Learning through code, play, and conversation <small>HABIT</small></li>
           </ul>
           <div class="panel-foot">
-            <span>ARTICLE 01 OF 04</span>
+            <span>STATION 01 OF 04</span>
             <button type="button" data-jump="#ch-2">Next: Think in systems ↓</button>
           </div>
         </div>
@@ -470,7 +304,7 @@
             <li>Test assumptions before improving a solution <small>RIGOUR</small></li>
           </ul>
           <div class="panel-foot">
-            <span>ARTICLE 02 OF 04</span>
+            <span>STATION 02 OF 04</span>
             <button type="button" data-jump="#ch-3">Next: Play, then build ↓</button>
           </div>
         </div>
@@ -487,7 +321,7 @@
             <li>Interactive 3D exploration (Hidden Rooms) <small>3D</small></li>
           </ul>
           <div class="panel-foot">
-            <span>ARTICLE 03 OF 04</span>
+            <span>STATION 03 OF 04</span>
             <button type="button" data-jump="#ch-4">Next: Make it worth exploring ↓</button>
           </div>
         </div>
@@ -504,7 +338,7 @@
             <li>Feedback and friendship keep the work moving <small>PEOPLE</small></li>
           </ul>
           <div class="panel-foot">
-            <span>ARTICLE 04 OF 04</span>
+            <span>STATION 04 OF 04</span>
             <button type="button" data-jump="#profile-facts">View full profile summary ↓</button>
           </div>
         </div>
@@ -512,7 +346,7 @@
     </div>
   </main>
 
-  <!-- Post-Tour 2-Column Editorial Summary (Reference Site #about style) -->
+  <!-- Post-Tour 2-Column Editorial Summary -->
   <section class="profile-summary" id="profile-facts">
     <div class="summary-grid">
       <div class="summary-left">
@@ -561,54 +395,191 @@
 
   <!-- Bottom Fixed Controls -->
   <div class="bottom-dock">
-    <div class="chapter-pills" role="navigation" aria-label="Report sections">
+    <div class="chapter-pills" role="navigation" aria-label="Studio stations">
       <button type="button" class="is-active" data-pill="0">01</button>
       <button type="button" data-pill="1">02</button>
       <button type="button" data-pill="2">03</button>
       <button type="button" data-pill="3">04</button>
       <button type="button" data-pill="4">05</button>
     </div>
-    <div class="sway-hint">Move mouse for gentle sway · Swipe trackpad to magnify each article</div>
+    <div class="sway-hint">Move mouse for gentle 3D sway · Swipe trackpad to fly &amp; zoom each 3D station</div>
     <button type="button" class="next-pill" id="nextChapterBtn">Next: Identity ↓</button>
   </div>
   <div class="scroll-progress" id="scrollProgress"></div>
 
-  <script>
-    const rig = document.getElementById('dossierRig');
-    const glow = document.getElementById('stageGlow');
-    const tiles = [...document.querySelectorAll('.article-tile')];
+  <script type="module">
+    import * as T from './assets/vendor/three.module.js';
+    import { GLTFLoader } from './assets/vendor/GLTFLoader.js';
+    import { RoomEnvironment } from './assets/vendor/RoomEnvironment.js';
+
+    const canvas = document.getElementById('studio3D');
+    const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFSoftShadowMap;
+    renderer.outputColorSpace = T.SRGBColorSpace;
+    renderer.toneMapping = T.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+
+    const scene = new T.Scene();
+    const camera = new T.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 80);
+
+    // Studio IBL Environment + Warm Architectural Lighting
+    const pmrem = new T.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environmentIntensity = 0.68;
+    pmrem.dispose();
+
+    scene.add(new T.HemisphereLight(0xdbe6f6, 0x161b26, 0.82));
+    const keyLight = new T.DirectionalLight(0xfff1dc, 2.5);
+    keyLight.position.set(5, 9, 7);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(2048, 2048);
+    Object.assign(keyLight.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 30 });
+    keyLight.shadow.bias = -0.0003;
+    scene.add(keyLight);
+    const rimLight = new T.DirectionalLight(0x7ab8e8, 1.35);
+    rimLight.position.set(-6, 4, -5);
+    scene.add(rimLight);
+    const focusLight = new T.PointLight(0xffd99b, 14, 12, 1.6);
+    focusLight.position.set(0, 3.2, 2);
+    scene.add(focusLight);
+
+    // Real 3D Isometric Architectural Studio Room Diorama!
+    const room = new T.Group();
+    scene.add(room);
+
+    // Warm dark walnut-obsidian isometric floor platform + subtle corner architectural walls
+    const floorMat = new T.MeshPhysicalMaterial({ color: 0x1b212d, metalness: 0.25, roughness: 0.55, clearcoat: 0.22 });
+    const wallMat = new T.MeshPhysicalMaterial({ color: 0x131823, metalness: 0.15, roughness: 0.72 });
+    const goldMat = new T.MeshPhysicalMaterial({ color: 0xd4b986, metalness: 0.92, roughness: 0.20, clearcoat: 0.5 });
+
+    const floor = new T.Mesh(new T.BoxGeometry(8.6, 0.26, 8.6), floorMat);
+    floor.position.y = -0.13; floor.receiveShadow = true;
+    room.add(floor);
+    const floorTrim = new T.Mesh(new T.BoxGeometry(8.68, 0.04, 8.68), goldMat);
+    floorTrim.position.y = 0.005;
+    room.add(floorTrim);
+
+    // Isometric L-shaped back walls framing the studio cleanly
+    const backWall = new T.Mesh(new T.BoxGeometry(8.6, 3.8, 0.18), wallMat);
+    backWall.position.set(0, 1.9, -4.22); backWall.receiveShadow = true;
+    room.add(backWall);
+    const leftWall = new T.Mesh(new T.BoxGeometry(0.18, 3.8, 8.6), wallMat);
+    leftWall.position.set(-4.22, 1.9, 0); leftWall.receiveShadow = true;
+    room.add(leftWall);
+
+    // Subtle architectural grid lines etched on the floor
+    const grid = new T.GridHelper(8.2, 16, 0x3b4961, 0x222b3b);
+    grid.position.y = 0.02;
+    room.add(grid);
+
+    // 4 Real 3D Pedestal Stations inside the Isometric Studio
+    const stationCoords = [
+      new T.Vector3(-2.15, 0, -1.95), // 01: Identity (Jasper 3D Bust + Framed Portrait)
+      new T.Vector3( 2.10, 0, -1.95), // 02: Systems (Real Vintage Radio Transceiver)
+      new T.Vector3(-2.10, 0,  1.95), // 03: Games (Real Scanned Gamepad)
+      new T.Vector3( 2.15, 0,  1.95)  // 04: Web Craft (Real 3D Laptop Workstation)
+    ];
+    const stations = [];
+    const pedRings = [];
+    const loader = new GLTFLoader();
+
+    function loadInto(url, parent, targetSize, yOffset = 0, rotY = 0) {
+      const tryLoad = (n = 0) => loader.load(url + (n ? '&r=' + n : ''), gltf => {
+        const obj = gltf.scene;
+        const box = new T.Box3().setFromObject(obj);
+        const sz = box.getSize(new T.Vector3());
+        const center = box.getCenter(new T.Vector3());
+        const maxD = Math.max(sz.x, sz.y, sz.z, 0.001);
+        const sc = targetSize / maxD;
+        obj.scale.setScalar(sc);
+        obj.position.set(-center.x * sc, -box.min.y * sc + yOffset, -center.z * sc);
+        obj.rotation.y = rotY;
+        obj.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
+        parent.add(obj);
+      }, undefined, () => { if (n < 2) setTimeout(() => tryLoad(n + 1), 450); });
+      tryLoad(0);
+    }
+
+    stationCoords.forEach((pos, i) => {
+      const g = new T.Group();
+      g.position.copy(pos);
+      room.add(g);
+
+      // Obsidian & gold cylindrical museum pedestal
+      const ped = new T.Mesh(new T.CylinderGeometry(1.12, 1.24, 0.34, 48), new T.MeshPhysicalMaterial({ color: 0x0e131d, metalness: 0.62, roughness: 0.28, clearcoat: 0.4 }));
+      ped.position.y = 0.17; ped.castShadow = true; ped.receiveShadow = true;
+      g.add(ped);
+      const rMat = new T.MeshStandardMaterial({ color: 0xd4b986, emissive: 0xd4b986, emissiveIntensity: 0.25, metalness: 0.92, roughness: 0.18 });
+      const ring = new T.Mesh(new T.TorusGeometry(1.16, 0.022, 16, 72), rMat);
+      ring.rotation.x = Math.PI / 2; ring.position.y = 0.345;
+      g.add(ring);
+      pedRings.push(rMat);
+
+      const modelHolder = new T.Group();
+      modelHolder.position.y = 0.35;
+      g.add(modelHolder);
+      stations.push({ group: g, holder: modelHolder, anchor: new T.Vector3(pos.x, 1.55, pos.z) });
+
+      if (i === 0) {
+        // Real 3D Jasper Portrait Bust + Framed Photo Plaque
+        loadInto('assets/jasper-mobile-stream.glb?v=v28', modelHolder, 1.75, 0.02, 0.35);
+      } else if (i === 1) {
+        loadInto('assets/models/systems.glb?v=v23', modelHolder, 1.68, 0.02, -0.35);
+      } else if (i === 2) {
+        loadInto('assets/models/controller.glb?v=v23', modelHolder, 1.72, 0.28, 0.38);
+      } else {
+        loadInto('assets/models/laptop.glb?v=v23', modelHolder, 1.82, 0.05, -0.45);
+      }
+    });
+
+    // Subtle floating warm stardust motes in the 3D studio air
+    const motePos = [];
+    for (let i = 0; i < 180; i++) {
+      motePos.push((Math.random() - 0.5) * 12, 0.4 + Math.random() * 5.2, (Math.random() - 0.5) * 12);
+    }
+    const moteGeo = new T.BufferGeometry();
+    moteGeo.setAttribute('position', new T.Float32BufferAttribute(motePos, 3));
+    const motes = new T.Points(moteGeo, new T.PointsMaterial({ color: 0xf4dfb4, size: 0.055, transparent: true, opacity: 0.55, depthWrite: false, blending: T.AdditiveBlending }));
+    room.add(motes);
+
+    // 5 Real 3D Camera Keyframes (Isometric Overview + Close-Up Zooms Framed Opposite Each 50/50 Story Card!)
+    // Step 0: Isometric Full Studio Overview
+    // Step 1 (Right 50% Card): Zoom in on Station 01 (Jasper 3D Bust) framed cleanly on LEFT half!
+    // Step 2 (Left 50% Card):  Zoom in on Station 02 (Systems Transceiver) framed cleanly on RIGHT half!
+    // Step 3 (Right 50% Card): Zoom in on Station 03 (Gamepad) framed cleanly on LEFT half!
+    // Step 4 (Left 50% Card):  Zoom in on Station 04 (Laptop) framed cleanly on RIGHT half!
+    function getCameraPose(step) {
+      const wide = window.innerWidth > 900;
+      if (step === 0) return { eye: new T.Vector3(7.4, 6.2, 8.2), look: new T.Vector3(0, 0.9, 0) };
+      if (step === 1) return { eye: new T.Vector3(-0.3, 2.35, 1.35), look: new T.Vector3(wide ? -1.15 : -2.15, 1.15, -1.95) };
+      if (step === 2) return { eye: new T.Vector3(3.4, 2.25, 1.45), look: new T.Vector3(wide ? 1.05 : 2.10, 1.05, -1.95) };
+      if (step === 3) return { eye: new T.Vector3(-0.4, 2.35, 5.15), look: new T.Vector3(wide ? -1.05 : -2.10, 0.95, 1.95) };
+      return { eye: new T.Vector3(3.5, 2.35, 5.25), look: new T.Vector3(wide ? 1.10 : 2.15, 1.00, 1.95) };
+    }
+
+    const curEye = new T.Vector3(7.4, 6.2, 8.2);
+    const curLook = new T.Vector3(0, 0.9, 0);
+    let targetPose = getCameraPose(0);
+    let mx = 0, my = 0, activeIdx = 0;
+
     const steps = [...document.querySelectorAll('.chapter-step')];
     const pills = [...document.querySelectorAll('[data-pill]')];
+    const hotspots = [...document.querySelectorAll('.hotspot-btn')];
     const topBadge = document.getElementById('topChapterBadge');
     const nextBtn = document.getElementById('nextChapterBtn');
     const progressEl = document.getElementById('scrollProgress');
 
-    // Target 3D camera transforms for each scroll stage:
-    // Step 0: Full report overview
-    // Step 1 (Right card): Pan report left + zoom cleanly into Top-Left Article 01
-    // Step 2 (Left card):  Pan report right + zoom cleanly into Top-Right Article 02
-    // Step 3 (Right card): Pan report left + zoom cleanly into Bottom-Left Article 03
-    // Step 4 (Left card):  Pan report right + zoom cleanly into Bottom-Right Article 04
-    const poses = [
-      { tx: 0,    ty: -6,   sc: 0.86, rx: 4,  ry: 0  },
-      { tx: 2,    ty: 14,   sc: 1.48, rx: 2,  ry: 6  },
-      { tx: -2,   ty: 14,   sc: 1.48, rx: 2,  ry: -6 },
-      { tx: 2,    ty: -19,  sc: 1.48, rx: -2, ry: 6  },
-      { tx: -2,   ty: -19,  sc: 1.48, rx: -2, ry: -6 }
-    ];
-    // On wide screens shift the magnified article cleanly to the opposite half from the 50% card!
-    function getPose(idx) {
-      const p = poses[idx] || poses[0];
-      const wide = window.innerWidth > 900;
-      if (!wide || idx === 0) return p;
-      const sideShift = (idx === 1 || idx === 3) ? -14 : 14;
-      const quadShiftX = (idx === 1 || idx === 3) ? 16 : -16;
-      return { tx: sideShift + quadShiftX, ty: p.ty, sc: p.sc, rx: p.rx, ry: p.ry };
+    function resize() {
+      const w = window.innerWidth, h = window.innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      targetPose = getCameraPose(activeIdx);
     }
-
-    let cur = { tx: 0, ty: 0, sc: 0.96, rx: 4, ry: 0 };
-    let target = { ...cur };
-    let mx = 0, my = 0, activeIdx = 0;
+    window.addEventListener('resize', resize);
+    resize();
 
     window.addEventListener('pointermove', e => {
       mx = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -622,49 +593,73 @@
 
       const mid = window.scrollY + window.innerHeight * 0.52;
       let best = 0;
-      steps.forEach((sec, i) => {
-        if (mid >= sec.offsetTop) best = i;
-      });
+      steps.forEach((sec, i) => { if (mid >= sec.offsetTop) best = i; });
       if (best !== activeIdx) {
         activeIdx = best;
         topBadge.textContent = steps[best].dataset.label;
         nextBtn.textContent = 'Next: ' + steps[best].dataset.next + ' ↓';
         pills.forEach((b, i) => b.classList.toggle('is-active', i === best));
-        tiles.forEach((t, i) => {
-          t.classList.toggle('is-focus', best > 0 && i === best - 1);
-          t.classList.toggle('is-dim', best > 0 && i !== best - 1);
-        });
+        hotspots.forEach((h, i) => h.classList.toggle('is-dim', best > 0 && i !== best - 1));
+        pedRings.forEach((m, i) => { m.emissiveIntensity = (best === 0 || i === best - 1) ? 0.95 : 0.12; });
+        targetPose = getCameraPose(best);
       }
       const summaryEl = document.getElementById('profile-facts');
       const dockEl = document.querySelector('.bottom-dock');
       if (summaryEl && dockEl) {
         dockEl.classList.toggle('is-hidden', summaryEl.getBoundingClientRect().top < window.innerHeight * 0.72);
       }
-      target = getPose(activeIdx);
     }
 
-    function animate() {
-      const k = 0.085;
-      cur.tx += (target.tx - cur.tx) * k;
-      cur.ty += (target.ty - cur.ty) * k;
-      cur.sc += (target.sc - cur.sc) * k;
-      cur.rx += (target.rx - cur.rx) * k;
-      cur.ry += (target.ry - cur.ry) * k;
-      const swayY = mx * 3.8;
-      const swayX = -my * 2.6;
-      rig.style.transform = `translate3d(${cur.tx}vw, ${cur.ty}vh, 0) scale(${cur.sc}) rotateX(${cur.rx + swayX}deg) rotateY(${cur.ry + swayY}deg)`;
-      glow.style.transform = `translate3d(${cur.tx * 0.6 + mx * 18}px, ${cur.ty * 0.6 + my * 14}px, 0)`;
+    const tmpProj = new T.Vector3();
+    function animate(now) {
+      const t = now * 0.001;
+      // Smooth 3D camera flight + gentle mouse-parallax sway
+      const swayEye = targetPose.eye.clone().add(new T.Vector3(mx * 0.45, -my * 0.28, 0));
+      curEye.lerp(swayEye, 0.075);
+      curLook.lerp(targetPose.look, 0.075);
+      camera.position.copy(curEye);
+      camera.lookAt(curLook);
+
+      // Gentle ambient rotation & focus elevation on the 4 real 3D models
+      stations.forEach((st, i) => {
+        const isFocus = activeIdx === i + 1;
+        st.holder.rotation.y = Math.sin(t * 0.55 + i * 1.4) * 0.22 + (isFocus ? mx * 0.35 : 0);
+        const goalY = isFocus ? 0.52 + Math.sin(t * 1.8) * 0.04 : 0.35;
+        st.holder.position.y += (goalY - st.holder.position.y) * 0.1;
+      });
+      if (activeIdx > 0 && stations[activeIdx - 1]) {
+        const p = stations[activeIdx - 1].group.position;
+        focusLight.position.lerp(new T.Vector3(p.x, 3.0, p.z + 1.2), 0.1);
+      } else {
+        focusLight.position.lerp(new T.Vector3(0, 4.2, 2.0), 0.08);
+      }
+      motes.rotation.y = t * 0.03;
+
+      renderer.render(scene, camera);
+
+      // Project 3D hotspot anchors into 2D screen space
+      const w = window.innerWidth, h = window.innerHeight;
+      stations.forEach((st, i) => {
+        const btn = hotspots[i];
+        if (!btn) return;
+        tmpProj.copy(st.anchor).project(camera);
+        const visible = tmpProj.z < 1 && activeIdx === 0;
+        btn.style.display = visible ? 'inline-flex' : 'none';
+        if (visible) {
+          btn.style.left = ((tmpProj.x + 1) * 0.5 * w) + 'px';
+          btn.style.top = ((1 - tmpProj.y) * 0.5 * h) + 'px';
+        }
+      });
+
       requestAnimationFrame(animate);
     }
 
     window.addEventListener('scroll', updateFromScroll, { passive: true });
-    window.addEventListener('resize', updateFromScroll);
     updateFromScroll();
     requestAnimationFrame(animate);
 
-    // Clicking any article tile on the report or any pill smoothly scrolls & magnifies it!
-    tiles.forEach((t, i) => {
-      t.addEventListener('click', () => document.getElementById('ch-' + (i + 1))?.scrollIntoView({ behavior: 'smooth' }));
+    hotspots.forEach((btn, i) => {
+      btn.addEventListener('click', () => document.getElementById('ch-' + (i + 1))?.scrollIntoView({ behavior: 'smooth' }));
     });
     pills.forEach((b, i) => {
       b.addEventListener('click', () => document.getElementById('ch-' + i)?.scrollIntoView({ behavior: 'smooth' }));
