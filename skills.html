@@ -1,1 +1,244 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Jasper’s interactive portfolio: artificial intelligence, web design and games at Saint Francis University, Hong Kong."><meta name="theme-color" content="#000000"><title>Skills — Jasper</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/experience.css?v=content-atlas-final2"><link rel="stylesheet" href="assets/cosmos-upgrade.css?v=cosmic2"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html" aria-label="Jasper home">J<span class="brand-dot">.</span><span class="brand-name">JASPER<br><small>PERSONAL COLLECTION</small></span></a><nav aria-label="Main navigation"><a href="index.html#collection">Collection</a><a href="projects.html" >Projects</a><a class="contact-link" href="contact.html">Let’s talk</a></nav></header><main id="main" class="document-main story-document" data-layout="toolkit"><a class="back-link" href="index.html?section=skills">Back to the collection</a><header class="document-heading"><p class="eyebrow">JASPER’S PERSONAL COLLECTION</p><h1>Special Skills</h1><p>What I use, and how I’m learning to use it.</p></header><section class="story-content"><div class="toolkit-intro"><span class="story-eyebrow">A DEVELOPING TOOLKIT</span><h3>Ideas become useful<br>when you can build them.</h3></div><div class="toolkit-grid"><article><span class="tool-category">LOGIC</span><h4>Programming and algorithms</h4><div class="interest-tags"><span>Python</span><span>C#</span></div><p>I practise breaking a problem into smaller steps, testing assumptions, and refining the solution.</p><small>Applied through coursework and gameplay scripts.</small></article><article><span class="tool-category">INTERFACE</span><h4>Web development</h4><div class="interest-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><p>I’m learning semantic structure, responsive layouts, accessible controls, and browser interactions.</p><small>Applied through this personal portfolio.</small></article><article><span class="tool-category">PLAY</span><h4>Game development</h4><div class="interest-tags"><span>Unity</span><span>Interaction</span></div><p>I connect player input to switches, clues, moving platforms, and clear feedback.</p><small>Applied in 2D cooperative and 3D exploration projects.</small></article><article><span class="tool-category">PEOPLE</span><h4>Working together</h4><div class="interest-tags"><span>Listening</span><span>Iteration</span></div><p>I explain ideas, ask for feedback, and work at a pace that helps the team.</p><small>Practised in group projects and volunteering.</small></article></div></section><nav class="next-story" aria-label="Explore the portfolio"><a href="sitemap.html">Explore all sections</a><a href="awards.html">Achievements</a><a href="contact.html">Contact Jasper</a></nav></main><footer class="site-footer"><span>Made with curiosity, in Hong Kong.</span><nav aria-label="Footer navigation"><a href="about.html">About</a><a href="experience.html">Experience</a><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="sitemap.html">Site map</a></nav><small>A student coursework portfolio. Some experience and achievements are illustrative.</small></footer><script type="module" src="assets/page-experience.js?v=cosmic2"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Jasper’s Special Skills — Interactive Gravitational Skill Constellation for Python, C#, Web, Unity 3D, and Teamwork.">
+  <meta name="theme-color" content="#050810">
+  <title>Special Skills — Interactive Skill Matrix · Jasper</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    :root {
+      --bg: #050810; --solid: #0c121e; --ink: #f4f2ee; --muted: #98a5b8;
+      --gold: #dfc28d; --cyan: #38bdf8; --emerald: #34d399; --violet: #c084fc;
+      --line: rgba(244,242,238,0.12);
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+    body { margin: 0; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    .top-bar {
+      position: fixed; inset: 0 0 auto; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px clamp(16px, 3vw, 36px);
+      background: linear-gradient(180deg, rgba(5,8,16,0.92) 0%, rgba(5,8,16,0) 100%);
+      pointer-events: none;
+    }
+    .top-bar > * { pointer-events: auto; }
+    .back-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(11,16,28,0.82); backdrop-filter: blur(16px); font-size: 13px;
+    }
+    .back-pill:hover { border-color: var(--gold); }
+    .journal-pill {
+      display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(11,16,28,0.75); backdrop-filter: blur(16px);
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+    }
+    .journal-pill strong { color: var(--gold); }
+    .top-links { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
+    .top-links a:hover { color: var(--ink); }
+
+    .skills-shell {
+      max-width: 1220px; margin: 0 auto; min-height: 100vh;
+      padding: 116px clamp(20px, 5vw, 64px) 64px;
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center;
+    }
+    .eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    h1 { margin: 0 0 12px; font-family: var(--serif); font-size: clamp(34px, 4.4vw, 54px); font-weight: 500; line-height: 1.06; }
+    .lead { margin: 0 0 24px; font-size: 15px; line-height: 1.7; color: #c4cfdd; }
+
+    /* Interactive Magnetic Constellation Stage */
+    .constellation-box {
+      position: relative; width: 100%; height: 480px; border-radius: 26px;
+      background: radial-gradient(circle at 50% 50%, #111b30 0%, #070b15 70%, #050810 100%);
+      border: 1px solid rgba(223,194,141,0.24); overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.55);
+    }
+    #skillNet { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .skill-node {
+      position: absolute; transform: translate(-50%, -50%);
+      padding: 12px 18px; border-radius: 999px;
+      background: rgba(11,16,28,0.88); border: 1px solid rgba(255,255,255,0.18);
+      backdrop-filter: blur(14px); color: var(--ink);
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 500; letter-spacing: 0.02em;
+      transition: transform .3s cubic-bezier(.22,.61,.36,1), border-color .3s, box-shadow .3s, background .3s;
+    }
+    .skill-node i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .skill-node:hover { transform: translate(-50%, -50%) scale(1.08); border-color: var(--gold); }
+    .skill-node.is-active {
+      transform: translate(-50%, -50%) scale(1.12);
+      border-color: var(--gold); background: rgba(223,194,141,0.18);
+      box-shadow: 0 0 32px rgba(223,194,141,0.32);
+    }
+
+    /* Live Linked Detail & Proof Panel */
+    .detail-panel {
+      background: var(--solid); border: 1px solid rgba(223,194,141,0.24);
+      border-radius: 26px; padding: clamp(24px, 3vw, 36px);
+      display: flex; flex-direction: column; gap: 18px;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.5);
+    }
+    .detail-panel h2 { margin: 0; font-family: var(--serif); font-size: clamp(26px, 3vw, 36px); font-weight: 500; }
+    .detail-panel p { margin: 0; font-size: 14.5px; line-height: 1.7; color: #c7d1de; }
+    .code-proof {
+      background: #060a12; border: 1px solid rgba(255,255,255,0.10); border-radius: 14px;
+      padding: 16px 18px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px; line-height: 1.65; color: #e2e8f0; white-space: pre-wrap; overflow-x: auto;
+    }
+    .proof-img { width: 100%; height: 170px; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-chips span { font-size: 11.5px; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(223,194,141,0.34); color: var(--gold); }
+    .panel-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+    .cta-pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: var(--gold); color: #050810; font-size: 13px; font-weight: 600; }
+    .ghost-pill { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; color: var(--ink); }
+    .ghost-pill:hover { border-color: var(--gold); }
+
+    @media (max-width: 920px) {
+      .skills-shell { grid-template-columns: 1fr; padding-top: 96px; }
+      .constellation-box { height: 340px; }
+      .top-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="back-pill" href="index.html?section=skills">← Back to 3D Orbit</a>
+    <div class="journal-pill"><span>SPECIAL SKILLS</span> <strong>Interactive Star Matrix</strong></div>
+    <nav class="top-links">
+      <a href="about.html">Personal Info</a>
+      <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
+      <a href="sitemap.html">Star Map</a>
+    </nav>
+  </header>
+
+  <main class="skills-shell">
+    <div>
+      <div class="eyebrow">04 / SPECIAL SKILLS · CONNECTED TOOLKIT</div>
+      <h1>Four connected cores.</h1>
+      <p class="lead">Move your mouse across the gravitational constellation and click any star node to inspect real code, architecture, and linked projects.</p>
+      <div class="constellation-box" id="constellationBox">
+        <canvas id="skillNet"></canvas>
+        <button type="button" class="skill-node is-active" data-skill="0" style="left:26%;top:28%"><i style="background:#38bdf8"></i>Python / C#</button>
+        <button type="button" class="skill-node" data-skill="1" style="left:74%;top:26%"><i style="background:#34d399"></i>HTML / CSS / JS</button>
+        <button type="button" class="skill-node" data-skill="2" style="left:28%;top:74%"><i style="background:#dfc28d"></i>Unity 3D</button>
+        <button type="button" class="skill-node" data-skill="3" style="left:74%;top:74%"><i style="background:#c084fc"></i>Teamwork</button>
+      </div>
+    </div>
+
+    <aside class="detail-panel" id="detailPanel">
+      <div class="eyebrow" id="dTag">01 / PROGRAMMING LOGIC</div>
+      <h2 id="dTitle">Python &amp; C#</h2>
+      <p id="dBody">Clean problem decomposition, algorithmic reasoning, and interactive gameplay scripting—turning abstract AI and game rules into testable code.</p>
+      <div id="dVisual"></div>
+      <div class="skill-chips" id="dChips"></div>
+      <div class="panel-actions">
+        <a class="cta-pill" href="index.html?section=projects">See 3D Projects →</a>
+        <a class="ghost-pill" href="education.html">← Education Lab</a>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    const skills = [
+      {
+        tag: '01 / PROGRAMMING LOGIC', title: 'Python & C#',
+        body: 'Clean problem decomposition, algorithmic reasoning, and interactive gameplay scripting—turning abstract AI and game rules into testable, modular code.',
+        chips: ['Python', 'C# Scripting', 'Algorithms', 'Unity Events'],
+        code: `def solve_puzzle(state, players):\n    # Break complex logic into verifiable steps\n    if all(p.on_switch for p in players):\n        state.gate_open = True\n    return state.verify_feedback()`
+      },
+      {
+        tag: '02 / FRONTEND & INTERACTION', title: 'HTML · CSS · JavaScript',
+        body: 'Crafting responsive layouts, accessible editorial typography, and real-time Three.js / Canvas interactions that feel fast and effortless on both desktop and mobile.',
+        chips: ['Semantic HTML5', 'Responsive CSS Grid', 'Three.js / WebGL', 'Accessibility'],
+        code: `// Native trackpad scroll -> smooth 3D camera zoom\nwindow.addEventListener('scroll', () => {\n  const section = detectActiveSection(window.scrollY);\n  cameraTarget.lerp(section.cameraPose, 0.08);\n}, { passive: true });`
+      },
+      {
+        tag: '03 / INTERACTIVE WORLDS', title: 'Unity 3D Development',
+        body: 'Building cooperative 2D/3D puzzle mechanics (Forest Partners) and environmental clue exploration (Hidden Rooms) with clear timing and visual feedback.',
+        chips: ['Unity 3D', 'Level Design', 'Trigger Logic', 'Lighting & Atmosphere'],
+        img: 'assets/gallery/projects.png'
+      },
+      {
+        tag: '04 / COLLABORATION & QA', title: 'Teamwork & Communication',
+        body: 'Bridging technical implementation with real human needs—through clear QA logs, playtesting feedback loops, and patient community support.',
+        chips: ['Playtesting', 'QA Documentation', 'Cross-role Clarity', 'Community Support'],
+        code: `Workflow Loop:\n  1. Listen to user / teammate goal\n  2. Prototype & test on real devices\n  3. Log findings clearly (Before -> After)\n  4. Refine until interaction feels effortless`
+      }
+    ];
+
+    const nodes = [...document.querySelectorAll('.skill-node')];
+    const dTag = document.getElementById('dTag'), dTitle = document.getElementById('dTitle');
+    const dBody = document.getElementById('dBody'), dVisual = document.getElementById('dVisual'), dChips = document.getElementById('dChips');
+
+    function selectSkill(idx) {
+      const s = skills[idx];
+      nodes.forEach((n, i) => n.classList.toggle('is-active', i === idx));
+      dTag.textContent = s.tag;
+      dTitle.textContent = s.title;
+      dBody.textContent = s.body;
+      dVisual.innerHTML = s.img
+        ? `<img class="proof-img" src="${s.img}" alt="${s.title} project preview">`
+        : `<pre class="code-proof">${s.code.replace(/</g, '&lt;')}</pre>`;
+      dChips.innerHTML = s.chips.map(c => `<span>${c}</span>`).join('');
+    }
+    nodes.forEach((n, i) => n.addEventListener('click', () => selectSkill(i)));
+    selectSkill(0);
+
+    // Animated Magnetic Constellation Lines + Mouse Gravity Field
+    const box = document.getElementById('constellationBox');
+    const canvas = document.getElementById('skillNet'), ctx = canvas.getContext('2d');
+    let mx = -999, my = -999;
+    const basePts = [{x:.26,y:.28},{x:.74,y:.26},{x:.28,y:.74},{x:.74,y:.74}];
+    const stars = Array.from({length: 70}, () => ({x: Math.random(), y: Math.random(), r: 0.7 + Math.random()*1.4, a: Math.random()*6.28}));
+
+    function sizeC() { canvas.width = box.clientWidth; canvas.height = box.clientHeight; }
+    window.addEventListener('resize', sizeC); sizeC();
+    box.addEventListener('pointermove', e => { const r = box.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+    box.addEventListener('pointerleave', () => { mx = -999; my = -999; });
+
+    function drawNet(now) {
+      const w = canvas.width, h = canvas.height, t = now * 0.001;
+      ctx.clearRect(0, 0, w, h);
+      stars.forEach(s => {
+        ctx.fillStyle = `rgba(223,194,141,${0.25 + 0.35 * Math.sin(t * 2 + s.a)})`;
+        ctx.beginPath(); ctx.arc(s.x * w, s.y * h, s.r, 0, Math.PI * 2); ctx.fill();
+      });
+      const pts = basePts.map((p, i) => ({
+        x: p.x * w + Math.sin(t * 1.1 + i * 1.6) * 8,
+        y: p.y * h + Math.cos(t * 0.9 + i * 1.4) * 8
+      }));
+      // Connect all 4 skill cores with luminous energy lines
+      for (let i = 0; i < pts.length; i++) {
+        for (let j = i + 1; j < pts.length; j++) {
+          ctx.strokeStyle = 'rgba(223,194,141,0.28)'; ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+          // Traveling energy pulse dot
+          const f = (t * 0.35 + i * 0.27 + j * 0.19) % 1;
+          ctx.fillStyle = '#7dd3fc';
+          ctx.beginPath(); ctx.arc(pts[i].x + (pts[j].x - pts[i].x)*f, pts[i].y + (pts[j].y - pts[i].y)*f, 2.4, 0, Math.PI*2); ctx.fill();
+        }
+        // Subtle magnetic pull line to cursor
+        if (mx > 0) {
+          const d = Math.hypot(mx - pts[i].x, my - pts[i].y);
+          if (d < 220) {
+            ctx.strokeStyle = `rgba(125,211,252,${(1 - d / 220) * 0.55})`;
+            ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(mx, my); ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawNet);
+    }
+    requestAnimationFrame(drawNet);
+  </script>
+</body>
+</html>

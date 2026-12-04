@@ -1,1 +1,321 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Jasper’s interactive portfolio: artificial intelligence, web design and games at Saint Francis University, Hong Kong."><meta name="theme-color" content="#000000"><title>Education — Jasper</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/experience.css?v=content-atlas-final2"><link rel="stylesheet" href="assets/cosmos-upgrade.css?v=cosmic2"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html" aria-label="Jasper home">J<span class="brand-dot">.</span><span class="brand-name">JASPER<br><small>PERSONAL COLLECTION</small></span></a><nav aria-label="Main navigation"><a href="index.html#collection">Collection</a><a href="projects.html" >Projects</a><a class="contact-link" href="contact.html">Let’s talk</a></nav></header><main id="main" class="document-main story-document" data-layout="campus"><a class="back-link" href="index.html?section=education">Back to the collection</a><header class="document-heading"><p class="eyebrow">JASPER’S PERSONAL COLLECTION</p><h1>Education</h1><p>My journey in Artificial Intelligence.</p></header><section class="story-content"><div class="campus-banner"><span class="story-eyebrow">SAINT FRANCIS UNIVERSITY · HONG KONG</span><h3>Artificial Intelligence</h3><p>Year 2 · Building the foundations, one idea at a time.</p></div><div class="course-grid"><article><span class="course-symbol" aria-hidden="true">∑</span><h4>Mathematics</h4><p>Logical reasoning and the foundations behind algorithms.</p></article><article><span class="course-symbol" aria-hidden="true">{ }</span><h4>Programming</h4><p>Writing, debugging, and organising useful programs.</p></article><article><span class="course-symbol" aria-hidden="true">σ</span><h4>Statistics</h4><p>Understanding data, uncertainty, and evidence.</p></article><article><span class="course-symbol" aria-hidden="true">&lt;/&gt;</span><h4>Web development</h4><p>Bringing structure, visual design, and interaction together.</p></article></div><p class="learning-goal">My current goal: turn creative ideas into websites people enjoy exploring.</p></section><nav class="next-story" aria-label="Explore the portfolio"><a href="sitemap.html">Explore all sections</a><a href="awards.html">Achievements</a><a href="contact.html">Contact Jasper</a></nav></main><footer class="site-footer"><span>Made with curiosity, in Hong Kong.</span><nav aria-label="Footer navigation"><a href="about.html">About</a><a href="experience.html">Experience</a><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="sitemap.html">Site map</a></nav><small>A student coursework portfolio. Some experience and achievements are illustrative.</small></footer><script type="module" src="assets/page-experience.js?v=cosmic2"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Jasper’s Education — Live Interactive AI, Algorithms, Statistics & Web Lab at Saint Francis University, Hong Kong.">
+  <meta name="theme-color" content="#050810">
+  <title>Education — Live AI Lab · Jasper</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    :root {
+      --bg: #050810; --solid: #0c121e; --ink: #f4f2ee; --muted: #98a5b8;
+      --gold: #dfc28d; --cyan: #38bdf8; --emerald: #34d399; --violet: #a78bfa;
+      --line: rgba(244,242,238,0.12);
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+    body { margin: 0; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    .top-bar {
+      position: fixed; inset: 0 0 auto; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px clamp(16px, 3vw, 36px);
+      background: linear-gradient(180deg, rgba(5,8,16,0.92) 0%, rgba(5,8,16,0) 100%);
+      pointer-events: none;
+    }
+    .top-bar > * { pointer-events: auto; }
+    .back-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(11,16,28,0.82); backdrop-filter: blur(16px); font-size: 13px;
+    }
+    .back-pill:hover { border-color: var(--gold); }
+    .journal-pill {
+      display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(11,16,28,0.75); backdrop-filter: blur(16px);
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+    }
+    .journal-pill strong { color: var(--gold); }
+    .top-links { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
+    .top-links a:hover { color: var(--ink); }
+
+    .edu-hero {
+      padding: 128px clamp(20px, 6vw, 88px) 52px;
+      background: radial-gradient(ellipse 70% 60% at 30% 25%, rgba(52,211,153,0.12) 0%, rgba(56,189,248,0.06) 45%, #050810 80%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-wrap { max-width: 1180px; margin: 0 auto; }
+    .eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    h1 { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(36px, 4.8vw, 58px); font-weight: 500; line-height: 1.06; }
+    .hero-sub { margin: 0; font-size: 16px; line-height: 1.7; color: #c4cfdd; max-width: 660px; }
+
+    /* 2x2 Playable Interactive AI & CS Lab Grid */
+    .lab-grid {
+      max-width: 1180px; margin: 0 auto;
+      padding: 48px clamp(20px, 6vw, 88px) 64px;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+    }
+    .lab-card {
+      background: var(--solid); border: 1px solid var(--line); border-radius: 24px;
+      padding: 26px 28px; display: flex; flex-direction: column; gap: 16px;
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .lab-card:hover { border-color: rgba(223,194,141,0.45); box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    .lab-top { display: flex; justify-content: space-between; align-items: center; }
+    .lab-top span { font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+    .lab-card h2 { margin: 0; font-family: var(--serif); font-size: 26px; font-weight: 500; }
+    .lab-card p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+
+    .lab-stage {
+      background: #070b14; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 16px; min-height: 210px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; position: relative;
+    }
+    .lab-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .lab-btn {
+      padding: 8px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      background: var(--gold); color: #050810; transition: transform .2s, filter .2s;
+    }
+    .lab-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .lab-status { font-size: 12px; color: var(--cyan); font-family: ui-monospace, SFMono-Regular, monospace; }
+
+    /* Lab 2: Binary Search Bars */
+    .bs-bars { display: flex; align-items: flex-end; gap: 8px; height: 150px; width: 100%; justify-content: center; padding: 10px 8px 0; }
+    .bs-bar {
+      flex: 1; max-width: 34px; border-radius: 6px 6px 2px 2px;
+      background: linear-gradient(180deg, var(--cyan), #1d4ed8);
+      transition: height .35s, opacity .35s, background .35s, transform .35s;
+      display: flex; align-items: flex-start; justify-content: center; padding-top: 6px;
+      font-size: 10px; color: #050810; font-weight: 700;
+    }
+    .bs-bar.is-eliminated { opacity: 0.16; transform: scaleY(0.4); background: #334155; }
+    .bs-bar.is-found { background: linear-gradient(180deg, #fde68a, var(--gold)); box-shadow: 0 0 22px rgba(223,194,141,0.6); }
+
+    /* Lab 4: Responsive Web Viewport Morph */
+    .vp-frame {
+      border: 2px solid var(--gold); border-radius: 14px; background: #0f172a;
+      padding: 12px; transition: width .45s cubic-bezier(.22,.61,.36,1), height .45s;
+      width: 100%; height: 168px; display: flex; flex-direction: column; gap: 8px; overflow: hidden;
+    }
+    .vp-frame.is-tablet { width: 72%; }
+    .vp-frame.is-mobile { width: 42%; border-radius: 22px; }
+    .vp-nav { height: 16px; border-radius: 6px; background: rgba(223,194,141,0.28); display: flex; align-items: center; justify-content: space-between; padding: 0 8px; font-size: 9px; color: var(--gold); }
+    .vp-body { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .vp-frame.is-tablet .vp-body { grid-template-columns: repeat(2, 1fr); }
+    .vp-frame.is-mobile .vp-body { grid-template-columns: 1fr; }
+    .vp-box { border-radius: 8px; background: rgba(56,189,248,0.16); border: 1px solid rgba(56,189,248,0.32); }
+
+    .next-band {
+      max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 6vw, 88px) 72px;
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+    }
+    .cta-pill { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; background: var(--gold); color: #050810; font-size: 13px; font-weight: 600; }
+    .ghost-pill { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; color: var(--ink); }
+    .ghost-pill:hover { border-color: var(--gold); }
+    .scroll-progress { position: fixed; left: 0; bottom: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--emerald), var(--gold)); z-index: 70; }
+
+    @media (max-width: 860px) {
+      .lab-grid { grid-template-columns: 1fr; }
+      .top-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="back-pill" href="index.html?section=education">← Back to 3D Orbit</a>
+    <div class="journal-pill"><span>EDUCATION · SFU HK</span> <strong>Live Interactive AI Lab</strong></div>
+    <nav class="top-links">
+      <a href="about.html">Personal Info</a>
+      <a href="experience.html">Experience</a>
+      <a href="skills.html">Skills</a>
+      <a href="sitemap.html">Star Map</a>
+    </nav>
+  </header>
+
+  <section class="edu-hero">
+    <div class="hero-wrap">
+      <div class="eyebrow">03 / EDUCATION · SAINT FRANCIS UNIVERSITY, HONG KONG · YEAR 2 AI</div>
+      <h1>Learning, tested live.</h1>
+      <p class="hero-sub">Instead of static course titles, try four interactive mini-labs representing my core Artificial Intelligence studies: neural propagation, algorithmic complexity, statistical sampling, and responsive web architecture.</p>
+    </div>
+  </section>
+
+  <main class="lab-grid">
+    <!-- LAB 1: Neural Forward Pass -->
+    <article class="lab-card">
+      <div class="lab-top"><span>01 / ARTIFICIAL INTELLIGENCE</span></div>
+      <h2>Neural Forward-Pass</h2>
+      <p>From question to model to test—click to fire a live forward-propagation pulse from Input → Hidden → Output layers.</p>
+      <div class="lab-stage"><canvas id="nnCanvas" width="440" height="186" style="width:100%;height:186px"></canvas></div>
+      <div class="lab-controls">
+        <button type="button" class="lab-btn" id="fireNN">✦ Fire Forward Pass</button>
+        <span class="lab-status" id="nnStatus">Layers: 3 → 4 → 2 · Ready</span>
+      </div>
+    </article>
+
+    <!-- LAB 2: Binary Search O(log n) -->
+    <article class="lab-card">
+      <div class="lab-top"><span>02 / MATHEMATICS &amp; ALGORITHMS</span></div>
+      <h2>Binary Search · O(log n)</h2>
+      <p>Define the problem, compare methods, and halve the search space at every step until Target #8 is isolated.</p>
+      <div class="lab-stage">
+        <div class="bs-bars" id="bsBars"></div>
+      </div>
+      <div class="lab-controls">
+        <button type="button" class="lab-btn" id="stepBS">✦ Halve Search Space</button>
+        <span class="lab-status" id="bsStatus">Range [1..8] · 0 halvings</span>
+      </div>
+    </article>
+
+    <!-- LAB 3: Statistical Sampling n=100 -->
+    <article class="lab-card">
+      <div class="lab-top"><span>03 / PROGRAMMING &amp; STATISTICS</span></div>
+      <h2>Live Sampling · n = 100</h2>
+      <p>Write modular code, draw fresh random samples, and evaluate sample mean (μ) and standard deviation (σ) before concluding.</p>
+      <div class="lab-stage"><canvas id="statCanvas" width="440" height="186" style="width:100%;height:186px"></canvas></div>
+      <div class="lab-controls">
+        <button type="button" class="lab-btn" id="runStats">✦ Resample n = 100</button>
+        <span class="lab-status" id="statStatus">μ = 0.00 · σ = 0.00</span>
+      </div>
+    </article>
+
+    <!-- LAB 4: Responsive Web Architecture -->
+    <article class="lab-card">
+      <div class="lab-top"><span>04 / DESIGNING THE WEB</span></div>
+      <h2>Responsive Viewport Morph</h2>
+      <p>Semantic HTML, adaptive CSS Grid, and predictable interaction—click to morph the live layout across Desktop, Tablet, and Mobile.</p>
+      <div class="lab-stage">
+        <div class="vp-frame" id="vpFrame">
+          <div class="vp-nav"><span>JASPER.UI</span><span id="vpPx">1280px</span></div>
+          <div class="vp-body">
+            <div class="vp-box"></div><div class="vp-box"></div><div class="vp-box"></div>
+          </div>
+        </div>
+      </div>
+      <div class="lab-controls">
+        <button type="button" class="lab-btn" id="morphVP">✦ Switch Breakpoint</button>
+        <span class="lab-status" id="vpStatus">Desktop · 3-Column Grid</span>
+      </div>
+    </article>
+  </main>
+
+  <div class="next-band">
+    <a class="ghost-pill" href="experience.html">← Back: Work Experience</a>
+    <a class="cta-pill" href="skills.html">Next: Special Skills · Star Matrix →</a>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <script>
+    // 1. Live Neural Network Forward-Pass Canvas
+    const nnC = document.getElementById('nnCanvas'), nnX = nnC.getContext('2d');
+    const layers = [[{x:60,y:42},{x:60,y:93},{x:60,y:144}], [{x:220,y:28},{x:220,y:71},{x:220,y:114},{x:220,y:157}], [{x:380,y:64},{x:380,y:122}]];
+    let nnPulse = 1.4, nnRuns = 0;
+    function drawNN() {
+      nnX.clearRect(0, 0, 440, 186);
+      if (nnPulse < 1.35) nnPulse += 0.022;
+      for (let l = 0; l < 2; l++) {
+        layers[l].forEach(a => layers[l+1].forEach(b => {
+          const seg = nnPulse - l * 0.45;
+          const active = seg > 0 && seg < 0.7;
+          nnX.strokeStyle = active ? 'rgba(223,194,141,0.75)' : 'rgba(148,163,184,0.18)';
+          nnX.lineWidth = active ? 2 : 1;
+          nnX.beginPath(); nnX.moveTo(a.x, a.y); nnX.lineTo(b.x, b.y); nnX.stroke();
+          if (active) {
+            const p = Math.min(1, seg / 0.55);
+            nnX.fillStyle = '#38bdf8';
+            nnX.beginPath(); nnX.arc(a.x + (b.x - a.x)*p, a.y + (b.y - a.y)*p, 3.2, 0, Math.PI*2); nnX.fill();
+          }
+        }));
+      }
+      layers.forEach((arr, li) => arr.forEach(n => {
+        const lit = Math.abs(nnPulse - li * 0.48) < 0.25;
+        nnX.fillStyle = lit ? '#dfc28d' : '#1e293b';
+        nnX.strokeStyle = lit ? '#ffffff' : '#64748b';
+        nnX.lineWidth = 2;
+        nnX.beginPath(); nnX.arc(n.x, n.y, lit ? 11 : 8.5, 0, Math.PI*2); nnX.fill(); nnX.stroke();
+      }));
+      requestAnimationFrame(drawNN);
+    }
+    drawNN();
+    document.getElementById('fireNN').addEventListener('click', () => {
+      nnPulse = 0; nnRuns++;
+      document.getElementById('nnStatus').textContent = `Pass #${nnRuns} · Loss ${(0.42 / (nnRuns + 0.8)).toFixed(3)} ↓`;
+    });
+
+    // 2. Binary Search Visualizer
+    const bsWrap = document.getElementById('bsBars'), bsStatus = document.getElementById('bsStatus');
+    let lo = 0, hi = 7, bsSteps = 0;
+    function renderBS() {
+      bsWrap.innerHTML = '';
+      for (let i = 0; i < 8; i++) {
+        const div = document.createElement('div');
+        div.className = 'bs-bar' + (i < lo || i > hi ? ' is-eliminated' : '') + (lo === hi && i === lo ? ' is-found' : '');
+        div.style.height = (36 + i * 14) + 'px';
+        div.textContent = i + 1;
+        bsWrap.appendChild(div);
+      }
+      bsStatus.textContent = lo === hi ? `FOUND #8 in ${bsSteps} steps (O(log n))!` : `Range [${lo+1}..${hi+1}] · ${bsSteps} halvings`;
+    }
+    renderBS();
+    document.getElementById('stepBS').addEventListener('click', () => {
+      if (lo >= hi) { lo = 0; hi = 7; bsSteps = 0; }
+      else { lo = Math.floor((lo + hi) / 2) + 1; bsSteps++; }
+      renderBS();
+    });
+
+    // 3. Live Statistics Sampling n=100
+    const stC = document.getElementById('statCanvas'), stX = stC.getContext('2d');
+    function resampleStats() {
+      const vals = Array.from({length: 100}, () => (Math.random() + Math.random() + Math.random()) / 3);
+      const mean = vals.reduce((a,b) => a + b, 0) / vals.length;
+      const sd = Math.sqrt(vals.reduce((a,b) => a + (b - mean) ** 2, 0) / vals.length);
+      const bins = new Array(12).fill(0);
+      vals.forEach(v => { bins[Math.min(11, Math.floor(v * 12))]++; });
+      const maxB = Math.max(...bins, 1);
+      stX.clearRect(0, 0, 440, 186);
+      bins.forEach((cnt, i) => {
+        const h = (cnt / maxB) * 142;
+        const x = 22 + i * 33;
+        const g = stX.createLinearGradient(0, 168 - h, 0, 168);
+        g.addColorStop(0, '#34d399'); g.addColorStop(1, '#065f46');
+        stX.fillStyle = g;
+        stX.fillRect(x, 168 - h, 24, h);
+      });
+      // Mean line
+      const mx = 22 + mean * 12 * 33;
+      stX.strokeStyle = '#dfc28d'; stX.lineWidth = 2;
+      stX.beginPath(); stX.moveTo(mx, 14); stX.lineTo(mx, 172); stX.stroke();
+      document.getElementById('statStatus').textContent = `μ = ${mean.toFixed(3)} · σ = ${sd.toFixed(3)}`;
+    }
+    resampleStats();
+    document.getElementById('runStats').addEventListener('click', resampleStats);
+
+    // 4. Responsive Viewport Morph
+    const vpFrame = document.getElementById('vpFrame'), vpPx = document.getElementById('vpPx'), vpStatus = document.getElementById('vpStatus');
+    const modes = [
+      { cls: '', px: '1280px', label: 'Desktop · 3-Column Grid' },
+      { cls: 'is-tablet', px: '768px', label: 'Tablet · 2-Column Grid' },
+      { cls: 'is-mobile', px: '390px', label: 'Mobile · 1-Column Stack' }
+    ];
+    let vpIdx = 0;
+    document.getElementById('morphVP').addEventListener('click', () => {
+      vpIdx = (vpIdx + 1) % modes.length;
+      vpFrame.className = 'vp-frame ' + modes[vpIdx].cls;
+      vpPx.textContent = modes[vpIdx].px;
+      vpStatus.textContent = modes[vpIdx].label;
+    });
+
+    window.addEventListener('scroll', () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      document.getElementById('scrollProgress').style.width = (docH > 0 ? (window.scrollY / docH) * 100 : 0) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>

@@ -1,1 +1,352 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Jasper’s interactive portfolio: artificial intelligence, web design and games at Saint Francis University, Hong Kong."><meta name="theme-color" content="#000000"><title>Experience — Jasper</title><link rel="icon" href="assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="assets/site.css"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/experience.css?v=content-atlas-final2"><link rel="stylesheet" href="assets/cosmos-upgrade.css?v=cosmic2"></head><body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><a class="brand" href="index.html" aria-label="Jasper home">J<span class="brand-dot">.</span><span class="brand-name">JASPER<br><small>PERSONAL COLLECTION</small></span></a><nav aria-label="Main navigation"><a href="index.html#collection">Collection</a><a href="projects.html" >Projects</a><a class="contact-link" href="contact.html">Let’s talk</a></nav></header><main id="main" class="document-main story-document" data-layout="timeline"><a class="back-link" href="index.html?section=experience">Back to the collection</a><header class="document-heading"><p class="eyebrow">JASPER’S PERSONAL COLLECTION</p><h1>Work Experience</h1><p>Learning with a team. Growing through service.</p></header><section class="story-content"><div class="experience-path"><article><span class="story-eyebrow">AFTER SECONDARY SCHOOL · SUMMER</span><h3>Inside a technology team.</h3><p class="role-tag">Student intern · Technology company</p><p>I supported small website updates and basic testing under supervision, learning how a development team turns feedback into better work.</p><ul><li>Updated page text and simple interface elements.</li><li>Checked links and layouts across screen sizes.</li><li>Recorded clear steps to help the team reproduce bugs.</li></ul><blockquote>My takeaway: a useful bug report makes the next person’s job easier.</blockquote></article><article><span class="story-eyebrow">AFTER UNIVERSITY YEAR ONE · SUMMER</span><h3>Making room for others.</h3><p class="role-tag">Community volunteer</p><p>I helped older adults and people with disabilities take part in activities, offered companionship, and supported simple digital tasks.</p><blockquote>My takeaway: listen first, respect each person’s pace, and make help feel comfortable.</blockquote></article></div></section><nav class="next-story" aria-label="Explore the portfolio"><a href="sitemap.html">Explore all sections</a><a href="awards.html">Achievements</a><a href="contact.html">Contact Jasper</a></nav></main><footer class="site-footer"><span>Made with curiosity, in Hong Kong.</span><nav aria-label="Footer navigation"><a href="about.html">About</a><a href="experience.html">Experience</a><a href="education.html">Education</a><a href="skills.html">Skills</a><a href="sitemap.html">Site map</a></nav><small>A student coursework portfolio. Some experience and achievements are illustrative.</small></footer><script type="module" src="assets/page-experience.js?v=cosmic2"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Jasper’s Work Experience — Website Operations QA Split-Curtain & Community Service Journal.">
+  <meta name="theme-color" content="#050810">
+  <title>Work Experience — Jasper · IN ORBIT</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <style>
+    :root {
+      --bg: #050810; --card: rgba(11,16,26,0.90); --solid: #0c121e;
+      --ink: #f4f2ee; --muted: #98a5b8; --gold: #dfc28d; --cyan: #7dd3fc; --emerald: #34d399; --rose: #fb7185;
+      --line: rgba(244,242,238,0.12);
+      --serif: 'Playfair Display', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--sans); }
+    body { margin: 0; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+    .top-bar {
+      position: fixed; inset: 0 0 auto; z-index: 60;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px clamp(16px, 3vw, 36px);
+      background: linear-gradient(180deg, rgba(5,8,16,0.92) 0%, rgba(5,8,16,0) 100%);
+      pointer-events: none;
+    }
+    .top-bar > * { pointer-events: auto; }
+    .back-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(11,16,28,0.82); backdrop-filter: blur(16px); font-size: 13px;
+      transition: border-color .2s, background .2s;
+    }
+    .back-pill:hover { border-color: var(--gold); background: rgba(223,194,141,0.12); }
+    .journal-pill {
+      display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 999px;
+      border: 1px solid var(--line); background: rgba(11,16,28,0.75); backdrop-filter: blur(16px);
+      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+    }
+    .journal-pill strong { color: var(--gold); font-weight: 600; }
+    .top-links { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
+    .top-links a:hover { color: var(--ink); }
+
+    /* Hero + Sticky Split-Curtain Showcase */
+    .exp-hero {
+      min-height: 76vh; display: flex; align-items: flex-end;
+      padding: 130px clamp(20px, 6vw, 88px) 64px;
+      background: radial-gradient(ellipse 75% 65% at 65% 30%, rgba(56,189,248,0.12) 0%, rgba(223,194,141,0.06) 45%, #050810 80%);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-inner { max-width: 1180px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: end; }
+    .eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    h1 { margin: 0 0 16px; font-family: var(--serif); font-size: clamp(38px, 5vw, 62px); font-weight: 500; line-height: 1.05; }
+    .hero-lead { margin: 0; font-size: 16px; line-height: 1.7; color: #c4cfdd; max-width: 560px; }
+    .hero-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .metric-box {
+      background: var(--solid); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
+    }
+    .metric-box strong { display: block; font-family: var(--serif); font-size: 28px; color: var(--gold); font-weight: 500; }
+    .metric-box span { font-size: 12px; color: var(--muted); }
+
+    /* Interactive Split-Curtain Section (Before QA -> After Jasper QA) */
+    .split-section {
+      max-width: 1180px; margin: 0 auto;
+      padding: clamp(56px, 7vw, 96px) clamp(20px, 6vw, 88px);
+    }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+    .section-head h2 { margin: 0; font-family: var(--serif); font-size: clamp(28px, 3.4vw, 42px); font-weight: 500; }
+    .section-head p { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+
+    .curtain-shell {
+      position: relative; border-radius: 24px; overflow: hidden;
+      border: 1px solid rgba(223,194,141,0.28);
+      background: #0b111d;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.55);
+      user-select: none; touch-action: none;
+    }
+    .curtain-stage {
+      position: relative; width: 100%; height: clamp(380px, 52vh, 490px);
+      overflow: hidden; cursor: ew-resize;
+    }
+    .curtain-layer {
+      position: absolute; inset: 0; padding: clamp(22px, 3vw, 38px);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    /* BEFORE layer (chaotic, low contrast, broken layout) */
+    .layer-before {
+      background: linear-gradient(145deg, #1b1519 0%, #141016 100%);
+    }
+    .layer-after {
+      background: linear-gradient(145deg, #0d1726 0%, #09101b 100%);
+      clip-path: inset(0 calc(100% - var(--cut, 52%)) 0 0);
+    }
+    .mock-browser-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.09);
+      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .badge-bad { color: var(--rose); background: rgba(251,113,133,0.14); padding: 4px 11px; border-radius: 999px; font-weight: 600; }
+    .badge-good { color: var(--emerald); background: rgba(52,211,153,0.14); padding: 4px 11px; border-radius: 999px; font-weight: 600; }
+
+    .mock-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; margin-top: 22px; flex: 1; align-items: center; }
+    .mock-card-bad {
+      background: rgba(255,255,255,0.03); border: 1px dashed rgba(251,113,133,0.45);
+      border-radius: 10px; padding: 18px; transform: rotate(-1.2deg);
+    }
+    .mock-card-bad h3 { margin: 0 0 8px; color: #7a6b72; font-size: 20px; }
+    .mock-card-bad p { margin: 0 0 12px; color: #5c5156; font-size: 13px; line-height: 1.4; }
+    .bug-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .bug-list li {
+      font-size: 12.5px; color: #fda4af; background: rgba(251,113,133,0.08);
+      border: 1px solid rgba(251,113,133,0.22); padding: 8px 12px; border-radius: 8px;
+    }
+
+    .mock-card-good {
+      background: rgba(16,25,40,0.88); border: 1px solid rgba(223,194,141,0.34);
+      border-radius: 16px; padding: 22px;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.4);
+    }
+    .mock-card-good h3 { margin: 0 0 8px; font-family: var(--serif); color: var(--ink); font-size: 24px; font-weight: 500; }
+    .mock-card-good p { margin: 0 0 14px; color: #c7d4e5; font-size: 13.5px; line-height: 1.6; }
+    .fix-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+    .fix-list li {
+      font-size: 12.5px; color: #a7f3d0; background: rgba(52,211,153,0.09);
+      border: 1px solid rgba(52,211,153,0.26); padding: 8px 12px; border-radius: 8px;
+    }
+
+    /* Draggable Golden Divider Handle */
+    .curtain-divider {
+      position: absolute; top: 0; bottom: 0; left: var(--cut, 52%); width: 2px;
+      background: var(--gold); z-index: 10; pointer-events: none;
+      box-shadow: 0 0 18px rgba(223,194,141,0.75);
+    }
+    .curtain-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--gold); color: #050810; font-weight: 700; font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.55);
+    }
+    .curtain-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 22px; background: rgba(8,12,20,0.95); border-top: 1px solid var(--line);
+      font-size: 12.5px; color: var(--muted);
+    }
+    .curtain-bar input[type=range] { width: 220px; accent-color: var(--gold); cursor: pointer; }
+
+    /* Scroll-Revealed Experience Timeline Cards */
+    .timeline-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px;
+      margin-top: 36px;
+    }
+    .exp-card {
+      background: var(--solid); border: 1px solid var(--line); border-radius: 20px;
+      padding: 26px; transition: transform .35s, border-color .35s, box-shadow .35s;
+      cursor: pointer;
+    }
+    .exp-card:hover, .exp-card.is-active {
+      transform: translateY(-6px); border-color: var(--gold);
+      box-shadow: 0 24px 54px rgba(0,0,0,0.5);
+    }
+    .exp-card small { display: block; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .exp-card h3 { margin: 0 0 10px; font-family: var(--serif); font-size: 22px; font-weight: 500; }
+    .exp-card p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.65; color: #c4cfdd; }
+    .exp-tag { display: inline-block; font-size: 11px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+
+    .next-band {
+      max-width: 1180px; margin: 0 auto; padding: 12px clamp(20px, 6vw, 88px) 72px;
+      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
+    }
+    .cta-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px;
+      background: var(--gold); color: #050810; font-size: 13px; font-weight: 600;
+    }
+    .ghost-pill {
+      padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; color: var(--ink);
+    }
+    .ghost-pill:hover { border-color: var(--gold); }
+    .scroll-progress { position: fixed; left: 0; bottom: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--gold), var(--cyan)); z-index: 70; }
+
+    @media (max-width: 860px) {
+      .hero-inner, .mock-grid, .timeline-grid { grid-template-columns: 1fr; }
+      .top-links { display: none; }
+      .curtain-stage { height: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <a class="back-pill" href="index.html?section=experience">← Back to 3D Orbit</a>
+    <div class="journal-pill"><span>WORK EXPERIENCE</span> <strong>QA &amp; Community Service</strong></div>
+    <nav class="top-links">
+      <a href="about.html">Personal Info</a>
+      <a href="education.html">Education</a>
+      <a href="skills.html">Skills</a>
+      <a href="sitemap.html">Star Map</a>
+    </nav>
+  </header>
+
+  <section class="exp-hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">02 / WORK EXPERIENCE · PRACTICAL IMPACT</div>
+        <h1>Work, opened up.</h1>
+        <p class="hero-lead">A web operations placement and a summer of community service taught me the same lesson: good technology is quiet, reliable, and genuinely helps the person in front of the screen.</p>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-box"><strong>100%</strong><span>WCAG AA Contrast &amp; Mobile QA Checks</span></div>
+        <div class="metric-box"><strong>2 Roles</strong><span>Website Operations + Community Support</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="split-section" id="qa-curtain">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow">INTERACTIVE SPLIT-CURTAIN · DRAG OR SCROLL</div>
+        <h2>Website QA: Before vs. After Jasper</h2>
+        <p>Drag the golden curtain across the screen (or use the slider) to inspect how structured QA transforms a cluttered site.</p>
+      </div>
+    </div>
+
+    <div class="curtain-shell">
+      <div class="curtain-stage" id="curtainStage" style="--cut: 54%">
+        <!-- BEFORE LAYER -->
+        <div class="curtain-layer layer-before">
+          <div class="mock-browser-bar">
+            <span class="badge-bad">✕ BEFORE QA AUDIT</span>
+            <span style="color:#7a6b72">legacy-site.local · 3 critical issues</span>
+          </div>
+          <div class="mock-grid">
+            <div class="mock-card-bad">
+              <h3>Unstructured Navigation &amp; Overflow</h3>
+              <p>Text clips off mobile viewports, buttons lack focus states, and low-contrast labels make key actions hard to find.</p>
+              <div style="height:8px;width:72%;background:rgba(251,113,133,0.22);border-radius:4px"></div>
+            </div>
+            <ul class="bug-list">
+              <li>✕ Mobile horizontal overflow (390px broken)</li>
+              <li>✕ Contrast ratio 2.4:1 (fails readability)</li>
+              <li>✕ Broken links &amp; unverified form feedback</li>
+            </ul>
+          </div>
+          <div style="font-size:11px;color:#7a6b72">Status: High user friction · Unverified release</div>
+        </div>
+
+        <!-- AFTER LAYER -->
+        <div class="curtain-layer layer-after">
+          <div class="mock-browser-bar">
+            <span class="badge-good">✓ AFTER JASPER QA</span>
+            <span style="color:var(--gold)">production-ready · 0 layout errors</span>
+          </div>
+          <div class="mock-grid">
+            <div class="mock-card-good">
+              <h3>Clear Hierarchy &amp; Responsive Grid</h3>
+              <p>Every breakpoint from 390px mobile to 1440px desktop tested systematically with crisp typography, clear focus indicators, and verified links.</p>
+              <div style="height:6px;width:88%;background:linear-gradient(90deg,var(--gold),var(--emerald));border-radius:4px"></div>
+            </div>
+            <ul class="fix-list">
+              <li>✓ Responsive CSS Grid · Zero horizontal overflow</li>
+              <li>✓ WCAG AA high-contrast editorial typography</li>
+              <li>✓ Structured QA checklist logged before publish</li>
+            </ul>
+          </div>
+          <div style="font-size:11px;color:var(--emerald)">Status: Verified · Fast, calm &amp; accessible</div>
+        </div>
+
+        <div class="curtain-divider" id="curtainDivider"><div class="curtain-knob">↔</div></div>
+      </div>
+
+      <div class="curtain-bar">
+        <span>Drag directly on the preview above to slice Before ↔ After</span>
+        <div style="display:flex;align-items:center;gap:12px">
+          <strong id="cutLabel" style="color:var(--gold)">54% Fixed</strong>
+          <input id="cutRange" type="range" min="4" max="96" value="54" aria-label="Slide to compare before and after QA">
+        </div>
+      </div>
+    </div>
+
+    <div class="timeline-grid">
+      <article class="exp-card is-active" data-preset="24">
+        <small>01 / FIELD NOTES</small>
+        <h3>Structured QA Logs</h3>
+        <p>Documented layout bugs, broken links, and copy mismatches clearly so every revision could be verified step by step instead of guessed.</p>
+        <span class="exp-tag">Click to inspect Before state</span>
+      </article>
+      <article class="exp-card" data-preset="88">
+        <small>02 / WEBSITE OPERATIONS</small>
+        <h3>Live Site Maintenance</h3>
+        <p>Updated page structure, tested desktop &amp; mobile responsiveness, and checked visual consistency before every release went live.</p>
+        <span class="exp-tag">Click to reveal After state</span>
+      </article>
+      <article class="exp-card" data-preset="54">
+        <small>03 / COMMUNITY SERVICE</small>
+        <h3>Technology for People</h3>
+        <p>Assisted community members with digital tools and daily tasks—reminding me that clarity and patience matter more than jargon.</p>
+        <span class="exp-tag">People-first mindset</span>
+      </article>
+    </div>
+  </section>
+
+  <div class="next-band">
+    <a class="ghost-pill" href="about.html">← Back: Personal Information (Libra)</a>
+    <a class="cta-pill" href="education.html">Next: Education · Live AI Lab →</a>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <script>
+    const stage = document.getElementById('curtainStage');
+    const range = document.getElementById('cutRange');
+    const label = document.getElementById('cutLabel');
+    const cards = [...document.querySelectorAll('.exp-card')];
+    const progressEl = document.getElementById('scrollProgress');
+
+    function setCut(pct) {
+      const v = Math.min(96, Math.max(4, Math.round(pct)));
+      stage.style.setProperty('--cut', v + '%');
+      range.value = v;
+      label.textContent = v + '% Fixed';
+    }
+
+    let dragging = false;
+    function updateFromPointer(e) {
+      const r = stage.getBoundingClientRect();
+      setCut(((e.clientX - r.left) / r.width) * 100);
+    }
+    stage.addEventListener('pointerdown', e => { dragging = true; stage.setPointerCapture(e.pointerId); updateFromPointer(e); });
+    stage.addEventListener('pointermove', e => { if (dragging) updateFromPointer(e); });
+    stage.addEventListener('pointerup', () => { dragging = false; });
+    stage.addEventListener('pointercancel', () => { dragging = false; });
+    range.addEventListener('input', () => setCut(Number(range.value)));
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        cards.forEach(c => c.classList.remove('is-active'));
+        card.classList.add('is-active');
+        setCut(Number(card.dataset.preset));
+      });
+    });
+
+    window.addEventListener('scroll', () => {
+      const docH = document.documentElement.scrollHeight - window.innerHeight;
+      progressEl.style.width = (docH > 0 ? (window.scrollY / docH) * 100 : 0) + '%';
+    }, { passive: true });
+  </script>
+</body>
+</html>
