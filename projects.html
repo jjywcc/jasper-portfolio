@@ -1,429 +1,1401 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="description" content="Jasper’s Personal Projects — Interactive Forest Partners Co-op Demo & Hidden Rooms Flashlight Clue Exploration.">
-  <meta name="theme-color" content="#050810">
-  <title>Personal Projects — Interactive Worlds · Jasper</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <style>
-    :root {
-      --bg: #050810; --solid: #0c121e; --ink: #f4f2ee; --muted: #98a5b8;
-      --gold: #dfc28d; --emerald: #34d399; --cyan: #7dd3fc;
-      --line: rgba(244,242,238,0.12);
-      --serif: 'Playfair Display', Georgia, serif;
-      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: var(--bg); color: var(--ink); font-family: var(--sans); }
-    body { margin: 0; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-    a { color: inherit; text-decoration: none; }
-    button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Projects — Jasper’s Universe</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0e0c0a;
+  --surface: rgba(24, 21, 18, 0.82);
+  --surface-strong: rgba(20, 18, 15, 0.94);
+  --border: rgba(242, 236, 225, 0.1);
+  --border-gold: rgba(212, 137, 84, 0.44);
+  --text: #f2ece1;
+  --muted: rgba(242, 236, 225, 0.66);
+  --gold: #d98e54;
+  --gold-soft: rgba(217, 142, 84, 0.14);
+  --emerald: #8ab895;
+  --violet: #c49a7c;
+}
+html { scroll-behavior: smooth; background: var(--bg); color: var(--text); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; -webkit-font-smoothing: antialiased; }
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(217, 142, 84, 0.11), transparent 65%),
+    radial-gradient(ellipse 55% 45% at 12% 45%, rgba(122, 154, 126, 0.08), transparent 65%),
+    #0e0c0a;
+  overflow-x: hidden;
+}
 
-    .top-bar {
-      position: fixed; inset: 0 0 auto; z-index: 60;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 18px clamp(16px, 3vw, 36px);
-      background: linear-gradient(180deg, rgba(5,8,16,0.92) 0%, rgba(5,8,16,0) 100%);
-      pointer-events: none;
-    }
-    .top-bar > * { pointer-events: auto; }
-    .back-pill {
-      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
-      border: 1px solid var(--line); background: rgba(11,16,28,0.82); backdrop-filter: blur(16px); font-size: 13px;
-    }
-    .back-pill:hover { border-color: var(--gold); }
-    .journal-pill {
-      display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px; border-radius: 999px;
-      border: 1px solid var(--line); background: rgba(11,16,28,0.75); backdrop-filter: blur(16px);
-      font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
-    }
-    .journal-pill strong { color: var(--gold); }
-    .top-links { display: flex; gap: 18px; font-size: 13px; color: var(--muted); }
-    .top-links a:hover { color: var(--ink); }
+/* Top Navigation */
+.topbar {
+  position: sticky; top: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 32px;
+  background: rgba(14, 12, 10, 0.84);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+.back-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--text); text-decoration: none; font-size: 13px; letter-spacing: 0.04em;
+  padding: 8px 16px; border-radius: 999px;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+  transition: all 0.25s ease;
+}
+.back-btn:hover { border-color: var(--border-gold); color: var(--gold); background: var(--gold-soft); transform: translateX(-2px); }
+.brand-pill {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+  color: var(--gold); opacity: 0.9;
+}
+.top-controls { display: flex; align-items: center; gap: 10px; }
+.sound-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--muted);
+  font-size: 12px; padding: 7px 14px; border-radius: 999px; cursor: pointer; transition: all 0.2s;
+}
+.sound-btn.on { color: var(--gold); border-color: var(--border-gold); background: var(--gold-soft); }
 
-    .proj-hero {
-      padding: 128px clamp(20px, 6vw, 88px) 54px;
-      background: radial-gradient(ellipse 75% 60% at 50% 25%, rgba(52,211,153,0.12) 0%, rgba(223,194,141,0.06) 45%, #050810 80%);
-      border-bottom: 1px solid var(--line);
-    }
-    .wrap { max-width: 1180px; margin: 0 auto; }
-    .eyebrow { font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
-    h1 { margin: 0 0 14px; font-family: var(--serif); font-size: clamp(36px, 5vw, 60px); font-weight: 500; line-height: 1.05; }
-    .hero-sub { margin: 0; font-size: 16px; line-height: 1.7; color: #c4cfdd; max-width: 680px; }
+/* Hero */
+.hero {
+  max-width: 1180px; margin: 0 auto; padding: 48px 28px 28px;
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;
+}
+.hero-kicker {
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 12px;
+}
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif; font-size: clamp(34px, 4.4vw, 54px);
+  font-weight: 500; line-height: 1.08; letter-spacing: -0.015em;
+  background: linear-gradient(180deg, #ffffff 0%, #d8cbb0 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero-sub {
+  margin-top: 12px; max-width: 580px; font-size: 15px; line-height: 1.65; color: var(--muted);
+}
 
-    .project-block {
-      max-width: 1180px; margin: 0 auto;
-      padding: clamp(48px, 6vw, 80px) clamp(20px, 6vw, 88px);
-      border-bottom: 1px solid var(--line);
-    }
-    .proj-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
-    .proj-header h2 { margin: 0; font-family: var(--serif); font-size: clamp(28px, 3.6vw, 44px); font-weight: 500; }
-    .proj-header p { margin: 6px 0 0; font-size: 14.5px; color: var(--muted); }
+/* Game Switcher Tabs */
+.switcher {
+  display: inline-flex; padding: 5px; border-radius: 16px;
+  background: rgba(16, 21, 34, 0.85); border: 1px solid var(--border);
+  box-shadow: 0 12px 32px rgba(0,0,0,0.45);
+}
+.switch-tab {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  padding: 11px 20px; border-radius: 12px; border: 1px solid transparent;
+  background: transparent; color: var(--muted); cursor: pointer;
+  font-size: 13px; font-weight: 500; letter-spacing: 0.02em; transition: all 0.25s ease;
+}
+.switch-tab .num { font-family: 'JetBrains Mono', monospace; font-size: 11px; opacity: 0.65; }
+.switch-tab:hover { color: var(--text); }
+.switch-tab.active {
+  color: #fff;
+  background: linear-gradient(135deg, rgba(228,193,122,0.18), rgba(228,193,122,0.06));
+  border-color: var(--border-gold);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 6px 20px rgba(0,0,0,0.35);
+}
+.switch-tab.active .num { color: var(--gold); opacity: 1; }
 
-    /* Playable Interactive Canvas Frame */
-    .demo-shell {
-      border-radius: 24px; overflow: hidden;
-      border: 1px solid rgba(223,194,141,0.28);
-      background: #070b14;
-      box-shadow: 0 32px 84px rgba(0,0,0,0.58);
-    }
-    .demo-canvas-wrap { position: relative; width: 100%; height: clamp(340px, 48vh, 440px); overflow: hidden; cursor: pointer; }
-    .demo-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
-    .demo-bar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 22px; background: rgba(8,12,20,0.96); border-top: 1px solid var(--line);
-    }
-    .demo-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-    .pill-btn {
-      padding: 8px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
-      background: var(--gold); color: #050810; transition: transform .2s, filter .2s;
-    }
-    .pill-btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
-    .pill-ghost {
-      padding: 8px 15px; border-radius: 999px; font-size: 12.5px;
-      border: 1px solid var(--line); color: var(--ink);
-    }
-    .pill-ghost:hover { border-color: var(--gold); }
-    .demo-status { font-size: 12.5px; color: var(--emerald); font-family: ui-monospace, SFMono-Regular, monospace; }
+/* Main Stage Container */
+.stage-wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px 80px; }
+.game-panel { display: none; animation: fadeIn 0.4s ease; }
+.game-panel.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Case Study 4-Card Breakdown */
-    .case-grid {
-      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 22px;
-    }
-    .case-item {
-      background: var(--solid); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px;
-    }
-    .case-item dt { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; font-weight: 600; }
-    .case-item dd { margin: 0; font-size: 13.5px; line-height: 1.6; color: #c7d1de; }
+/* Studio Frame */
+.studio-frame {
+  border-radius: 24px; overflow: hidden;
+  background: var(--surface-strong);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 0 32px 90px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.08);
+}
 
-    /* Hidden Rooms Interactive Flashlight Stage */
-    .room-stage {
-      position: relative; width: 100%; height: clamp(360px, 50vh, 450px);
-      background:
-        radial-gradient(circle 210px at var(--fx, 50%) var(--fy, 50%), rgba(255,216,148,0.22) 0%, rgba(16,24,38,0.68) 55%, rgba(4,6,12,0.96) 100%),
-        linear-gradient(180deg, #121a28 0%, #1d1713 58%, #14100d 100%);
-      overflow: hidden; cursor: crosshair; user-select: none;
-    }
-    .room-desk {
-      position: absolute; left: 8%; right: 8%; bottom: 16%; height: 34%;
-      background: linear-gradient(180deg, #33251c 0%, #231913 100%);
-      border-top: 2px solid rgba(223,194,141,0.35); border-radius: 14px 14px 6px 6px;
-      box-shadow: 0 24px 60px rgba(0,0,0,0.75);
-    }
-    .room-door {
-      position: absolute; right: 11%; top: 14%; width: 118px; height: 185px;
-      border: 2px solid rgba(223,194,141,0.38); border-radius: 60px 60px 4px 4px;
-      background: linear-gradient(180deg, #1b2230 0%, #0d121c 100%);
-      display: flex; align-items: center; justify-content: center; text-align: center;
-      font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted);
-      transition: border-color .5s, box-shadow .5s, background .5s, color .5s;
-    }
-    .room-door.is-unlocked {
-      border-color: var(--gold); color: #050810; font-weight: 700;
-      background: radial-gradient(circle, #fef3c7 0%, #dfc28d 70%);
-      box-shadow: 0 0 60px rgba(223,194,141,0.75);
-    }
-    .clue-spot {
-      position: absolute; transform: translate(-50%, -50%);
-      padding: 10px 14px; border-radius: 14px;
-      background: rgba(12,18,30,0.84); border: 1px solid rgba(223,194,141,0.42);
-      color: var(--ink); font-size: 12.5px; display: inline-flex; align-items: center; gap: 8px;
-      transition: transform .25s, border-color .25s, box-shadow .25s, background .25s;
-      z-index: 4;
-    }
-    .clue-spot:hover { transform: translate(-50%, -50%) scale(1.09); border-color: var(--gold); box-shadow: 0 0 26px rgba(223,194,141,0.38); }
-    .clue-spot.is-found { border-color: var(--emerald); background: rgba(16,42,36,0.92); color: #a7f3d0; }
-    .clue-readout {
-      position: absolute; left: 24px; top: 20px; max-width: 440px;
-      background: rgba(8,12,20,0.84); backdrop-filter: blur(14px);
-      border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px;
-      font-size: 13px; line-height: 1.55; color: #dbe5f2; z-index: 5;
-    }
-    .clue-readout strong { color: var(--gold); display: block; margin-bottom: 3px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; }
+/* Objective Tracker Bar */
+.hud-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+  padding: 16px 24px;
+  background: linear-gradient(180deg, rgba(28,24,20,0.96), rgba(18,16,13,0.94));
+  border-bottom: 1px solid var(--border);
+}
+.hud-title { display: flex; align-items: center; gap: 12px; }
+.hud-badge {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  padding: 5px 10px; border-radius: 999px; border: 1px solid var(--border-gold);
+  background: var(--gold-soft); color: var(--gold);
+}
+.hud-name { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 500; }
 
-    .next-band {
-      max-width: 1180px; margin: 0 auto; padding: 36px clamp(20px, 6vw, 88px) 76px;
-      display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;
-    }
-    .scroll-progress { position: fixed; left: 0; bottom: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--emerald), var(--gold)); z-index: 70; }
+.steps-pill { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.step-chip {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 6px 12px; border-radius: 999px; font-size: 12px;
+  background: rgba(255,255,255,0.03); border: 1px solid var(--border); color: var(--muted);
+  transition: all 0.3s ease;
+}
+.step-chip .dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.2); }
+.step-chip.current {
+  color: #fff; border-color: var(--border-gold); background: rgba(228,193,122,0.12);
+  box-shadow: 0 0 16px rgba(228,193,122,0.15);
+}
+.step-chip.current .dot { background: var(--gold); box-shadow: 0 0 8px var(--gold); animation: pulse 1.6s infinite; }
+.step-chip.done { color: var(--emerald); border-color: rgba(94,234,212,0.35); background: rgba(94,234,212,0.09); }
+.step-chip.done .dot { background: var(--emerald); }
+@keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.55; } }
 
-    @media (max-width: 860px) {
-      .case-grid { grid-template-columns: repeat(2, 1fr); }
-      .top-links { display: none; }
-      .room-door { width: 84px; height: 136px; right: 5%; }
-    }
-    @media (max-width: 520px) {
-      .case-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+/* Canvas Viewport */
+.canvas-stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 460px; max-height: 620px;
+  background: #04060a; overflow: hidden; user-select: none;
+}
+.canvas-stage canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+/* Docked Objective Prompt BELOW Canvas (never overlaps gameplay or clues!) */
+.live-prompt {
+  position: relative; z-index: 12;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 15px 24px;
+  background: linear-gradient(180deg, rgba(24, 20, 17, 0.96), rgba(16, 14, 11, 0.98));
+  border-top: 1px solid rgba(217, 142, 84, 0.28);
+}
+.prompt-text { font-size: 13.5px; line-height: 1.45; color: #f3f5fa; }
+.prompt-text strong { color: var(--gold); font-weight: 600; }
+.prompt-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+.ctrl-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 500;
+  background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14); color: #eef1f7;
+  cursor: pointer; transition: all 0.2s ease;
+}
+.ctrl-btn:hover { background: rgba(228,193,122,0.18); border-color: var(--border-gold); color: var(--gold); }
+.ctrl-btn.primary {
+  background: linear-gradient(135deg, #e4c17a, #c79a4b); color: #12100b; border-color: transparent; font-weight: 600;
+}
+.ctrl-btn.primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.ctrl-btn.active-partner {
+  background: rgba(94,234,212,0.18); border-color: rgba(94,234,212,0.55); color: var(--emerald);
+}
+
+/* Detective Notebook Overlay (Hidden Rooms top-right) */
+.notebook-hud {
+  position: absolute; top: 18px; right: 18px; z-index: 12;
+  padding: 12px 16px; border-radius: 14px;
+  background: rgba(7, 10, 17, 0.84); backdrop-filter: blur(12px);
+  border: 1px solid rgba(228,193,122,0.28);
+  min-width: 215px;
+}
+.nb-label {
+  font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px; display: flex; justify-content: space-between;
+}
+.nb-slots { display: flex; gap: 8px; }
+.nb-slot {
+  flex: 1; height: 42px; border-radius: 9px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(255,255,255,0.04); border: 1px dashed rgba(255,255,255,0.18);
+  font-family: 'JetBrains Mono', monospace; font-size: 17px; color: rgba(255,255,255,0.3);
+  transition: all 0.35s ease;
+}
+.nb-slot span { font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.7; }
+.nb-slot.found {
+  border-style: solid; border-color: var(--gold); background: rgba(228,193,122,0.16);
+  color: #fff; box-shadow: 0 0 18px rgba(228,193,122,0.22);
+}
+
+/* Vault Dial Modal (Hidden Rooms Step 3) */
+.vault-modal {
+  position: absolute; inset: 0; z-index: 35;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(4, 6, 11, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.vault-modal.open { display: flex; animation: fadeIn 0.25s ease; }
+.vault-card {
+  width: min(390px, 90%); padding: 28px; border-radius: 20px; text-align: center;
+  background: linear-gradient(160deg, rgba(24, 29, 44, 0.96), rgba(12, 15, 24, 0.98));
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 28px 80px rgba(0,0,0,0.75);
+}
+.vault-card h3 { font-family: 'Playfair Display', serif; font-size: 24px; color: var(--gold); margin-bottom: 6px; }
+.vault-card p { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+.dials { display: flex; justify-content: center; gap: 14px; margin-bottom: 22px; }
+.dial-btn {
+  width: 74px; height: 88px; border-radius: 14px; cursor: pointer;
+  background: linear-gradient(180deg, #1b2234 0%, #0e121d 100%);
+  border: 1px solid rgba(228,193,122,0.42); color: #fff;
+  font-family: 'JetBrains Mono', monospace; font-size: 34px; font-weight: 500;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,0.6), 0 8px 20px rgba(0,0,0,0.4);
+  transition: transform 0.12s, border-color 0.2s;
+}
+.dial-btn:hover { border-color: var(--gold); transform: translateY(-2px); }
+.dial-btn small { font-size: 9px; letter-spacing: 0.14em; color: var(--gold); opacity: 0.75; }
+.vault-msg { font-size: 12.5px; min-height: 20px; margin-bottom: 14px; color: var(--emerald); }
+
+/* Case Study Footer Grid */
+.meta-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  padding: 22px 24px 26px;
+  background: rgba(8, 11, 18, 0.7); border-top: 1px solid var(--border);
+}
+.meta-card {
+  padding: 16px 18px; border-radius: 14px;
+  background: rgba(255,255,255,0.025); border: 1px solid var(--border);
+}
+.meta-card h4 {
+  font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 8px;
+}
+.meta-card p { font-size: 13px; line-height: 1.6; color: var(--muted); }
+
+@media (max-width: 820px) {
+  .meta-grid { grid-template-columns: 1fr; }
+  .topbar { padding: 12px 16px; }
+  .hero { padding: 28px 16px 18px; }
+  .stage-wrap { padding: 0 14px 54px; }
+  .canvas-stage { min-height: 240px; }
+  .notebook-hud { top: 10px; right: 10px; padding: 8px 10px; min-width: 165px; }
+  .nb-slot { height: 34px; font-size: 14px; }
+  .prompt-text { font-size: 14px; }
+}
+</style>
 </head>
 <body>
-  <header class="top-bar">
-    <a class="back-pill" href="index.html?section=projects">← Back to 3D Orbit</a>
-    <div class="journal-pill"><span>PERSONAL PROJECTS</span> <strong>2 Playable Unity Worlds</strong></div>
-    <nav class="top-links">
-      <a href="about.html">Personal Info</a>
-      <a href="experience.html">Experience</a>
-      <a href="education.html">Education</a>
-      <a href="skills.html">Skills</a>
-    </nav>
-  </header>
 
-  <section class="proj-hero">
-    <div class="wrap">
-      <div class="eyebrow">05 / PERSONAL PROJECTS · INTERACTIVE PLAYABLE SHOWCASE</div>
-      <h1>Two worlds, playable live.</h1>
-      <p class="hero-sub">Instead of overlapping heavy 3D models, try both Unity game mechanics directly in your browser with pure mouse clicks—cooperative gate triggers in <em>Forest Partners</em> and flashlight clue discovery in <em>Hidden Rooms</em>.</p>
-    </div>
-  </section>
-
-  <!-- PROJECT 01: FOREST PARTNERS -->
-  <section class="project-block" id="forest-partners">
-    <div class="proj-header">
-      <div>
-        <div class="eyebrow">PROJECT 01 · UNITY · COOPERATIVE PUZZLE</div>
-        <h2>Forest Partners</h2>
-        <p>Click the glowing pressure plate (or press the button) to trigger the cooperative switch, lift the iron gate, and guide Partner B across.</p>
-      </div>
-    </div>
-
-    <div class="demo-shell">
-      <div class="demo-canvas-wrap" id="forestWrap">
-        <canvas id="forestCanvas"></canvas>
-      </div>
-      <div class="demo-bar">
-        <div class="demo-actions">
-          <button type="button" class="pill-btn" id="toggleGateBtn">✦ Step on Co-op Pressure Plate</button>
-          <button type="button" class="pill-ghost" id="toggleLanternBtn">Toggle Forest Lantern</button>
-        </div>
-        <span class="demo-status" id="forestStatus">Gate: CLOSED · Click plate or button to cooperate</span>
-      </div>
-    </div>
-
-    <dl class="case-grid">
-      <div class="case-item"><dt>My Role</dt><dd>C# gameplay scripting, trigger state machines, and cooperative object interactions.</dd></div>
-      <div class="case-item"><dt>The Challenge</dt><dd>Make puzzle cause-and-effect immediately readable for both players without long tutorials.</dd></div>
-      <div class="case-item"><dt>The Approach</dt><dd>Connected pressure-plate triggers to glowing floor energy lines, gate animation, and audio cues.</dd></div>
-      <div class="case-item"><dt>What I Learned</dt><dd>A working puzzle still needs clear timing, silhouette, and visual feedback to feel satisfying.</dd></div>
-    </dl>
-  </section>
-
-  <!-- PROJECT 02: HIDDEN ROOMS -->
-  <section class="project-block" id="hidden-rooms">
-    <div class="proj-header">
-      <div>
-        <div class="eyebrow">PROJECT 02 · UNITY · ENVIRONMENTAL CLUE EXPLORATION</div>
-        <h2>Hidden Rooms</h2>
-        <p>Sweep your mouse flashlight across the dark study room and click all 4 hidden clues to unlock the secret door.</p>
-      </div>
-    </div>
-
-    <div class="demo-shell">
-      <div class="room-stage" id="roomStage">
-        <div class="clue-readout" id="clueReadout">
-          <strong>FLASHLIGHT EXPLORATION · 0 / 4 CLUES</strong>
-          Sweep your cursor across the study desk to reveal hidden objects, then click each clue to collect it.
-        </div>
-        <div class="room-door" id="roomDoor">LOCKED<br>0 / 4</div>
-        <div class="room-desk"></div>
-
-        <button type="button" class="clue-spot" data-clue="0" style="left:22%;bottom:30%">⏱ Pocket Watch</button>
-        <button type="button" class="clue-spot" data-clue="1" style="left:41%;bottom:36%">🔍 Magnifying Glass</button>
-        <button type="button" class="clue-spot" data-clue="2" style="left:60%;bottom:28%">📓 Field Notebook</button>
-        <button type="button" class="clue-spot" data-clue="3" style="left:75%;bottom:35%">🧭 Brass Compass</button>
-      </div>
-      <div class="demo-bar">
-        <div class="demo-actions">
-          <button type="button" class="pill-ghost" id="resetRoomBtn">Reset Clue Sequence</button>
-        </div>
-        <span class="demo-status" id="roomStatus">Clues Collected: 0 / 4 · Door Locked</span>
-      </div>
-    </div>
-
-    <dl class="case-grid">
-      <div class="case-item"><dt>My Role</dt><dd>Object raycast selection, clue inspection UI, and sequential unlock event logic.</dd></div>
-      <div class="case-item"><dt>The Challenge</dt><dd>Guide players toward interactive clues naturally without breaking the dark study atmosphere.</dd></div>
-      <div class="case-item"><dt>The Approach</dt><dd>Used warm localized lighting, subtle hover highlights, and a 4-step logical discovery loop.</dd></div>
-      <div class="case-item"><dt>What I Learned</dt><dd>Placement, lighting contrast, and immediate inspection feedback quietly direct curiosity.</dd></div>
-    </dl>
-  </section>
-
-  <div class="next-band">
-    <a class="pill-ghost" href="skills.html">← Back: Special Skills</a>
-    <a class="pill-btn" href="index.html?section=awards">Next: Achievements · 3D Spotlight Museum →</a>
+<header class="topbar">
+  <a class="back-btn" href="index.html?section=projects">
+    <span>←</span><span>Back to Orbit</span>
+  </a>
+  <div class="brand-pill">Personal Projects · Playable Showcase</div>
+  <div class="top-controls">
+    <button id="soundToggle" class="sound-btn on" type="button">🔊 Audio On</button>
   </div>
-  <div class="scroll-progress" id="scrollProgress"></div>
+</header>
 
-  <script>
-    // === DEMO 1: PLAYABLE FOREST PARTNERS CO-OP GATE ===
-    const fWrap = document.getElementById('forestWrap');
-    const fc = document.getElementById('forestCanvas'), fx = fc.getContext('2d');
-    const gateBtn = document.getElementById('toggleGateBtn');
-    const lanBtn = document.getElementById('toggleLanternBtn');
-    const fStatus = document.getElementById('forestStatus');
+<section class="hero">
+  <div>
+    <div class="hero-kicker">Chapter 05 · Interactive Game Design</div>
+    <h1>Two Original Worlds, Playable Live</h1>
+    <p class="hero-sub">Instead of static screenshots, test both of Jasper’s Unity &amp; C# game prototypes directly inside this studio viewport — built with atmospheric lighting, tactile sound design, and multi-stage puzzle mechanics.</p>
+  </div>
+  <div class="switcher" role="tablist">
+    <button class="switch-tab active" data-game="forest" role="tab" aria-selected="true">
+      <span class="num">01</span><span>Forest Partners</span>
+    </button>
+    <button class="switch-tab" data-game="rooms" role="tab" aria-selected="false">
+      <span class="num">02</span><span>Hidden Rooms</span>
+    </button>
+  </div>
+</section>
 
-    let gateOpen = false, lanternOn = true, gateLift = 0, p1X = 0.20, p2X = 0.62;
-    const fireflies = Array.from({length: 28}, (_, i) => ({
-      x: Math.random(), y: 0.25 + Math.random() * 0.55, s: 1.5 + Math.random() * 2.2, p: i * 0.7
-    }));
+<main class="stage-wrap">
 
-    function sizeF() { fc.width = fWrap.clientWidth * 1.5; fc.height = fWrap.clientHeight * 1.5; }
-    window.addEventListener('resize', sizeF); sizeF();
+  <!-- ==================== GAME 1: FOREST PARTNERS ==================== -->
+  <section id="panel-forest" class="game-panel active">
+    <div class="studio-frame">
+      <div class="hud-bar">
+        <div class="hud-title">
+          <span class="hud-badge">Unity · Co-op Puzzle</span>
+          <div class="hud-name">Forest Partners — Moonlit Sanctuary</div>
+        </div>
+        <div class="steps-pill" id="forestSteps">
+          <div class="step-chip current" data-fstep="1"><span class="dot"></span>1. Light Lantern</div>
+          <div class="step-chip" data-fstep="2"><span class="dot"></span>2. Bridge &amp; 3 Wisps</div>
+          <div class="step-chip" data-fstep="3"><span class="dot"></span>3. Twin-Rune Gate</div>
+        </div>
+      </div>
 
-    function toggleCoopGate() {
-      gateOpen = !gateOpen;
-      gateBtn.textContent = gateOpen ? '✦ Reset Co-op Switch' : '✦ Step on Co-op Pressure Plate';
-      fStatus.textContent = gateOpen
-        ? 'Pressure Plate ENGAGED · Energy beam active · Iron Gate OPEN ✓'
-        : 'Gate: CLOSED · Click plate or button to cooperate';
-    }
-    gateBtn.addEventListener('click', toggleCoopGate);
-    lanBtn.addEventListener('click', () => { lanternOn = !lanternOn; });
-    fWrap.addEventListener('click', toggleCoopGate);
+      <div class="canvas-stage">
+        <canvas id="forestCanvas" width="1280" height="720"></canvas>
+      </div>
+      <div class="live-prompt">
+        <div class="prompt-text" id="forestPrompt">
+          <strong>Step 1 / 3:</strong> Click the <strong>Brass Lantern</strong> on the left pillar (or press <strong>E</strong>) to banish the forest mist and reveal the ancient runes.
+        </div>
+        <div class="prompt-actions">
+          <button class="ctrl-btn active-partner" id="btnPartnerA" type="button">✦ Partner A · Light</button>
+          <button class="ctrl-btn" id="btnPartnerB" type="button">☾ Partner B · Shadow</button>
+          <button class="ctrl-btn primary" id="forestActionBtn" type="button">Ignite Lantern</button>
+          <button class="ctrl-btn" id="forestResetBtn" type="button">↺ Reset</button>
+        </div>
+      </div>
 
-    function drawForest(now) {
-      const w = fc.width, h = fc.height, t = now * 0.001;
-      const g = fx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, '#07111e'); g.addColorStop(0.55, '#122b36'); g.addColorStop(1, '#0b1c17');
-      fx.fillStyle = g; fx.fillRect(0, 0, w, h);
+      <div class="meta-grid">
+        <div class="meta-card">
+          <h4>Core Co-op Loop</h4>
+          <p>Partner A anchors light-based pressure runes to lower the chasm drawbridge, allowing Partner B to cross, harvest three spirit wisps, and unlock the twin-rune portcullis together.</p>
+        </div>
+        <div class="meta-card">
+          <h4>Atmosphere &amp; Visual Craft</h4>
+          <p>Multi-layer twilight parallax pines, volumetric moonbeams, dynamic lantern radial falloff, floating fireflies, and stone-gate rumble feedback.</p>
+        </div>
+        <div class="meta-card">
+          <h4>Engineering Role</h4>
+          <p>Designed level pacing, cooperative state-machine triggers, character switching, and clean visual signposting so players solve puzzles without text walls.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      // Warm twilight moon / mist glow
-      const sun = fx.createRadialGradient(w * 0.76, h * 0.24, 8, w * 0.76, h * 0.24, w * 0.34);
-      sun.addColorStop(0, 'rgba(246,216,158,0.45)'); sun.addColorStop(1, 'rgba(0,0,0,0)');
-      fx.fillStyle = sun; fx.fillRect(0, 0, w, h);
+  <!-- ==================== GAME 2: HIDDEN ROOMS ==================== -->
+  <section id="panel-rooms" class="game-panel">
+    <div class="studio-frame">
+      <div class="hud-bar">
+        <div class="hud-title">
+          <span class="hud-badge">Atmospheric Mystery</span>
+          <div class="hud-name">Hidden Rooms — Midnight Study</div>
+        </div>
+        <div class="steps-pill" id="roomSteps">
+          <div class="step-chip current" data-rstep="1"><span class="dot"></span>1. Find UV Lens</div>
+          <div class="step-chip" data-rstep="2"><span class="dot"></span>2. Reveal 3 Clues</div>
+          <div class="step-chip" data-rstep="3"><span class="dot"></span>3. Crack Vault (4-1-2)</div>
+        </div>
+      </div>
 
-      // Layered pine silhouettes
-      for (let i = 0; i < 16; i++) {
-        const tx = ((i + 0.4) / 16) * w, th = h * (0.28 + (i % 3) * 0.11);
-        fx.fillStyle = i % 2 === 0 ? '#091c18' : '#0e2822';
-        fx.beginPath(); fx.moveTo(tx, h * 0.78 - th); fx.lineTo(tx - w * 0.045, h * 0.78); fx.lineTo(tx + w * 0.045, h * 0.78); fx.closePath(); fx.fill();
-      }
+      <div class="canvas-stage">
+        <canvas id="roomCanvas" width="1280" height="720"></canvas>
 
-      // Mossy forest floor
-      fx.fillStyle = '#0c2419'; fx.fillRect(0, h * 0.76, w, h * 0.24);
+        <div class="notebook-hud">
+          <div class="nb-label"><span>Detective Notebook</span><span id="nbCount">0 / 3</span></div>
+          <div class="nb-slots">
+            <div class="nb-slot" id="slot0">?<span>Frame</span></div>
+            <div class="nb-slot" id="slot1">?<span>Watch</span></div>
+            <div class="nb-slot" id="slot2">?<span>Journal</span></div>
+          </div>
+        </div>
 
-      // Lantern post & warm volumetric glow
-      const lx = w * 0.48, ly = h * 0.56;
-      fx.strokeStyle = '#6b5a46'; fx.lineWidth = 4;
-      fx.beginPath(); fx.moveTo(lx, h * 0.76); fx.lineTo(lx, ly); fx.stroke();
-      if (lanternOn) {
-        const lg = fx.createRadialGradient(lx, ly, 4, lx, ly, w * 0.22);
-        lg.addColorStop(0, 'rgba(255,212,126,0.75)'); lg.addColorStop(0.45, 'rgba(255,180,84,0.18)'); lg.addColorStop(1, 'rgba(0,0,0,0)');
-        fx.fillStyle = lg; fx.fillRect(0, 0, w, h);
-      }
-      fx.fillStyle = lanternOn ? '#fde68a' : '#475569';
-      fx.beginPath(); fx.arc(lx, ly, 7, 0, Math.PI * 2); fx.fill();
+        <!-- Secret Reviewer Letter revealed after unlocking Vault 4-1-2 -->
+        <div class="vault-modal" id="secretLetterModal">
+          <div class="vault-card" style="width:min(450px,92%);text-align:left;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.18em;color:var(--emerald);text-transform:uppercase;margin-bottom:8px;">✦ SECRET CHAMBER UNLOCKED · CODE 4-1-2</div>
+            <h3 style="text-align:left;margin-bottom:10px;">A Note from Jasper</h3>
+            <p style="text-align:left;font-size:14.5px;line-height:1.72;color:#f2ece1;margin-bottom:18px;">Thank you for exploring both of my interactive game prototypes! Every lighting cue, sound chime, and puzzle trigger here was crafted to show how atmospheric design can guide players naturally without heavy walls of text.</p>
+            <div style="display:flex;justify-content:flex-end;">
+              <button class="ctrl-btn primary" id="closeSecretBtn" type="button">Close Note ✓</button>
+            </div>
+          </div>
+        </div>
 
-      // Smoothly animate Partner A onto pressure plate (x=0.28), lift gate, and walk Partner B through (x=0.88)!
-      p1X += ((gateOpen ? 0.28 : 0.17) - p1X) * 0.08;
-      gateLift += ((gateOpen ? 1 : 0) - gateLift) * 0.07;
-      p2X += ((gateOpen && gateLift > 0.55 ? 0.88 : 0.62) - p2X) * 0.06;
+        <!-- Tactile 3-Dial Vault Lock Modal -->
+        <div class="vault-modal" id="vaultModal">
+          <div class="vault-card">
+            <h3>Study Vault Lock</h3>
+            <p>Click each brass tumbler to dial the 3 hidden digits discovered under UV light.</p>
+            <div class="dials">
+              <button class="dial-btn" data-dial="0" type="button">0<small>FRAME</small></button>
+              <button class="dial-btn" data-dial="1" type="button">0<small>WATCH</small></button>
+              <button class="dial-btn" data-dial="2" type="button">0<small>JOURNAL</small></button>
+            </div>
+            <div class="vault-msg" id="vaultMsg">Hint: Sweep the UV beam across Painting, Watch &amp; Journal.</div>
+            <div style="display:flex;gap:10px;justify-content:center;">
+              <button class="ctrl-btn primary" id="vaultUnlockBtn" type="button">Turn Vault Handle</button>
+              <button class="ctrl-btn" id="vaultCloseBtn" type="button">Close</button>
+            </div>
+          </div>
+        </div>
 
-      // Energy conduit line from pressure plate (0.28) -> Stone Gate (0.76)
-      fx.strokeStyle = gateOpen ? '#dfc28d' : 'rgba(148,163,184,0.22)';
-      fx.lineWidth = gateOpen ? 4 : 2;
-      fx.beginPath(); fx.moveTo(w * 0.28, h * 0.78); fx.lineTo(w * 0.76, h * 0.78); fx.stroke();
+      </div>
+      <div class="live-prompt">
+        <div class="prompt-text" id="roomPrompt">
+          <strong>Step 1 / 3:</strong> Move your cursor to sweep the flashlight across the dark study. Spot the glint on the <strong>oak desk</strong> and click the <strong>Brass UV Lens</strong>.
+        </div>
+        <div class="prompt-actions">
+          <button class="ctrl-btn" id="roomHintBtn" type="button">✦ Pulse Clue Glint</button>
+          <button class="ctrl-btn primary" id="openVaultBtn" type="button" style="display:none;">Open Vault Lock</button>
+          <button class="ctrl-btn" id="roomResetBtn" type="button">↺ Reset</button>
+        </div>
+      </div>
 
-      // Glowing Pressure Plate
-      fx.fillStyle = gateOpen ? '#fbbf24' : '#927848';
-      fx.fillRect(w * 0.24, h * 0.745, w * 0.08, h * 0.026);
+      <div class="meta-grid">
+        <div class="meta-card">
+          <h4>Volumetric Flashlight Exploration</h4>
+          <p>Real-time cursor-driven cone lighting with dust motes illuminated exclusively inside the beam, rainy gothic window ambiance, and hidden UV cipher ink.</p>
+        </div>
+        <div class="meta-card">
+          <h4>Environmental Storytelling</h4>
+          <p>Every clue is embedded naturally inside the room’s props — a Libra oil painting, a stopped pocket watch, and a leather journal — rewarding careful observation.</p>
+        </div>
+        <div class="meta-card">
+          <h4>Tactile Deduction Loop</h4>
+          <p>Players transition from discovery to deduction, logging codes automatically into the Detective Notebook before dialing the physical 3-tumbler vault mechanism.</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      // Stone Cooperative Arch + Moving Iron Portcullis
-      const gx = w * 0.76, gy = h * 0.76, gw = w * 0.09, gh = h * 0.34;
-      fx.fillStyle = '#364152';
-      fx.fillRect(gx - gw * 0.65, gy - gh, gw * 0.25, gh);
-      fx.fillRect(gx + gw * 0.40, gy - gh, gw * 0.25, gh);
-      fx.fillRect(gx - gw * 0.75, gy - gh - 16, gw * 1.5, 22);
-      // Iron portcullis bars lifting up cleanly!
-      const barBottom = gy - gateLift * gh * 0.82;
-      fx.strokeStyle = '#cbd5e1'; fx.lineWidth = 4;
-      for (let b = -2; b <= 2; b++) {
-        fx.beginPath(); fx.moveTo(gx + b * 14, gy - gh); fx.lineTo(gx + b * 14, barBottom); fx.stroke();
-      }
-      fx.strokeStyle = '#dfc28d'; fx.lineWidth = 5;
-      fx.beginPath(); fx.moveTo(gx - 34, barBottom - 6); fx.lineTo(gx + 34, barBottom - 6); fx.stroke();
+</main>
 
-      // Partner A (Azure) & Partner B (Gold)
-      const drawExplorer = (xNorm, col, lbl) => {
-        const ex = w * xNorm, ey = h * 0.70 + Math.sin(t * 4 + xNorm * 10) * 3;
-        fx.fillStyle = col;
-        fx.beginPath(); fx.arc(ex, ey, 16, 0, Math.PI * 2); fx.fill();
-        fx.fillStyle = '#050810'; fx.font = '700 13px Inter, sans-serif'; fx.textAlign = 'center';
-        fx.fillText(lbl, ex, ey + 5);
-      };
-      drawExplorer(p1X, '#7dd3fc', 'A');
-      drawExplorer(p2X, '#dfc28d', 'B');
+<script>
+// ==================== TACTILE WEB AUDIO ENGINE ====================
+let soundOn = true;
+let audioCtx = null;
+function ensureAudio() {
+  if (!soundOn) return null;
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function playTone(freq, dur = 0.16, type = 'sine', vol = 0.08, slideTo = null) {
+  const ctx = ensureAudio(); if (!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(freq, ctx.currentTime);
+  if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, ctx.currentTime + dur);
+  gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(); osc.stop(ctx.currentTime + dur + 0.02);
+}
+const SFX = {
+  ignite: () => { playTone(260, 0.35, 'triangle', 0.1, 520); setTimeout(() => playTone(660, 0.4, 'sine', 0.07), 90); },
+  wisp: (n) => { const f = [523, 659, 784][n % 3]; playTone(f, 0.28, 'sine', 0.09, f * 1.12); },
+  bridge: () => { playTone(120, 0.45, 'sawtooth', 0.05, 85); playTone(320, 0.3, 'triangle', 0.06, 440); },
+  gate: () => { playTone(95, 0.75, 'sawtooth', 0.07, 65); setTimeout(() => playTone(523, 0.5, 'sine', 0.09), 220); setTimeout(() => playTone(784, 0.65, 'sine', 0.08), 380); },
+  click: () => playTone(440, 0.06, 'triangle', 0.05, 320),
+  clue: () => { playTone(587, 0.22, 'sine', 0.08); setTimeout(() => playTone(880, 0.34, 'sine', 0.07), 85); },
+  error: () => playTone(165, 0.22, 'sawtooth', 0.06, 120),
+  unlock: () => { [440, 554, 659, 880].forEach((f, i) => setTimeout(() => playTone(f, 0.42, 'sine', 0.08), i * 95)); }
+};
 
-      // Drifting golden fireflies
-      fireflies.forEach(f => {
-        const x = (f.x + Math.sin(t * 0.5 + f.p) * 0.04) * w;
-        const y = (f.y + Math.cos(t * 0.6 + f.p) * 0.03) * h;
-        const a = 0.35 + 0.55 * Math.sin(t * 2.8 + f.p);
-        fx.fillStyle = `rgba(253,224,138,${a})`;
-        fx.beginPath(); fx.arc(x, y, f.s, 0, Math.PI * 2); fx.fill();
-      });
+document.getElementById('soundToggle').addEventListener('click', (e) => {
+  soundOn = !soundOn;
+  e.currentTarget.classList.toggle('on', soundOn);
+  e.currentTarget.textContent = soundOn ? '🔊 Audio On' : '🔇 Audio Off';
+});
 
-      requestAnimationFrame(drawForest);
-    }
-    requestAnimationFrame(drawForest);
-
-    // === DEMO 2: HIDDEN ROOMS FLASHLIGHT CLUE EXPLORATION ===
-    const roomStage = document.getElementById('roomStage');
-    const clueSpots = [...document.querySelectorAll('.clue-spot')];
-    const clueReadout = document.getElementById('clueReadout');
-    const roomDoor = document.getElementById('roomDoor');
-    const roomStatus = document.getElementById('roomStatus');
-    const clueInfo = [
-      ['01 · ANTIQUE POCKET WATCH', 'The hands stopped at 04:12—revealing the first half of the study door combination.'],
-      ['02 · MAGNIFYING GLASS', 'Under the warm desk lamp, faint invisible-ink coordinates appear etched into the walnut grain.'],
-      ['03 · FIELD NOTEBOOK', 'Links all three room discoveries into one clear escape sequence without a wall of text.'],
-      ['04 · BRASS COMPASS', 'Aligning the needle to true north triggers the final hidden latch behind the bookshelf!']
-    ];
-    const found = new Set();
-
-    roomStage.addEventListener('pointermove', e => {
-      const r = roomStage.getBoundingClientRect();
-      roomStage.style.setProperty('--fx', ((e.clientX - r.left) / r.width * 100) + '%');
-      roomStage.style.setProperty('--fy', ((e.clientY - r.top) / r.height * 100) + '%');
+// ==================== GAME TAB SWITCHING ====================
+let activeGame = 'forest';
+document.querySelectorAll('.switch-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    SFX.click();
+    activeGame = tab.dataset.game;
+    document.querySelectorAll('.switch-tab').forEach(t => {
+      t.classList.toggle('active', t === tab);
+      t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
     });
+    document.querySelectorAll('.game-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${activeGame}`));
+  });
+});
 
-    function updateRoomUI(lastIdx) {
-      const cnt = found.size;
-      const unlocked = cnt >= 4;
-      roomDoor.classList.toggle('is-unlocked', unlocked);
-      roomDoor.innerHTML = unlocked ? 'OPEN ✓<br>ESCAPED' : `LOCKED<br>${cnt} / 4`;
-      roomStatus.textContent = unlocked
-        ? 'All 4 / 4 Clues Found · Secret Study Door UNLOCKED ✓'
-        : `Clues Collected: ${cnt} / 4 · Door Locked`;
-      if (lastIdx !== undefined) {
-        clueReadout.innerHTML = `<strong>${clueInfo[lastIdx][0]} · COLLECTED (${cnt}/4)</strong>${clueInfo[lastIdx][1]}`;
-      } else {
-        clueReadout.innerHTML = `<strong>FLASHLIGHT EXPLORATION · 0 / 4 CLUES</strong>Sweep your cursor across the study desk to reveal hidden objects, then click each clue to collect it.`;
+// =========================================================================
+// GAME 1: FOREST PARTNERS — MOONLIT SANCTUARY (3-Stage Cooperative Puzzle)
+// =========================================================================
+const fCanvas = document.getElementById('forestCanvas');
+const fCtx = fCanvas.getContext('2d');
+
+const forestState = {
+  t: 0,
+  lanternLit: false,
+  lanternGlow: 0,
+  bridgeDown: false,
+  bridgeProg: 0,
+  gateOpen: false,
+  gateProg: 0,
+  activePartner: 'A', // 'A' or 'B'
+  partnerA: { x: 170, tx: 170, y: 515 },
+  partnerB: { x: 245, tx: 245, y: 515 },
+  wisps: [
+    { x: 645, y: 445, collected: false, phase: 0.4 },
+    { x: 765, y: 420, collected: false, phase: 2.1 },
+    { x: 885, y: 448, collected: false, phase: 4.0 }
+  ],
+  particles: [],
+  fireflies: Array.from({ length: 34 }, () => ({
+    x: Math.random() * 1280, y: 120 + Math.random() * 410,
+    r: 1.2 + Math.random() * 2.2, vx: (Math.random() - 0.5) * 0.4,
+    vy: (Math.random() - 0.5) * 0.25, p: Math.random() * Math.PI * 2
+  })),
+  stars: Array.from({ length: 65 }, () => ({
+    x: Math.random() * 1280, y: Math.random() * 290, r: 0.6 + Math.random() * 1.4, p: Math.random() * 6
+  })),
+  hoverTarget: null
+};
+
+function spawnForestBurst(x, y, color, count = 22) {
+  for (let i = 0; i < count; i++) {
+    const a = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+    const sp = 1.2 + Math.random() * 3.8;
+    forestState.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 1.2, life: 1, color, r: 2 + Math.random() * 3 });
+  }
+}
+
+function updateForestHUD() {
+  const s = forestState;
+  const collected = s.wisps.filter(w => w.collected).length;
+  const chips = document.querySelectorAll('#forestSteps .step-chip');
+  chips.forEach(c => c.classList.remove('current', 'done'));
+
+  const promptEl = document.getElementById('forestPrompt');
+  const actionBtn = document.getElementById('forestActionBtn');
+  document.getElementById('btnPartnerA').classList.toggle('active-partner', s.activePartner === 'A');
+  document.getElementById('btnPartnerB').classList.toggle('active-partner', s.activePartner === 'B');
+
+  if (!s.lanternLit) {
+    chips[0].classList.add('current');
+    promptEl.innerHTML = '<strong>Step 1 / 3:</strong> Click the <strong>Brass Lantern</strong> on the left pillar (or press <strong>E</strong>) to banish the forest mist and reveal the ancient runes.';
+    actionBtn.textContent = 'Ignite Lantern';
+  } else if (!s.bridgeDown) {
+    chips[0].classList.add('done'); chips[1].classList.add('current');
+    promptEl.innerHTML = '<strong>Step 2 / 3:</strong> Mist cleared! Move <strong>Partner A</strong> onto the <strong>Bridge Rune</strong> (left of the chasm) to lower the wooden drawbridge.';
+    actionBtn.textContent = 'Lower Bridge (Partner A)';
+  } else if (collected < 3) {
+    chips[0].classList.add('done'); chips[1].classList.add('current');
+    promptEl.innerHTML = `<strong>Step 2 / 3 (${collected}/3 Wisps):</strong> Bridge lowered! Guide <strong>Partner B</strong> across the chasm (click the glowing wisps or press <strong>D / →</strong>) to gather all 3 Spirit Wisps.`;
+    actionBtn.textContent = `Collect Next Wisp (${collected}/3)`;
+  } else if (!s.gateOpen) {
+    chips[0].classList.add('done'); chips[1].classList.add('done'); chips[2].classList.add('current');
+    promptEl.innerHTML = '<strong>Step 3 / 3:</strong> All 3 Wisps gathered! Click the <strong>Twin Gate Switch</strong> by the iron portcullis to synchronize both partners and open the sanctuary gate.';
+    actionBtn.textContent = 'Open Twin-Rune Gate';
+  } else {
+    chips.forEach(c => c.classList.add('done'));
+    promptEl.innerHTML = '<strong>✦ Sanctuary Cleared!</strong> Both partners harmonized light and shadow to open the ancient moonlit gate. Switch to <strong>02 Hidden Rooms</strong> or replay anytime.';
+    actionBtn.textContent = 'Next Game: Hidden Rooms →';
+  }
+}
+
+function advanceForestStep() {
+  const s = forestState;
+  if (!s.lanternLit) {
+    s.lanternLit = true;
+    s.partnerA.tx = 295;
+    SFX.ignite();
+    spawnForestBurst(310, 445, '#f6c973', 28);
+  } else if (!s.bridgeDown) {
+    s.activePartner = 'A';
+    s.partnerA.tx = 420;
+    s.bridgeDown = true;
+    SFX.bridge();
+    spawnForestBurst(420, 520, '#5eead4', 24);
+  } else if (s.wisps.some(w => !w.collected)) {
+    s.activePartner = 'B';
+    const nextW = s.wisps.find(w => !w.collected);
+    s.partnerB.tx = nextW.x;
+    nextW.collected = true;
+    SFX.wisp(s.wisps.filter(w => w.collected).length - 1);
+    spawnForestBurst(nextW.x, nextW.y, '#7dd3fc', 26);
+  } else if (!s.gateOpen) {
+    s.activePartner = 'B';
+    s.partnerB.tx = 985;
+    s.gateOpen = true;
+    SFX.gate();
+    spawnForestBurst(1085, 420, '#e4c17a', 40);
+    spawnForestBurst(985, 515, '#5eead4', 24);
+  } else {
+    document.querySelector('.switch-tab[data-game="rooms"]').click();
+    return;
+  }
+  updateForestHUD();
+}
+
+function resetForest() {
+  SFX.click();
+  const s = forestState;
+  s.lanternLit = false; s.lanternGlow = 0;
+  s.bridgeDown = false; s.bridgeProg = 0;
+  s.gateOpen = false; s.gateProg = 0;
+  s.activePartner = 'A';
+  s.partnerA = { x: 170, tx: 170, y: 515 };
+  s.partnerB = { x: 245, tx: 245, y: 515 };
+  s.wisps.forEach(w => w.collected = false);
+  s.particles = [];
+  updateForestHUD();
+}
+
+document.getElementById('forestActionBtn').addEventListener('click', advanceForestStep);
+document.getElementById('forestResetBtn').addEventListener('click', resetForest);
+document.getElementById('btnPartnerA').addEventListener('click', () => { SFX.click(); forestState.activePartner = 'A'; updateForestHUD(); });
+document.getElementById('btnPartnerB').addEventListener('click', () => { SFX.click(); forestState.activePartner = 'B'; updateForestHUD(); });
+
+fCanvas.addEventListener('click', (e) => {
+  const r = fCanvas.getBoundingClientRect();
+  const x = (e.clientX - r.left) * (1280 / r.width);
+  const y = (e.clientY - r.top) * (720 / r.height);
+  const s = forestState;
+
+  // Click Lantern
+  if (Math.hypot(x - 310, y - 445) < 62 && !s.lanternLit) {
+    advanceForestStep(); return;
+  }
+  // Click Bridge Rune
+  if (s.lanternLit && !s.bridgeDown && Math.hypot(x - 420, y - 515) < 62) {
+    advanceForestStep(); return;
+  }
+  // Click any Wisp
+  if (s.bridgeDown) {
+    for (const w of s.wisps) {
+      if (!w.collected && Math.hypot(x - w.x, y - w.y) < 55) {
+        s.activePartner = 'B';
+        s.partnerB.tx = w.x;
+        w.collected = true;
+        SFX.wisp(s.wisps.filter(ww => ww.collected).length - 1);
+        spawnForestBurst(w.x, w.y, '#7dd3fc', 26);
+        updateForestHUD();
+        return;
       }
     }
+  }
+  // Click Twin Gate Switch or Gate
+  if (s.wisps.every(w => w.collected) && !s.gateOpen && (Math.hypot(x - 985, y - 515) < 68 || (x > 1020 && x < 1160 && y > 310 && y < 540))) {
+    advanceForestStep(); return;
+  }
+  // Otherwise move active partner horizontally (respecting chasm if bridge is up)
+  const p = s.activePartner === 'A' ? s.partnerA : s.partnerB;
+  const maxRight = s.bridgeDown ? (s.gateOpen ? 1175 : 1015) : 455;
+  p.tx = Math.max(95, Math.min(maxRight, x));
+  SFX.click();
+});
 
-    clueSpots.forEach((btn, i) => {
-      btn.addEventListener('click', () => {
-        found.add(i);
-        btn.classList.add('is-found');
-        updateRoomUI(i);
-      });
-    });
-    document.getElementById('resetRoomBtn').addEventListener('click', () => {
-      found.clear();
-      clueSpots.forEach(b => b.classList.remove('is-found'));
-      updateRoomUI();
-    });
+window.addEventListener('keydown', (e) => {
+  if (activeGame !== 'forest') return;
+  const s = forestState;
+  const p = s.activePartner === 'A' ? s.partnerA : s.partnerB;
+  const maxRight = s.bridgeDown ? (s.gateOpen ? 1175 : 1015) : 455;
+  if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') {
+    p.tx = Math.min(maxRight, p.tx + 75);
+  } else if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') {
+    p.tx = Math.max(95, p.tx - 75);
+  } else if (e.key === 'e' || e.key === 'E' || e.key === ' ') {
+    e.preventDefault();
+    advanceForestStep();
+  }
+});
 
-    window.addEventListener('scroll', () => {
-      const docH = document.documentElement.scrollHeight - window.innerHeight;
-      document.getElementById('scrollProgress').style.width = (docH > 0 ? (window.scrollY / docH) * 100 : 0) + '%';
-    }, { passive: true });
-  </script>
+function drawSignpost(ctx, x, y, text, color = '#f6d186', bob = 0) {
+  ctx.save();
+  ctx.font = '600 13px "JetBrains Mono", monospace';
+  const tw = ctx.measureText(text).width;
+  const pw = tw + 24, ph = 28;
+  const px = Math.max(16, Math.min(1264 - pw, x - pw / 2));
+  const py = y - 38 + bob;
+  ctx.fillStyle = 'rgba(14, 12, 10, 0.88)';
+  ctx.strokeStyle = color; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 999); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#fff9ec'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(text, px + pw / 2, py + ph / 2 + 1);
+  // Downward pointer arrow
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x - 6, py + ph + 3); ctx.lineTo(x + 6, py + ph + 3); ctx.lineTo(x, py + ph + 11);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+function drawPine(ctx, x, baseY, h, w, color) {
+  // Textured pine trunk
+  ctx.fillStyle = '#120e0b';
+  ctx.fillRect(x - w * 0.06, baseY - h * 0.28, w * 0.12, h * 0.30);
+  ctx.fillStyle = color;
+  for (let i = 0; i < 5; i++) {
+    const ty = baseY - h + i * (h * 0.18);
+    const bw = w * (0.34 + i * 0.18);
+    ctx.beginPath();
+    ctx.moveTo(x, ty);
+    ctx.quadraticCurveTo(x - bw * 0.22, ty + h * 0.16, x - bw / 2, ty + h * 0.27);
+    ctx.quadraticCurveTo(x, ty + h * 0.21, x + bw / 2, ty + h * 0.27);
+    ctx.quadraticCurveTo(x + bw * 0.22, ty + h * 0.16, x, ty);
+    ctx.closePath();
+    ctx.fill();
+    // Subtle moonlight rim highlight along right bough edge
+    ctx.strokeStyle = 'rgba(220, 232, 245, 0.09)'; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(x, ty); ctx.quadraticCurveTo(x + bw * 0.22, ty + h * 0.16, x + bw / 2, ty + h * 0.27); ctx.stroke();
+  }
+}
+
+function renderForest() {
+  const s = forestState;
+  s.t += 0.016;
+  s.lanternGlow += ((s.lanternLit ? 1 : 0) - s.lanternGlow) * 0.05;
+  s.bridgeProg += ((s.bridgeDown ? 1 : 0) - s.bridgeProg) * 0.07;
+  s.gateProg += ((s.gateOpen ? 1 : 0) - s.gateProg) * 0.045;
+
+  // Smooth partner movement & auto-collect wisps when walking over them
+  s.partnerA.x += (s.partnerA.tx - s.partnerA.x) * 0.1;
+  s.partnerB.x += (s.partnerB.tx - s.partnerB.x) * 0.1;
+  if (s.bridgeDown) {
+    s.wisps.forEach((w, idx) => {
+      if (!w.collected && Math.abs(s.partnerB.x - w.x) < 38) {
+        w.collected = true;
+        SFX.wisp(idx);
+        spawnForestBurst(w.x, w.y, '#7dd3fc', 24);
+        updateForestHUD();
+      }
+    });
+  }
+
+  const ctx = fCtx;
+  // Twilight Sky
+  const sky = ctx.createLinearGradient(0, 0, 0, 560);
+  sky.addColorStop(0, '#060c1a');
+  sky.addColorStop(0.52, '#0e1d30');
+  sky.addColorStop(1, '#172b38');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, 1280, 720);
+
+  // Stars
+  s.stars.forEach(st => {
+    const a = 0.3 + 0.55 * Math.sin(s.t * 1.8 + st.p);
+    ctx.fillStyle = `rgba(235, 244, 255, ${a})`;
+    ctx.beginPath(); ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2); ctx.fill();
+  });
+
+  // Moon & Halo
+  const moonG = ctx.createRadialGradient(960, 130, 14, 960, 130, 210);
+  moonG.addColorStop(0, 'rgba(246, 236, 206, 0.95)');
+  moonG.addColorStop(0.18, 'rgba(220, 232, 245, 0.32)');
+  moonG.addColorStop(1, 'rgba(220, 232, 245, 0)');
+  ctx.fillStyle = moonG; ctx.beginPath(); ctx.arc(960, 130, 210, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#fbf6e8'; ctx.beginPath(); ctx.arc(960, 130, 34, 0, Math.PI * 2); ctx.fill();
+
+  // Volumetric God-rays from Moon
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  for (let i = 0; i < 3; i++) {
+    const rg = ctx.createLinearGradient(960, 130, 520 + i * 240, 620);
+    rg.addColorStop(0, 'rgba(180, 215, 240, 0.08)');
+    rg.addColorStop(1, 'rgba(180, 215, 240, 0)');
+    ctx.fillStyle = rg;
+    ctx.beginPath();
+    ctx.moveTo(920 + i * 25, 130);
+    ctx.lineTo(1000 + i * 25, 130);
+    ctx.lineTo(580 + i * 250, 650);
+    ctx.lineTo(440 + i * 250, 650);
+    ctx.closePath();
+    ctx.fill();
+  }
+  ctx.restore();
+
+  // Far Mountain Ridge
+  ctx.fillStyle = '#0c1826';
+  ctx.beginPath();
+  ctx.moveTo(0, 540); ctx.lineTo(160, 350); ctx.lineTo(380, 420); ctx.lineTo(640, 310);
+  ctx.lineTo(900, 400); ctx.lineTo(1140, 325); ctx.lineTo(1280, 385); ctx.lineTo(1280, 600); ctx.lineTo(0, 600);
+  ctx.closePath(); ctx.fill();
+
+  // Parallax Forest Pines (Back & Mid layers)
+  for (let x = 35; x < 1280; x += 92) {
+    const sway = Math.sin(s.t * 0.9 + x * 0.02) * 3;
+    drawPine(ctx, x + sway, 540, 175 + (x % 65), 76, '#0a1622');
+  }
+  for (let x = 75; x < 1280; x += 135) {
+    const sway = Math.sin(s.t * 1.15 + x * 0.03) * 4;
+    drawPine(ctx, x + sway, 548, 225 + (x % 55), 98, '#08121b');
+  }
+
+  // Glowing Chasm Water below
+  const waterG = ctx.createLinearGradient(460, 550, 460, 720);
+  waterG.addColorStop(0, '#071522'); waterG.addColorStop(1, '#0e2d3d');
+  ctx.fillStyle = waterG; ctx.fillRect(460, 545, 220, 175);
+  for (let i = 0; i < 7; i++) {
+    const wy = 585 + i * 18;
+    const wx = 485 + Math.sin(s.t * 2 + i) * 14;
+    ctx.fillStyle = 'rgba(125, 211, 252, 0.16)';
+    ctx.fillRect(wx, wy, 145 - i * 8, 2);
+  }
+
+  // Left & Right Mossy Cliffs
+  ctx.fillStyle = '#111a23';
+  ctx.fillRect(0, 535, 470, 185);
+  ctx.fillRect(670, 535, 610, 185);
+  // Moss Rim
+  ctx.fillStyle = '#1f443d';
+  ctx.fillRect(0, 531, 472, 10);
+  ctx.fillRect(668, 531, 612, 10);
+
+  // Collapsible Rune Drawbridge across Chasm (470 -> 670)
+  ctx.save();
+  ctx.translate(470, 536);
+  const angle = -Math.PI * 0.44 * (1 - s.bridgeProg);
+  ctx.rotate(angle);
+  ctx.fillStyle = s.bridgeProg > 0.7 ? '#6c4f33' : '#4a3726';
+  ctx.fillRect(0, -6, 202, 14);
+  for (let bx = 12; bx < 195; bx += 22) {
+    ctx.fillStyle = 'rgba(228, 193, 122, 0.35)';
+    ctx.fillRect(bx, -4, 14, 3);
+  }
+  ctx.restore();
+
+  // Ancient Stone Pillar + Brass Lantern (x=310)
+  ctx.fillStyle = '#252d3a';
+  ctx.fillRect(298, 462, 24, 72);
+  ctx.fillStyle = '#384354';
+  ctx.fillRect(290, 456, 40, 10);
+  // Lantern Housing
+  ctx.strokeStyle = '#c89e52'; ctx.lineWidth = 3;
+  ctx.strokeRect(300, 424, 20, 30);
+  ctx.fillStyle = s.lanternLit ? '#ffd884' : 'rgba(255, 216, 132, 0.18)';
+  ctx.fillRect(303, 427, 14, 24);
+  if (!s.lanternLit) {
+    const pulse = 0.5 + 0.5 * Math.sin(s.t * 4);
+    ctx.strokeStyle = `rgba(228, 193, 122, ${0.35 + pulse * 0.55})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(310, 439, 28 + pulse * 8, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  // Lantern Volumetric Warm Light + Enchanted Post-Lit Sanctuary Ambiance
+  if (s.lanternGlow > 0.01) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'screen';
+    const lg = ctx.createRadialGradient(310, 439, 10, 310, 439, 460 * s.lanternGlow);
+    lg.addColorStop(0, `rgba(255, 214, 125, ${0.52 * s.lanternGlow})`);
+    lg.addColorStop(0.42, `rgba(235, 170, 82, ${0.22 * s.lanternGlow})`);
+    lg.addColorStop(1, 'rgba(235, 165, 75, 0)');
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.arc(310, 439, 460 * s.lanternGlow, 0, Math.PI * 2); ctx.fill();
+
+    // Soft Emerald-Gold Aurora Ribbon awakening in the upper sky once lantern is lit
+    const aur = ctx.createLinearGradient(120, 85, 1120, 260);
+    aur.addColorStop(0, 'rgba(94, 234, 212, 0)');
+    aur.addColorStop(0.35, `rgba(94, 234, 212, ${0.14 * s.lanternGlow})`);
+    aur.addColorStop(0.68, `rgba(228, 193, 122, ${0.12 * s.lanternGlow})`);
+    aur.addColorStop(1, 'rgba(125, 211, 252, 0)');
+    ctx.fillStyle = aur;
+    ctx.beginPath();
+    ctx.moveTo(0, 175 + Math.sin(s.t * 0.8) * 16);
+    ctx.bezierCurveTo(360, 75 + Math.cos(s.t * 0.7) * 22, 820, 220 + Math.sin(s.t * 0.9) * 18, 1280, 130);
+    ctx.lineTo(1280, 280); ctx.lineTo(0, 280); ctx.closePath(); ctx.fill();
+
+    // Warm Golden Rim Highlight along both mossy cliff ledges
+    ctx.fillStyle = `rgba(246, 206, 128, ${0.42 * s.lanternGlow})`;
+    ctx.fillRect(0, 530, 472, 3);
+    ctx.fillRect(668, 530, 612, 3);
+    ctx.restore();
+  }
+
+  // Bridge Rune Pad (x=420) — visible once lantern is lit
+  if (s.lanternLit) {
+    const active = s.bridgeDown;
+    ctx.fillStyle = active ? 'rgba(94, 234, 212, 0.9)' : 'rgba(228, 193, 122, 0.8)';
+    ctx.fillRect(395, 527, 50, 7);
+    const rg = ctx.createRadialGradient(420, 526, 2, 420, 526, 48);
+    rg.addColorStop(0, active ? 'rgba(94, 234, 212, 0.45)' : 'rgba(228, 193, 122, 0.35)');
+    rg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(420, 526, 48, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 3 Floating Spirit Wisps
+  s.wisps.forEach(w => {
+    if (w.collected) return;
+    const wy = w.y + Math.sin(s.t * 2.8 + w.phase) * 9;
+    const wg = ctx.createRadialGradient(w.x, wy, 2, w.x, wy, 36);
+    wg.addColorStop(0, 'rgba(186, 230, 253, 0.95)');
+    wg.addColorStop(0.35, 'rgba(56, 189, 248, 0.42)');
+    wg.addColorStop(1, 'rgba(56, 189, 248, 0)');
+    ctx.fillStyle = wg; ctx.beginPath(); ctx.arc(w.x, wy, 36, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(w.x, wy, 5.5, 0, Math.PI * 2); ctx.fill();
+  });
+
+  // Twin Gate Switch (x=985)
+  const wispsDone = s.wisps.every(w => w.collected);
+  ctx.fillStyle = s.gateOpen ? '#5eead4' : (wispsDone ? '#e4c17a' : '#334155');
+  ctx.fillRect(962, 527, 46, 7);
+  if (wispsDone && !s.gateOpen) {
+    const p = 0.5 + 0.5 * Math.sin(s.t * 4.5);
+    ctx.strokeStyle = `rgba(228, 193, 122, ${0.4 + p * 0.6})`;
+    ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(985, 524, 24 + p * 8, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  // Ancient Stone Arch & Iron Portcullis Gate (x=1085)
+  // Glowing clearing behind gate
+  const clearG = ctx.createRadialGradient(1105, 440, 15, 1105, 440, 130);
+  clearG.addColorStop(0, `rgba(110, 231, 183, ${0.22 + s.gateProg * 0.55})`);
+  clearG.addColorStop(1, 'rgba(110, 231, 183, 0)');
+  ctx.fillStyle = clearG; ctx.beginPath(); ctx.arc(1105, 440, 130, 0, Math.PI * 2); ctx.fill();
+
+  // Arch Stone Pillars
+  ctx.fillStyle = '#242c38';
+  ctx.fillRect(1048, 330, 22, 205);
+  ctx.fillRect(1140, 330, 22, 205);
+  ctx.beginPath();
+  ctx.arc(1105, 345, 57, Math.PI, 0);
+  ctx.lineWidth = 22; ctx.strokeStyle = '#2d3748'; ctx.stroke();
+
+  // Moving Iron Portcullis Bars
+  const lift = s.gateProg * 155;
+  ctx.save();
+  ctx.beginPath(); ctx.rect(1070, 330, 70, 205); ctx.clip();
+  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 5;
+  for (let gx = 1080; gx <= 1130; gx += 16) {
+    ctx.beginPath(); ctx.moveTo(gx, 335 - lift); ctx.lineTo(gx, 535 - lift); ctx.stroke();
+  }
+  for (let gy = 370; gy <= 510; gy += 45) {
+    ctx.beginPath(); ctx.moveTo(1070, gy - lift); ctx.lineTo(1140, gy - lift); ctx.stroke();
+  }
+  ctx.restore();
+
+  // Golden Harmony Beam when gate opens
+  if (s.gateProg > 0.05) {
+    ctx.save();
+    ctx.strokeStyle = `rgba(228, 193, 122, ${0.55 * s.gateProg})`;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.moveTo(s.partnerA.x, s.partnerA.y - 26);
+    ctx.quadraticCurveTo((s.partnerA.x + s.partnerB.x) / 2, 390, s.partnerB.x, s.partnerB.y - 26);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Draw Partner A (Light · Sculpted Cloak, Hood, Lantern Staff) & Partner B (Shadow · Flowing Cloak, Crescent Aura)
+  function drawPartner(p, color, glow, label, isActive) {
+    const bob = Math.sin(s.t * 3.2 + (label === 'A' ? 0 : 2)) * 2.5;
+    const g = ctx.createRadialGradient(p.x, p.y - 24 + bob, 4, p.x, p.y - 24 + bob, 50);
+    g.addColorStop(0, glow); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y - 24 + bob, 50, 0, Math.PI * 2); ctx.fill();
+
+    // Flowing layered cloak silhouette with shadow fold
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.moveTo(p.x - 9, p.y - 46 + bob);
+    ctx.quadraticCurveTo(p.x - 19, p.y - 22 + bob, p.x - 17, p.y);
+    ctx.quadraticCurveTo(p.x, p.y + 4, p.x + 17, p.y);
+    ctx.quadraticCurveTo(p.x + 19, p.y - 22 + bob, p.x + 9, p.y - 46 + bob);
+    ctx.closePath(); ctx.fill();
+
+    // Inner cloak drape highlight
+    ctx.fillStyle = 'rgba(255,255,255,0.22)';
+    ctx.beginPath();
+    ctx.moveTo(p.x - 4, p.y - 42 + bob);
+    ctx.lineTo(p.x - 9, p.y - 2);
+    ctx.lineTo(p.x + 2, p.y - 2);
+    ctx.closePath(); ctx.fill();
+
+    // Hooded head & glowing eyes
+    ctx.fillStyle = '#1c1917';
+    ctx.beginPath(); ctx.arc(p.x, p.y - 50 + bob, 11.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = color; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(p.x, p.y - 50 + bob, 11.5, Math.PI * 0.9, Math.PI * 2.1); ctx.stroke();
+    ctx.fillStyle = '#fff9ec';
+    ctx.beginPath(); ctx.arc(p.x - 3.5, p.y - 50 + bob, 1.9, 0, Math.PI * 2); ctx.arc(p.x + 3.5, p.y - 50 + bob, 1.9, 0, Math.PI * 2); ctx.fill();
+
+    // Partner A carries a glowing lantern staff; Partner B has a floating crescent wisp
+    if (label === 'A') {
+      ctx.strokeStyle = '#c89e52'; ctx.lineWidth = 2.4;
+      ctx.beginPath(); ctx.moveTo(p.x + 16, p.y); ctx.lineTo(p.x + 19, p.y - 56 + bob); ctx.stroke();
+      ctx.fillStyle = '#ffd884'; ctx.beginPath(); ctx.arc(p.x + 19, p.y - 58 + bob, 4.5, 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.strokeStyle = '#8ab895'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(p.x - 18, p.y - 44 + bob, 6, 0.4, Math.PI * 1.6); ctx.stroke();
+    }
+
+    // Active Indicator Label
+    if (isActive) {
+      ctx.fillStyle = color;
+      ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.textAlign = 'center';
+      ctx.fillText(label === 'A' ? 'PARTNER A' : 'PARTNER B', p.x, p.y - 72 + bob);
+    }
+  }
+  drawPartner(s.partnerA, '#d98e54', 'rgba(217,142,84,0.42)', 'A', s.activePartner === 'A');
+  drawPartner(s.partnerB, '#8ab895', 'rgba(138,184,149,0.42)', 'B', s.activePartner === 'B');
+
+  // Unmistakable Floating In-World Visual Signpost pointing at the EXACT next objective!
+  const signBob = Math.sin(s.t * 4) * 5;
+  if (!s.lanternLit) {
+    drawSignpost(ctx, 310, 405, 'STEP 1 · CLICK LANTERN', '#f6d186', signBob);
+  } else if (!s.bridgeDown) {
+    drawSignpost(ctx, 420, 492, 'STEP 2 · CLICK BRIDGE RUNE', '#8ab895', signBob);
+  } else if (s.wisps.some(w => !w.collected)) {
+    const nw = s.wisps.find(w => !w.collected);
+    drawSignpost(ctx, nw.x, nw.y - 18, 'CLICK SPIRIT WISP', '#93c5fd', signBob);
+  } else if (!s.gateOpen) {
+    drawSignpost(ctx, 985, 488, 'STEP 3 · CLICK GATE SWITCH', '#f6d186', signBob);
+  }
+
+  // Atmospheric Mist Overlay (fades away dramatically when lantern is lit!)
+  const mistAlpha = 0.56 * (1 - s.lanternGlow * 0.88);
+  if (mistAlpha > 0.02) {
+    const mg = ctx.createLinearGradient(0, 260, 0, 620);
+    mg.addColorStop(0, `rgba(7, 13, 24, ${mistAlpha * 0.45})`);
+    mg.addColorStop(1, `rgba(10, 20, 32, ${mistAlpha})`);
+    ctx.fillStyle = mg; ctx.fillRect(0, 0, 1280, 720);
+  }
+
+  // Floating Fireflies
+  s.fireflies.forEach(f => {
+    f.x = (f.x + f.vx + 1280) % 1280;
+    f.y += f.vy + Math.sin(s.t * 1.4 + f.p) * 0.15;
+    const a = 0.25 + 0.65 * Math.abs(Math.sin(s.t * 1.6 + f.p));
+    ctx.fillStyle = `rgba(246, 224, 150, ${a})`;
+    ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+  });
+
+  // Burst Particles
+  for (let i = s.particles.length - 1; i >= 0; i--) {
+    const pt = s.particles[i];
+    pt.x += pt.vx; pt.y += pt.vy; pt.vy += 0.05; pt.life -= 0.024;
+    if (pt.life <= 0) { s.particles.splice(i, 1); continue; }
+    ctx.globalAlpha = pt.life;
+    ctx.fillStyle = pt.color;
+    ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  requestAnimationFrame(renderForest);
+}
+
+// =========================================================================
+// GAME 2: HIDDEN ROOMS — MIDNIGHT STUDY (Volumetric Flashlight & Vault)
+// =========================================================================
+const rCanvas = document.getElementById('roomCanvas');
+const rCtx = rCanvas.getContext('2d');
+
+const roomState = {
+  t: 0,
+  mx: 640, my: 360,
+  tx: 640, ty: 360,
+  uvMode: false,
+  hintPulse: 0,
+  vaultOpen: false,
+  vaultProg: 0,
+  dials: [0, 0, 0],
+  clues: [
+    { id: 0, name: 'Libra Oil Painting', digit: '4', x: 560, y: 245, r: 78, found: false },
+    { id: 1, name: 'Stopped Pocket Watch', digit: '1', x: 355, y: 468, r: 50, found: false },
+    { id: 2, name: 'Leather Field Journal', digit: '2', x: 750, y: 472, r: 58, found: false }
+  ],
+  lensPos: { x: 565, y: 475, r: 48 },
+  vaultPos: { x: 1095, y: 390, w: 150, h: 255 },
+  rain: Array.from({ length: 58 }, () => ({ x: 95 + Math.random() * 195, y: 95 + Math.random() * 270, len: 12 + Math.random() * 18, sp: 5 + Math.random() * 5 })),
+  dust: Array.from({ length: 75 }, () => ({ x: Math.random() * 1280, y: Math.random() * 680, r: 0.8 + Math.random() * 1.9, vx: (Math.random() - 0.5) * 0.28, vy: -0.1 - Math.random() * 0.25, p: Math.random() * 6 }))
+};
+
+function updateRoomHUD() {
+  const s = roomState;
+  const foundCount = s.clues.filter(c => c.found).length;
+  document.getElementById('nbCount').textContent = `${foundCount} / 3`;
+  s.clues.forEach((c, i) => {
+    const slot = document.getElementById(`slot${i}`);
+    slot.classList.toggle('found', c.found);
+    slot.innerHTML = `${c.found ? c.digit : '?'}<span>${['Frame', 'Watch', 'Journal'][i]}</span>`;
+  });
+
+  const chips = document.querySelectorAll('#roomSteps .step-chip');
+  chips.forEach(c => c.classList.remove('current', 'done'));
+  const promptEl = document.getElementById('roomPrompt');
+  const openBtn = document.getElementById('openVaultBtn');
+
+  if (!s.uvMode) {
+    chips[0].classList.add('current');
+    openBtn.style.display = 'none';
+    promptEl.innerHTML = '<strong>Step 1 / 3:</strong> Sweep the flashlight across the dark study. Spot the metallic glint on the <strong>center oak desk</strong> and click the <strong>Brass UV Lens</strong>.';
+  } else if (foundCount < 3) {
+    chips[0].classList.add('done'); chips[1].classList.add('current');
+    openBtn.style.display = 'none';
+    promptEl.innerHTML = `<strong>Step 2 / 3 (${foundCount}/3 Clues):</strong> Golden UV Lens active! Shine your beam onto the <strong>Oil Painting</strong>, <strong>Pocket Watch</strong>, and <strong>Leather Journal</strong> and click each glowing digit.`;
+  } else if (!s.vaultOpen) {
+    chips[0].classList.add('done'); chips[1].classList.add('done'); chips[2].classList.add('current');
+    openBtn.style.display = 'inline-flex';
+    promptEl.innerHTML = '<strong>Step 3 / 3:</strong> Code <strong>4 - 1 - 2</strong> logged in Detective Notebook! Click the <strong>Study Vault Door</strong> on the right (or button) to dial the combination.';
+  } else {
+    chips.forEach(c => c.classList.add('done'));
+    openBtn.style.display = 'none';
+    promptEl.innerHTML = '<strong>✦ Secret Vault Unlocked!</strong> Warm light floods the midnight study, revealing Jasper’s hidden blueprint chamber. Both Personal Projects are complete!';
+  }
+}
+
+rCanvas.addEventListener('pointermove', (e) => {
+  const r = rCanvas.getBoundingClientRect();
+  roomState.tx = (e.clientX - r.left) * (1280 / r.width);
+  roomState.ty = (e.clientY - r.top) * (720 / r.height);
+});
+
+rCanvas.addEventListener('click', (e) => {
+  const r = rCanvas.getBoundingClientRect();
+  const x = (e.clientX - r.left) * (1280 / r.width);
+  const y = (e.clientY - r.top) * (720 / r.height);
+  const s = roomState;
+
+  if (!s.uvMode && Math.hypot(x - s.lensPos.x, y - s.lensPos.y) < 62) {
+    s.uvMode = true;
+    SFX.ignite();
+    updateRoomHUD();
+    return;
+  }
+  if (s.uvMode && !s.vaultOpen) {
+    for (const c of s.clues) {
+      if (!c.found && Math.hypot(x - c.x, y - c.y) < c.r) {
+        c.found = true;
+        SFX.clue();
+        updateRoomHUD();
+        return;
+      }
+    }
+    // Click Vault Door
+    if (x > 1015 && x < 1185 && y > 250 && y < 560) {
+      SFX.click();
+      document.getElementById('vaultModal').classList.add('open');
+      return;
+    }
+  }
+});
+
+document.getElementById('roomHintBtn').addEventListener('click', () => {
+  SFX.click();
+  roomState.hintPulse = 1.0;
+});
+document.getElementById('openVaultBtn').addEventListener('click', () => {
+  SFX.click();
+  document.getElementById('vaultModal').classList.add('open');
+});
+document.getElementById('closeSecretBtn')?.addEventListener('click', () => {
+  SFX.click();
+  document.getElementById('secretLetterModal')?.classList.remove('open');
+});
+document.getElementById('vaultCloseBtn').addEventListener('click', () => {
+  SFX.click();
+  document.getElementById('vaultModal').classList.remove('open');
+});
+
+document.querySelectorAll('.dial-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const idx = Number(btn.dataset.dial);
+    roomState.dials[idx] = (roomState.dials[idx] + 1) % 10;
+    SFX.click();
+    btn.firstChild.nodeValue = String(roomState.dials[idx]);
+  });
+});
+
+document.getElementById('vaultUnlockBtn').addEventListener('click', () => {
+  const code = roomState.dials.join('');
+  const msg = document.getElementById('vaultMsg');
+  if (code === '412') {
+    roomState.vaultOpen = true;
+    SFX.unlock();
+    msg.style.color = '#5eead4';
+    msg.textContent = '✓ Tumblers aligned — Vault Unlocked!';
+    setTimeout(() => {
+      document.getElementById('vaultModal').classList.remove('open');
+      updateRoomHUD();
+      setTimeout(() => document.getElementById('secretLetterModal')?.classList.add('open'), 650);
+    }, 520);
+  } else {
+    SFX.error();
+    msg.style.color = '#f87171';
+    msg.textContent = `Code ${roomState.dials.join('-')} rejected. Check your Detective Notebook!`;
+  }
+});
+
+document.getElementById('roomResetBtn').addEventListener('click', () => {
+  SFX.click();
+  const s = roomState;
+  s.uvMode = false; s.vaultOpen = false; s.vaultProg = 0; s.dials = [0, 0, 0];
+  s.clues.forEach(c => c.found = false);
+  document.querySelectorAll('.dial-btn').forEach(b => b.firstChild.nodeValue = '0');
+  document.getElementById('vaultMsg').textContent = 'Hint: Sweep the UV beam across Painting, Watch & Journal.';
+  document.getElementById('vaultMsg').style.color = '#5eead4';
+  document.getElementById('vaultModal').classList.remove('open');
+  updateRoomHUD();
+});
+
+function renderRoom() {
+  const s = roomState;
+  s.t += 0.016;
+  s.mx += (s.tx - s.mx) * 0.16;
+  s.my += (s.ty - s.my) * 0.16;
+  s.hintPulse = Math.max(0, s.hintPulse - 0.015);
+  s.vaultProg += ((s.vaultOpen ? 1 : 0) - s.vaultProg) * 0.045;
+
+  const ctx = rCtx;
+
+  // 1. Rich Antique Mahogany Study Wall & Wainscoting
+  const wallG = ctx.createLinearGradient(0, 0, 0, 560);
+  wallG.addColorStop(0, '#18131a');
+  wallG.addColorStop(0.6, '#23191d');
+  wallG.addColorStop(1, '#1a1113');
+  ctx.fillStyle = wallG; ctx.fillRect(0, 0, 1280, 560);
+
+  // Subtle Vertical Wood Paneling
+  ctx.strokeStyle = 'rgba(255, 220, 175, 0.05)'; ctx.lineWidth = 2;
+  for (let wx = 40; wx < 1280; wx += 84) {
+    ctx.beginPath(); ctx.moveTo(wx, 0); ctx.lineTo(wx, 560); ctx.stroke();
+  }
+  // Hardwood Floor
+  const flG = ctx.createLinearGradient(0, 540, 0, 720);
+  flG.addColorStop(0, '#1d1411'); flG.addColorStop(1, '#0d0908');
+  ctx.fillStyle = flG; ctx.fillRect(0, 540, 1280, 180);
+
+  // 2. Tall Gothic Rainy Window (Left)
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(95, 375); ctx.lineTo(95, 165);
+  ctx.quadraticCurveTo(192, 62, 290, 165); ctx.lineTo(290, 375); ctx.closePath();
+  ctx.fillStyle = '#0c192b'; ctx.fill();
+  ctx.clip();
+  // Soft Moonlit Night Cloud Glow outside window
+  const wg = ctx.createRadialGradient(210, 155, 10, 210, 155, 160);
+  wg.addColorStop(0, 'rgba(155, 195, 235, 0.34)'); wg.addColorStop(1, 'rgba(12, 25, 43, 0)');
+  ctx.fillStyle = wg; ctx.fillRect(90, 70, 210, 310);
+  // Animated Diagonal Raindrops
+  ctx.strokeStyle = 'rgba(180, 215, 250, 0.35)'; ctx.lineWidth = 1.2;
+  s.rain.forEach(rn => {
+    rn.y += rn.sp; rn.x -= rn.sp * 0.22;
+    if (rn.y > 380) { rn.y = 85; rn.x = 110 + Math.random() * 210; }
+    ctx.beginPath(); ctx.moveTo(rn.x, rn.y); ctx.lineTo(rn.x - rn.len * 0.22, rn.y + rn.len); ctx.stroke();
+  });
+  ctx.restore();
+  // Window Mullions & Arch Frame
+  ctx.strokeStyle = '#382a26'; ctx.lineWidth = 8;
+  ctx.beginPath(); ctx.moveTo(95, 375); ctx.lineTo(95, 165); ctx.quadraticCurveTo(192, 62, 290, 165); ctx.lineTo(290, 375); ctx.closePath(); ctx.stroke();
+  ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(192, 115); ctx.lineTo(192, 375); ctx.moveTo(95, 250); ctx.lineTo(290, 250); ctx.stroke();
+
+  // 3. Ornate Gold-Framed Oil Painting ("Libra Nocturne" — Clue #1: Digit 4)
+  ctx.fillStyle = '#5e4524'; ctx.fillRect(462, 158, 196, 168);
+  ctx.strokeStyle = '#c89e52'; ctx.lineWidth = 5; ctx.strokeRect(466, 162, 188, 160);
+  const pg = ctx.createLinearGradient(472, 168, 648, 316);
+  pg.addColorStop(0, '#0f1b2e'); pg.addColorStop(1, '#261a24');
+  ctx.fillStyle = pg; ctx.fillRect(472, 168, 176, 148);
+  // Painted Libra Balance Scale Motif
+  ctx.strokeStyle = 'rgba(228, 193, 122, 0.65)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(520, 240); ctx.lineTo(600, 240); ctx.moveTo(560, 212); ctx.lineTo(560, 275); ctx.stroke();
+
+  // 4. Antique Bookshelf (Right-Center)
+  ctx.fillStyle = '#281b17'; ctx.fillRect(735, 130, 195, 340);
+  ctx.strokeStyle = '#473026'; ctx.lineWidth = 4; ctx.strokeRect(735, 130, 195, 340);
+  const bookColors = ['#5b2129', '#1e3a4c', '#4a3a22', '#263c2d', '#3e2742'];
+  for (let row = 0; row < 4; row++) {
+    const sy = 195 + row * 72;
+    ctx.fillStyle = '#3b261f'; ctx.fillRect(740, sy, 185, 8);
+    for (let bx = 748; bx < 912; bx += 18) {
+      ctx.fillStyle = bookColors[(bx + row) % bookColors.length];
+      ctx.fillRect(bx, sy - 48 + (bx % 9), 14, 48 - (bx % 9));
+    }
+  }
+
+  // 5. Heavy Iron-Bound Study Vault Door (Far Right: x=1020..1170)
+  ctx.fillStyle = '#141923'; ctx.fillRect(1020, 260, 150, 280);
+  // Golden Chamber Light inside Vault when unlocked!
+  if (s.vaultProg > 0.01) {
+    const vg = ctx.createRadialGradient(1095, 395, 12, 1095, 395, 240 * s.vaultProg);
+    vg.addColorStop(0, `rgba(255, 224, 140, ${0.95 * s.vaultProg})`);
+    vg.addColorStop(0.5, `rgba(228, 193, 122, ${0.35 * s.vaultProg})`);
+    vg.addColorStop(1, 'rgba(228, 193, 122, 0)');
+    ctx.fillStyle = vg; ctx.fillRect(920, 190, 350, 420);
+  }
+  // Swinging Vault Door Panel
+  const doorW = Math.max(24, 150 * (1 - s.vaultProg * 0.82));
+  ctx.fillStyle = '#252c38'; ctx.fillRect(1020, 260, doorW, 280);
+  ctx.strokeStyle = '#c89e52'; ctx.lineWidth = 4; ctx.strokeRect(1024, 264, Math.max(16, doorW - 8), 272);
+  if (s.vaultProg < 0.5) {
+    ctx.strokeStyle = '#e4c17a'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(1020 + doorW * 0.55, 400, 24, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(1020 + doorW * 0.55 - 16, 400); ctx.lineTo(1020 + doorW * 0.55 + 16, 400); ctx.stroke();
+  }
+
+  // 6. Carved Oak Study Desk (Center Foreground)
+  ctx.fillStyle = '#33211a'; ctx.fillRect(275, 452, 575, 22);
+  ctx.fillStyle = '#241712'; ctx.fillRect(295, 474, 48, 125); ctx.fillRect(782, 474, 48, 125);
+  ctx.fillStyle = '#1b110d'; ctx.fillRect(343, 474, 439, 92);
+
+  // Desk Artifacts:
+  // (a) Stopped Pocket Watch (x=355, y=468) — Clue #2: Digit 1
+  ctx.fillStyle = '#d4af6a'; ctx.beginPath(); ctx.arc(355, 464, 18, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#f8f4e8'; ctx.beginPath(); ctx.arc(355, 464, 13, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(355, 464); ctx.lineTo(355, 455); ctx.moveTo(355, 464); ctx.lineTo(362, 464); ctx.stroke();
+
+  // (b) Brass UV Magnifying Lens (x=565, y=475) — Step 1 Item
+  if (!s.uvMode) {
+    ctx.strokeStyle = '#e4c17a'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(565, 462, 16, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = 'rgba(167, 139, 250, 0.28)'; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(576, 473); ctx.lineTo(596, 492); ctx.stroke();
+  }
+
+  // (c) Leather Field Journal (x=750, y=472) — Clue #3: Digit 2
+  ctx.fillStyle = '#5c2b29'; ctx.fillRect(712, 448, 76, 28);
+  ctx.fillStyle = '#e7dcc8'; ctx.fillRect(716, 452, 68, 5);
+
+  // 7. Hidden Glowing UV Cipher Digits (ONLY visible when UV Mode is active & beam is near!)
+  if (s.uvMode) {
+    s.clues.forEach(c => {
+      const dist = Math.hypot(s.mx - c.x, s.my - c.y);
+      const vis = c.found ? 0.95 : Math.max(0, 1 - dist / 215);
+      if (vis > 0.04) {
+        ctx.save();
+        ctx.font = '600 34px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.shadowColor = c.found ? '#5eead4' : '#c084fc';
+        ctx.shadowBlur = 18;
+        ctx.fillStyle = c.found ? `rgba(94, 234, 212, ${vis})` : `rgba(233, 213, 255, ${vis})`;
+        ctx.fillText(c.digit, c.x, c.y);
+        ctx.restore();
+      }
+    });
+  }
+
+  // 8. TRUE NOCTURNAL DARKNESS MASK WITH REAL-TIME VOLUMETRIC FLASHLIGHT CONE
+  const darkAlpha = Math.max(0.18, 0.94 * (1 - s.vaultProg * 0.85));
+  const beamR = s.uvMode ? 245 : 195;
+  const maskG = ctx.createRadialGradient(s.mx, s.my, 18, s.mx, s.my, beamR);
+  maskG.addColorStop(0, 'rgba(3, 5, 10, 0.02)');
+  maskG.addColorStop(0.55, `rgba(3, 5, 10, ${darkAlpha * 0.42})`);
+  maskG.addColorStop(1, `rgba(3, 5, 10, ${darkAlpha})`);
+  ctx.fillStyle = maskG;
+  ctx.fillRect(0, 0, 1280, 720);
+
+  // Subtle Warm / UV Beam Rim Tint
+  ctx.save();
+  ctx.globalCompositeOperation = 'screen';
+  const rimG = ctx.createRadialGradient(s.mx, s.my, 8, s.mx, s.my, beamR);
+  rimG.addColorStop(0, s.uvMode ? 'rgba(186, 150, 255, 0.16)' : 'rgba(255, 224, 165, 0.14)');
+  rimG.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = rimG; ctx.beginPath(); ctx.arc(s.mx, s.my, beamR, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  // Floating Dust Motes visible ONLY inside the Flashlight Cone!
+  s.dust.forEach(d => {
+    d.x = (d.x + d.vx + 1280) % 1280;
+    d.y = (d.y + d.vy + 680) % 680;
+    const dist = Math.hypot(d.x - s.mx, d.y - s.my);
+    if (dist < beamR * 0.92) {
+      const a = (1 - dist / (beamR * 0.92)) * (0.35 + 0.45 * Math.sin(s.t * 2.5 + d.p));
+      ctx.fillStyle = s.uvMode ? `rgba(220, 200, 255, ${a})` : `rgba(255, 232, 185, ${a})`;
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+    }
+  });
+
+  // Subtle Glint + Clear Floating Signpost on Next Target (so player ALWAYS knows where to look/click!)
+  const pulse = 0.5 + 0.5 * Math.sin(s.t * 3.8);
+  const glintBoost = 0.35 + s.hintPulse * 0.65;
+  const rBob = Math.sin(s.t * 3.8) * 4;
+  if (!s.uvMode) {
+    drawGlint(ctx, s.lensPos.x, s.lensPos.y - 10, pulse * glintBoost, '#f6d186');
+    drawSignpost(ctx, s.lensPos.x, s.lensPos.y - 26, 'STEP 1 · CLICK UV LENS', '#f6d186', rBob);
+  } else if (s.clues.some(c => !c.found)) {
+    const nextClue = s.clues.find(c => !c.found);
+    s.clues.forEach(c => {
+      if (!c.found && (s.hintPulse > 0.05 || Math.hypot(s.mx - c.x, s.my - c.y) < 280)) {
+        drawGlint(ctx, c.x, c.y, pulse * Math.max(0.5, glintBoost), '#c084fc');
+      }
+    });
+    if (nextClue) drawSignpost(ctx, nextClue.x, nextClue.y - 24, `CLICK CLUE · ${nextClue.name.toUpperCase()}`, '#d8b4fe', rBob);
+  } else if (!s.vaultOpen) {
+    drawGlint(ctx, 1095, 400, pulse * Math.max(0.6, glintBoost), '#8ab895');
+    drawSignpost(ctx, 1095, 250, 'STEP 3 · CLICK VAULT (4-1-2)', '#8ab895', rBob);
+  }
+
+  requestAnimationFrame(renderRoom);
+}
+
+function drawGlint(ctx, x, y, alpha, color) {
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, alpha);
+  ctx.strokeStyle = color; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.arc(x, y, 16 + alpha * 10, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = '#fff';
+  ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+
+updateForestHUD();
+updateRoomHUD();
+renderForest();
+renderRoom();
+</script>
 </body>
 </html>
