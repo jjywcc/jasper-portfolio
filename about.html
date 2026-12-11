@@ -567,7 +567,7 @@ function animate(now) {
     const el = labelEls[i];
     if (p.z > 1) { el.style.opacity = '0'; }
     else {
-      el.style.left = `${Math.max(24, Math.min(w - 175, (p.x * 0.5 + 0.5) * w))}px`;
+      el.style.left = `${Math.max(24, Math.min(w - 225, (p.x * 0.5 + 0.5) * w))}px`;
       el.style.top  = `${Math.max(74, Math.min(h - 48, (-p.y * 0.5 + 0.5) * h))}px`;
       el.style.opacity = '1';
       el.classList.toggle('lit', smoothScroll >= i - 0.12);

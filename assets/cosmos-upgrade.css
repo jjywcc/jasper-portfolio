@@ -1240,6 +1240,16 @@ body.orbital-world #spatialSubtitle {
   font-size: 10.5px;
   cursor: pointer;
 }
+/* Prevent top nav pill & Contact button overlap on medium laptops (769px - 1180px) + clear Ask Jasper pill */
+@media (max-width: 1180px) and (min-width: 769px) {
+  #spatialCompass {
+    top: 68px !important;
+    max-width: calc(100vw - 36px) !important;
+  }
+}
+body.orbital-world #spatialHUD {
+  bottom: 74px !important;
+}
 /* Mobile Layout Overhaul: MUST stay after desktop rules so mobile gets full 100% width! */
 .live-code-tabs button.is-on {
   background: rgba(56, 189, 248, 0.22);
