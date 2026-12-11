@@ -138,6 +138,7 @@ body.revealed #starfieldCanvas{opacity:1}body.revealed{background:#010207}
 <div id="splash"><div class="mark">Jasper.</div><div class="bar"><s id="bar"></s></div><div class="tag">Personal Notes 2026</div><div class="splash-load" id="loadProgress" role="status">Preparing the portrait…</div><button class="skip" data-skip>Skip</button></div><div id="dot" aria-hidden="true"></div>
 <noscript><div style="position:fixed;inset:0;z-index:400;background:#000;padding:100px 30px">Jasper’s portfolio. <a href="sitemap.html">Explore all pages using the site map.</a></div></noscript>
 <script src="assets/profile-inline.js"></script>
+<script src="assets/galaxy-engine-offline.js"></script>
 <script>
 if(location.protocol==='file:'){
  window.__OFFLINE_PROPS_PROMISE__=new Promise(resolve=>{
@@ -716,33 +717,12 @@ try{
 if(!coarse.matches&&matchMedia('(hover:hover)').matches){const dot=document.querySelector('#dot');let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;function move(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;dot.style.transform=`translate3d(${cx}px,${cy}px,0)`;if(Math.abs(mx-cx)+Math.abs(my-cy)>.1)rafCursor=requestAnimationFrame(move);else rafCursor=0;}document.addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;const glow=document.querySelector('#pointerGlow');glow.style.left=mx+'px';glow.style.top=my+'px';dot.style.opacity='1';if(e.target.closest('a,button,.grid-card'))dot.classList.add('wide');else if(e.target.closest('#stage')===null)dot.classList.remove('wide');if(!rafCursor)rafCursor=requestAnimationFrame(move);});document.addEventListener('pointerleave',()=>dot.style.opacity='0');}
 if(directSection){const node=spatialNodes[selected];spatial.x=spatial.tx=node.yaw;spatial.y=spatial.ty=node.pitch;setTimeout(finishIntro,300);}
 
-// 6-Galaxy Dynamic Cosmic Engine (inline offline-safe + works on both file:// & https://!)
+// Restore FULL 6-Galaxy Dynamic Cosmic Engine (works natively on BOTH https:// and file://!)
 {
- const sky=document.querySelector('#starfieldCanvas'),ctx=sky.getContext('2d');
- const palettes=[[130,175,235],[166,191,217],[110,185,168],[162,145,212],[214,148,118],[228,193,122]];
- let sw=0,sh=0,stars=[];
- const resizeSky=()=>{sw=innerWidth;sh=innerHeight;const d=Math.min(devicePixelRatio||1,1.5);sky.width=sw*d;sky.height=sh*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:320},()=>({x:Math.random()*sw,y:Math.random()*sh,r:Math.random()*1.55+.35,a:Math.random()*.65+.25,p:Math.random()*6.28,sp:.4+Math.random()*1.2,depth:.3+Math.random()*.9}));};
- resizeSky();addEventListener('resize',resizeSky);
- function drawSky(now){
-  requestAnimationFrame(drawSky);
-  if(chapterOpen)return;
-  ctx.clearRect(0,0,sw,sh);
-  const col=palettes[selected%palettes.length]||palettes[0];
-  const ox=Math.sin(spatial.x*1.2)*sw*.14,oy=Math.sin(spatial.y*1.2)*sh*.09;
-  const neb=ctx.createRadialGradient(sw*.5+ox,sh*.45+oy,30,sw*.5+ox,sh*.45+oy,Math.max(sw,sh)*.72);
-  neb.addColorStop(0,`rgba(${col[0]},${col[1]},${col[2]},0.20)`);
-  neb.addColorStop(.52,`rgba(${col[0]},${col[1]},${col[2]},0.06)`);
-  neb.addColorStop(1,'rgba(2,4,8,0)');
-  ctx.fillStyle=neb;ctx.fillRect(0,0,sw,sh);
-  const px=(spatial.x*65)%sw,py=(spatial.y*45)%sh;
-  for(const s of stars){
-   const x=((s.x-px*s.depth)%sw+sw)%sw,y=((s.y-py*s.depth)%sh+sh)%sh;
-   const al=s.a*(.62+.38*Math.sin(now*.0014*s.sp+s.p));
-   ctx.fillStyle=`rgba(238,244,255,${al})`;
-   ctx.beginPath();ctx.arc(x,y,s.r,0,6.283);ctx.fill();
-  }
+ const sky=document.querySelector('#starfieldCanvas');
+ if(window.mountGalaxyEngine){
+  window.mountGalaxyEngine(sky,()=>({chapter:selected,progress:spatial.x+spatial.y*1.4,paused:chapterOpen}));
  }
- requestAnimationFrame(drawSky);
 }
 {
  const canvas=document.querySelector('#portalCanvas'),ctx=canvas.getContext('2d'),skip=document.querySelector('#skipFlight'),caption=document.querySelector('#flightCaption'),eye=document.querySelector('#enterEye .eye-picture');
