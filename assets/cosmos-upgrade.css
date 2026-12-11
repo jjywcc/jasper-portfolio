@@ -984,6 +984,10 @@ body::after {
 #chapterJourney .gamepad-hud {
   display: none !important;
 }
+/* Restore vivid animated starry sky background on the main 3D portrait stage */
+body.revealed #starfieldCanvas {
+  opacity: 0.92 !important;
+}
 /* Global Uniform Lining-Nums Typography (digits & letters always identical cap-height!) */
 html, body, h1, h2, h3, h4, p, li, button, a, span, strong {
   font-variant-numeric: lining-nums tabular-nums !important;
