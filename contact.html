@@ -138,24 +138,24 @@
         <span class="save-status" id="saveStatus">✓ Auto-Save Active</span>
       </div>
 
-      <form id="contactForm">
+      <form id="contactForm" novalidate>
         <div class="form-grid">
           <div class="field">
             <label for="fName">Your Name</label>
-            <input id="fName" type="text" placeholder="e.g. Prof. Lee" required>
+            <input id="fName" type="text" maxlength="80" autocomplete="name" placeholder="e.g. Prof. Lee" required>
           </div>
           <div class="field">
             <label for="fEmail">Your Email</label>
-            <input id="fEmail" type="email" placeholder="name@university.edu" required>
+            <input id="fEmail" type="email" maxlength="120" autocomplete="email" placeholder="name@university.edu" required>
           </div>
         </div>
         <div class="field">
           <label for="fSubject">Subject</label>
-          <input id="fSubject" type="text" placeholder="e.g. CIS222 E-Portfolio Feedback" required>
+          <input id="fSubject" type="text" maxlength="140" placeholder="e.g. CIS222 E-Portfolio Feedback" required>
         </div>
         <div class="field">
           <label for="fMessage">Message</label>
-          <textarea id="fMessage" placeholder="Write your message here — your draft is saved automatically..." required></textarea>
+          <textarea id="fMessage" maxlength="2000" placeholder="Write your message here — your draft is saved automatically..." required></textarea>
         </div>
 
         <div class="actions">
@@ -167,10 +167,10 @@
         </div>
       </form>
 
-      <div class="feedback" id="feedbackBox"></div>
+      <div class="feedback" id="feedbackBox" role="status" aria-live="polite"></div>
 
       <div class="direct-foot">
-        <span>Saint Francis University · Hong Kong</span>
+        <span>Saint Francis University · Hong Kong · Input Sanitized &amp; Zero Tracking</span>
         <span>Recipient: a15034071711@gmail.com</span>
       </div>
     </section>
@@ -207,16 +207,40 @@ function saveDraft() {
 
 [fName, fEmail, fSubject, fMessage].forEach(el => el.addEventListener('input', saveDraft));
 
+function sanitizeInput(str) {
+  return String(str || '').replace(/[<>]/g, '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+}
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+}
+
 function buildEmailText() {
-  return `From: ${fName.value.trim()} (${fEmail.value.trim()})\n\n${fMessage.value.trim()}`;
+  return `From: ${sanitizeInput(fName.value)} (${sanitizeInput(fEmail.value)})\n\n${sanitizeInput(fMessage.value)}`;
 }
 
 document.getElementById('contactForm').addEventListener('submit', (e) => {
   e.preventDefault();
+  const cleanName = sanitizeInput(fName.value);
+  const cleanEmail = sanitizeInput(fEmail.value);
+  const cleanSub = sanitizeInput(fSubject.value);
+  const cleanMsg = sanitizeInput(fMessage.value);
+
+  if (!cleanName || !cleanEmail || !cleanSub || !cleanMsg) {
+    feedbackBox.textContent = 'Please complete all fields (Name, Email, Subject, and Message) before sending.';
+    feedbackBox.classList.add('show');
+    return;
+  }
+  if (!isValidEmail(cleanEmail)) {
+    feedbackBox.textContent = 'Please enter a valid email address (e.g. name@university.edu).';
+    feedbackBox.classList.add('show');
+    fEmail.focus();
+    return;
+  }
   saveDraft();
-  const sub = encodeURIComponent(fSubject.value.trim() || 'Message from Jasper Portfolio');
+  const sub = encodeURIComponent(cleanSub || 'Message from Jasper Portfolio');
   const body = encodeURIComponent(buildEmailText());
-  feedbackBox.textContent = '✓ Message saved & ready! Opening your email app addressed to a15034071711@gmail.com...';
+  feedbackBox.textContent = '✓ Validated, sanitized & saved! Opening your email app addressed to a15034071711@gmail.com...';
   feedbackBox.classList.add('show');
   window.location.href = `mailto:a15034071711@gmail.com?subject=${sub}&body=${body}`;
 });
