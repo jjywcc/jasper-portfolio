@@ -1233,8 +1233,32 @@ body.orbital-world #spatialSubtitle {
   font-size: 10.5px;
   cursor: pointer;
 }
+/* Mobile Layout Overhaul: MUST stay after desktop rules so mobile gets full 100% width! */
 .live-code-tabs button.is-on {
   background: rgba(56, 189, 248, 0.22);
   border-color: #38bdf8;
   color: #fff;
+}
+@media (max-width: 768px) {
+  #chapterJourney #journeyStage,
+  #chapterJourney[data-copy-side=left] #journeyStage,
+  #chapterJourney:not([data-copy-side=left]) #journeyStage {
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    top: 66px !important;
+    height: 41dvh !important;
+    bottom: auto !important;
+  }
+  #chapterJourney #journeyCopy,
+  #chapterJourney[data-copy-side=left] #journeyCopy,
+  #chapterJourney:not([data-copy-side=left]) #journeyCopy {
+    left: 18px !important;
+    right: 18px !important;
+    width: calc(100% - 36px) !important;
+    top: calc(41dvh + 72px) !important;
+    bottom: 78px !important;
+    max-height: none !important;
+    padding: 8px 4px 16px !important;
+  }
 }
