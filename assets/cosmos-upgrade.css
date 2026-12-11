@@ -1139,13 +1139,16 @@ body.orbital-world #spatialSubtitle {
 .key-hint-pill {
   display: inline-block;
   margin: 10px 0 6px;
-  padding: 6px 12px;
+  padding: 5px 11px;
   border-radius: 999px;
-  background: rgba(201, 174, 126, 0.12);
-  border: 1px solid rgba(201, 174, 126, 0.42);
-  color: #e8d2a0;
+  background: rgba(201, 174, 126, 0.06);
+  border: 1px solid rgba(201, 174, 126, 0.20);
+  color: rgba(232, 210, 160, 0.62);
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+}
+#clueHoverTip {
+  opacity: 0.68 !important;
 }
 
 /* 13. v14 UI/UX Pro Max Redesign: Whisper-Quiet Micro Hover Pill + High-Contrast Editorial Hierarchy */

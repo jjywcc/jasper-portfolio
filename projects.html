@@ -669,20 +669,20 @@ window.addEventListener('keydown', (e) => {
 
 function drawSignpost(ctx, x, y, text, color = '#f6d186', bob = 0) {
   ctx.save();
-  ctx.font = '600 13px "JetBrains Mono", monospace';
+  ctx.globalAlpha = 0.56;
+  ctx.font = '500 11.5px "JetBrains Mono", monospace';
   const tw = ctx.measureText(text).width;
-  const pw = tw + 24, ph = 28;
+  const pw = tw + 20, ph = 24;
   const px = Math.max(16, Math.min(1264 - pw, x - pw / 2));
-  const py = y - 38 + bob;
-  ctx.fillStyle = 'rgba(14, 12, 10, 0.88)';
-  ctx.strokeStyle = color; ctx.lineWidth = 1.6;
+  const py = y - 34 + bob;
+  ctx.fillStyle = 'rgba(14, 12, 10, 0.68)';
+  ctx.strokeStyle = color; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.roundRect(px, py, pw, ph, 999); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#fff9ec'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#f2ece1'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(text, px + pw / 2, py + ph / 2 + 1);
-  // Downward pointer arrow
   ctx.fillStyle = color;
   ctx.beginPath();
-  ctx.moveTo(x - 6, py + ph + 3); ctx.lineTo(x + 6, py + ph + 3); ctx.lineTo(x, py + ph + 11);
+  ctx.moveTo(x - 4, py + ph + 3); ctx.lineTo(x + 4, py + ph + 3); ctx.lineTo(x, py + ph + 8);
   ctx.closePath(); ctx.fill();
   ctx.restore();
 }
