@@ -12,13 +12,14 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
       --bg: #03050a;
-      --glass: rgba(11, 15, 24, 0.78);
+      --glass: rgba(11, 15, 24, 0.8);
       --border: rgba(226, 234, 245, 0.12);
-      --border-hi: rgba(230, 213, 184, 0.45);
+      --border-hi: rgba(230, 213, 184, 0.48);
       --ink: #f3f5f8;
       --muted: rgba(226, 234, 245, 0.74);
       --star: #e6d5b8;
       --silver: #a8bfd8;
+      --emerald: #5eead4;
       --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --mono: 'JetBrains Mono', monospace;
     }
@@ -46,32 +47,48 @@
 
     .center-wrap {
       flex: 1; display: flex; align-items: center; justify-content: center;
-      padding: 48px clamp(18px, 4vw, 44px) 72px;
+      padding: 40px clamp(18px, 4vw, 44px) 72px;
     }
     .contact-card {
-      width: min(680px, 100%);
-      padding: clamp(28px, 4.5vw, 48px);
+      width: min(720px, 100%);
+      padding: clamp(26px, 4vw, 44px);
       border-radius: 26px;
       background: var(--glass); backdrop-filter: blur(22px);
       border: 1px solid var(--border);
       box-shadow: 0 28px 80px rgba(0,0,0,0.6);
     }
-    .id-row { display: flex; align-items: center; gap: 18px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
-    .id-row img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; object-position: 62% 28%; border: 1.5px solid var(--border-hi); }
-    .id-row small { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--star); margin-bottom: 5px; }
-    .id-row h1 { font-size: clamp(28px, 4vw, 38px); font-weight: 600; letter-spacing: -0.025em; }
-
-    .lead { font-size: 16px; line-height: 1.72; color: var(--muted); margin-bottom: 26px; }
-
-    .email-box {
-      padding: 20px 22px; border-radius: 16px; margin-bottom: 22px;
-      background: rgba(230, 213, 184, 0.08); border: 1px solid var(--border-hi);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    .id-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 22px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+    .id-left { display: flex; align-items: center; gap: 16px; }
+    .id-left img { width: 66px; height: 66px; border-radius: 50%; object-fit: cover; object-position: 62% 28%; border: 1.5px solid var(--border-hi); }
+    .id-left small { display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--star); margin-bottom: 4px; }
+    .id-left h1 { font-size: clamp(26px, 3.6vw, 34px); font-weight: 600; letter-spacing: -0.025em; }
+    .save-status {
+      font-family: var(--mono); font-size: 11px; color: var(--emerald);
+      padding: 5px 11px; border-radius: 999px;
+      background: rgba(94, 234, 212, 0.08); border: 1px solid rgba(94, 234, 212, 0.28);
     }
-    .email-addr { font-family: var(--mono); font-size: clamp(14px, 2.2vw, 18px); color: #fff; font-weight: 500; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    /* Interactive Auto-Saving Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+    .field { display: flex; flex-direction: column; gap: 7px; margin-bottom: 16px; }
+    .form-grid .field { margin-bottom: 0; }
+    .field label { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); }
+    .field input, .field textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      background: rgba(5, 8, 15, 0.72); border: 1px solid var(--border);
+      color: #fff; font-family: var(--sans); font-size: 14.5px; line-height: 1.5;
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .field input:focus, .field textarea:focus {
+      border-color: var(--border-hi);
+      box-shadow: 0 0 0 3px rgba(230, 213, 184, 0.12);
+    }
+
+    .actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
-      padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 600; cursor: pointer;
+      padding: 11px 20px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer;
       border: 1px solid var(--border); background: rgba(255,255,255,0.06); color: #fff;
       transition: all 0.2s;
     }
@@ -79,17 +96,21 @@
     .btn.primary { background: var(--star); color: #0c0e14; border-color: transparent; }
     .btn.primary:hover { filter: brightness(1.06); color: #0c0e14; }
 
-    .info-list { list-style: none; border-top: 1px solid var(--border); }
-    .info-list li {
-      display: flex; justify-content: space-between; gap: 14px;
-      padding: 13px 0; border-bottom: 1px solid var(--border); font-size: 14.5px;
+    .feedback {
+      margin-top: 16px; padding: 13px 16px; border-radius: 12px; display: none;
+      background: rgba(94, 234, 212, 0.1); border: 1px solid rgba(94, 234, 212, 0.35);
+      color: var(--emerald); font-size: 13.5px; line-height: 1.55;
     }
-    .info-list li strong { color: #fff; font-weight: 500; }
-    .info-list li span { font-family: var(--mono); font-size: 12px; color: var(--silver); text-align: right; }
+    .feedback.show { display: block; }
 
-    @media (max-width: 600px) {
-      .info-list li { flex-direction: column; gap: 3px; }
-      .info-list li span { text-align: left; }
+    .direct-foot {
+      margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+      font-family: var(--mono); font-size: 11.5px; color: var(--silver);
+    }
+
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -100,47 +121,121 @@
 <div class="page-layer">
   <header class="topbar">
     <a class="back-btn" href="index.html">← Back to Orbit</a>
-    <div class="top-kicker">Direct Contact · Email</div>
+    <div class="top-kicker">Direct Contact · Message Form</div>
     <span style="width:90px;"></span>
   </header>
 
   <main class="center-wrap">
     <section class="contact-card">
       <div class="id-row">
-        <img src="assets/profile-me.jpg" alt="Jasper Avatar">
-        <div>
-          <small>Get In Touch · Hong Kong</small>
-          <h1>Contact Jasper</h1>
+        <div class="id-left">
+          <img src="assets/profile-me.jpg" alt="Jasper Avatar">
+          <div>
+            <small>a15034071711@gmail.com</small>
+            <h1>Send a Message to Jasper</h1>
+          </div>
         </div>
-      </div>
-      <p class="lead">Thank you for reviewing my CIS222 / CIS282 interactive e-portfolio. Feel free to reach out directly via email for coursework feedback, academic collaborations, or internships.</p>
-
-      <div class="email-box">
-        <div class="email-addr">a15034071711@gmail.com</div>
-        <div class="btn-row">
-          <a class="btn primary" href="mailto:a15034071711@gmail.com?subject=Jasper%20E-Portfolio%20Inquiry">Send Email</a>
-          <button class="btn" id="copyBtn" type="button">Copy Address</button>
-        </div>
+        <span class="save-status" id="saveStatus">✓ Auto-Save Active</span>
       </div>
 
-      <ul class="info-list">
-        <li><strong>University</strong><span>Saint Francis University, Hong Kong</span></li>
-        <li><strong>Programme</strong><span>BSc (Hons) Artificial Intelligence (Year 2)</span></li>
-        <li><strong>Languages</strong><span>English · Cantonese · Mandarin</span></li>
-        <li><strong>Online Portfolio</strong><span>jjywcc.github.io/jasper-portfolio</span></li>
-      </ul>
+      <form id="contactForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="fName">Your Name</label>
+            <input id="fName" type="text" placeholder="e.g. Prof. Lee" required>
+          </div>
+          <div class="field">
+            <label for="fEmail">Your Email</label>
+            <input id="fEmail" type="email" placeholder="name@university.edu" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fSubject">Subject</label>
+          <input id="fSubject" type="text" placeholder="e.g. CIS222 E-Portfolio Feedback" required>
+        </div>
+        <div class="field">
+          <label for="fMessage">Message</label>
+          <textarea id="fMessage" placeholder="Write your message here — your draft is saved automatically..." required></textarea>
+        </div>
+
+        <div class="actions">
+          <div class="btn-group">
+            <button class="btn primary" type="submit">Send Email Directly →</button>
+            <button class="btn" id="copyMsgBtn" type="button">Copy Message</button>
+          </div>
+          <button class="btn" id="clearBtn" type="button" style="opacity:0.75;">Clear Draft</button>
+        </div>
+      </form>
+
+      <div class="feedback" id="feedbackBox"></div>
+
+      <div class="direct-foot">
+        <span>Saint Francis University · Hong Kong</span>
+        <span>Recipient: a15034071711@gmail.com</span>
+      </div>
     </section>
   </main>
 </div>
 
 <script>
-document.getElementById('copyBtn').addEventListener('click', (e) => {
-  const b = e.currentTarget;
-  navigator.clipboard?.writeText('a15034071711@gmail.com').catch(() => {});
-  b.textContent = '✓ Copied!';
-  setTimeout(() => b.textContent = 'Copy Address', 2200);
+const KEY = 'jasper_contact_draft_v1';
+const fName = document.getElementById('fName');
+const fEmail = document.getElementById('fEmail');
+const fSubject = document.getElementById('fSubject');
+const fMessage = document.getElementById('fMessage');
+const saveStatus = document.getElementById('saveStatus');
+const feedbackBox = document.getElementById('feedbackBox');
+
+// Restore saved draft on load
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+  if (saved.name) fName.value = saved.name;
+  if (saved.email) fEmail.value = saved.email;
+  if (saved.subject) fSubject.value = saved.subject;
+  if (saved.message) fMessage.value = saved.message;
+  if (saved.name || saved.message) saveStatus.textContent = '✓ Saved Draft Restored';
+} catch (e) {}
+
+function saveDraft() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({
+      name: fName.value, email: fEmail.value, subject: fSubject.value, message: fMessage.value
+    }));
+    saveStatus.textContent = '✓ Draft Saved';
+  } catch (e) {}
+}
+
+[fName, fEmail, fSubject, fMessage].forEach(el => el.addEventListener('input', saveDraft));
+
+function buildEmailText() {
+  return `From: ${fName.value.trim()} (${fEmail.value.trim()})\n\n${fMessage.value.trim()}`;
+}
+
+document.getElementById('contactForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  saveDraft();
+  const sub = encodeURIComponent(fSubject.value.trim() || 'Message from Jasper Portfolio');
+  const body = encodeURIComponent(buildEmailText());
+  feedbackBox.textContent = '✓ Message saved & ready! Opening your email app addressed to a15034071711@gmail.com...';
+  feedbackBox.classList.add('show');
+  window.location.href = `mailto:a15034071711@gmail.com?subject=${sub}&body=${body}`;
 });
 
+document.getElementById('copyMsgBtn').addEventListener('click', (e) => {
+  const txt = `To: a15034071711@gmail.com\nSubject: ${fSubject.value}\n\n${buildEmailText()}`;
+  navigator.clipboard?.writeText(txt).catch(() => {});
+  e.currentTarget.textContent = '✓ Copied!';
+  setTimeout(() => e.currentTarget.textContent = 'Copy Message', 2000);
+});
+
+document.getElementById('clearBtn').addEventListener('click', () => {
+  fName.value = fEmail.value = fSubject.value = fMessage.value = '';
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  saveStatus.textContent = '✓ Draft Cleared';
+  feedbackBox.classList.remove('show');
+});
+
+// Subtle starry backdrop
 const c = document.getElementById('skyCanvas'), ctx = c.getContext('2d');
 let stars = [];
 function resize() {
