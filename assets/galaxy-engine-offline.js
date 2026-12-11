@@ -4,17 +4,17 @@
 
 const GALAXIES = [
   // 0: Personal Info — Sapphire & Ivory Logarithmic Spiral Galaxy
-  { bg0: '#0a1322', bg1: '#04060c', c1: [155, 184, 211], c2: [232, 224, 208], mode: 'spiral' },
+  { bg0: '#132b52', bg1: '#070e1d', c1: [120, 178, 255], c2: [242, 232, 210], mode: 'spiral' },
   // 1: Work Experience — Warm Champagne & Bronze Carina Dust Nebula
-  { bg0: '#1c140c', bg1: '#060506', c1: [208, 168, 114], c2: [164, 110, 74],  mode: 'nebula' },
-  // 2: Education — Muted Emerald Aurora & Precision Celestial Constellation
-  { bg0: '#0b1c19', bg1: '#040708', c1: [118, 178, 158], c2: [204, 224, 214], mode: 'aurora' },
-  // 3: Special Skills — Dusty Amethyst Pulsar & Concentric Orbital Waves
-  { bg0: '#140f20', bg1: '#05050a', c1: [166, 148, 202], c2: [122, 164, 204], mode: 'pulsar' },
-  // 4: Personal Projects — Alien Terracotta-Gold Horizon & Twin Crescent Moons
-  { bg0: '#1f1010', bg1: '#060508', c1: [216, 148, 128], c2: [216, 190, 134], mode: 'alien' },
+  { bg0: '#352210', bg1: '#0f0a07', c1: [242, 188, 114], c2: [204, 128, 76],  mode: 'nebula' },
+  // 2: Education — Emerald Aurora & Precision Celestial Constellation
+  { bg0: '#0e352d', bg1: '#050e0e', c1: [88, 224, 186],  c2: [204, 240, 228], mode: 'aurora' },
+  // 3: Special Skills — Amethyst Pulsar & Concentric Orbital Waves
+  { bg0: '#271742', bg1: '#0a0715', c1: [188, 146, 255], c2: [122, 188, 255], mode: 'pulsar' },
+  // 4: Personal Projects — Alien Terracotta-Gold Horizon & Ringed Planet
+  { bg0: '#381618', bg1: '#0e070b', c1: [245, 148, 124], c2: [245, 204, 134], mode: 'alien' },
   // 5: Achievements — Champagne Gold Celestial Crown & Starburst Bokeh
-  { bg0: '#1c180c', bg1: '#050507', c1: [224, 196, 134], c2: [244, 236, 218], mode: 'crown' },
+  { bg0: '#36290e', bg1: '#0e0b06', c1: [250, 210, 126], c2: [255, 244, 216], mode: 'crown' },
 ];
 
 window.mountGalaxyEngine = function mountGalaxyEngine(canvas, getState) {
@@ -85,6 +85,13 @@ window.mountGalaxyEngine = function mountGalaxyEngine(canvas, getState) {
     // Mode-specific dramatic cosmic geometry driven by scrollShift!
     ctx.save();
     if (g.mode === 'spiral') {
+      // Luminous galaxy core glow
+      const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, unit * 0.34);
+      core.addColorStop(0, `rgba(${r2},${g2},${b2},0.22)`);
+      core.addColorStop(0.45, `rgba(${r1},${g1},${b1},0.16)`);
+      core.addColorStop(1, 'transparent');
+      ctx.fillStyle = core;
+      ctx.beginPath(); ctx.arc(cx, cy, unit * 0.34, 0, Math.PI * 2); ctx.fill();
       // Rotating spiral nebula clouds
       for (let arm = 0; arm < 3; arm++) {
         const a0 = arm * (Math.PI * 2 / 3) + t * 0.35 + scrollShift * 0.85;
@@ -93,11 +100,11 @@ window.mountGalaxyEngine = function mountGalaxyEngine(canvas, getState) {
           const a = a0 + k * 0.38;
           const px = cx + Math.cos(a) * dist;
           const py = cy + Math.sin(a) * dist * 0.62;
-          const gr = ctx.createRadialGradient(px, py, 0, px, py, unit * 0.15);
-          gr.addColorStop(0, `rgba(${r1},${g1},${b1},0.075)`);
+          const gr = ctx.createRadialGradient(px, py, 0, px, py, unit * 0.17);
+          gr.addColorStop(0, `rgba(${r1},${g1},${b1},0.20)`);
           gr.addColorStop(1, 'transparent');
           ctx.fillStyle = gr;
-          ctx.beginPath(); ctx.arc(px, py, unit * 0.15, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(px, py, unit * 0.17, 0, Math.PI * 2); ctx.fill();
         }
       }
     } else if (g.mode === 'nebula') {
@@ -105,9 +112,9 @@ window.mountGalaxyEngine = function mountGalaxyEngine(canvas, getState) {
       for (let k = 0; k < 5; k++) {
         const px = w * (0.18 + k * 0.18) + Math.sin(scrollShift * 1.4 + k) * w * 0.16;
         const py = h * (0.35 + (k % 2) * 0.30) + Math.cos(scrollShift * 1.1 + k) * h * 0.12;
-        const rad = unit * (0.22 + (k % 3) * 0.08);
+        const rad = unit * (0.24 + (k % 3) * 0.08);
         const gr = ctx.createRadialGradient(px, py, 0, px, py, rad);
-        gr.addColorStop(0, `rgba(${k % 2 ? r1 : r2},${k % 2 ? g1 : g2},${k % 2 ? b1 : b2},0.11)`);
+        gr.addColorStop(0, `rgba(${k % 2 ? r1 : r2},${k % 2 ? g1 : g2},${k % 2 ? b1 : b2},0.25)`);
         gr.addColorStop(1, 'transparent');
         ctx.fillStyle = gr;
         ctx.beginPath(); ctx.arc(px, py, rad, 0, Math.PI * 2); ctx.fill();
@@ -120,8 +127,8 @@ window.mountGalaxyEngine = function mountGalaxyEngine(canvas, getState) {
           const y = h * (0.28 + b * 0.18) + Math.sin(x * 0.004 + t * 2.2 + scrollShift * 1.8 + b) * 75;
           if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
-        ctx.strokeStyle = `rgba(${r1},${g1},${b1},0.14)`;
-        ctx.lineWidth = 42 - b * 8;
+        ctx.strokeStyle = `rgba(${r1},${g1},${b1},0.28)`;
+        ctx.lineWidth = 48 - b * 8;
         ctx.stroke();
       }
     } else if (g.mode === 'pulsar') {
@@ -130,23 +137,23 @@ window.mountGalaxyEngine = function mountGalaxyEngine(canvas, getState) {
         const phase = (((k * 0.14 + t * 0.4 + scrollShift * 0.25) % 1) + 1) % 1;
         const rr = Math.max(1, phase * unit * 0.65);
         const fade = Math.max(0, 1 - phase);
-        ctx.strokeStyle = `rgba(${r1},${g1},${b1},${fade * 0.22})`;
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = `rgba(${r1},${g1},${b1},${fade * 0.42})`;
+        ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.ellipse(cx, cy, rr, rr * 0.56, scrollShift * 0.45, 0, Math.PI * 2); ctx.stroke();
       }
     } else if (g.mode === 'alien') {
-      // Distant alien ringed planet & twin crescent moons gliding across sky with scroll!
+      // Distant alien ringed planet gliding across sky with scroll!
       const px = w * 0.72 - scrollShift * w * 0.09;
       const py = h * 0.28 + Math.sin(scrollShift * 0.8) * 35;
-      const pr = Math.min(w, h) * 0.14;
+      const pr = Math.min(w, h) * 0.15;
       const pGr = ctx.createRadialGradient(px - pr * 0.35, py - pr * 0.35, pr * 0.1, px, py, pr);
-      pGr.addColorStop(0, `rgba(${r2},${g2},${b2},0.30)`);
-      pGr.addColorStop(0.65, `rgba(${r1},${g1},${b1},0.16)`);
-      pGr.addColorStop(1, 'rgba(6,5,8,0.02)');
+      pGr.addColorStop(0, `rgba(${r2},${g2},${b2},0.55)`);
+      pGr.addColorStop(0.65, `rgba(${r1},${g1},${b1},0.32)`);
+      pGr.addColorStop(1, 'rgba(14,7,11,0.04)');
       ctx.fillStyle = pGr;
       ctx.beginPath(); ctx.arc(px, py, pr, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = `rgba(${r2},${g2},${b2},0.22)`;
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = `rgba(${r2},${g2},${b2},0.46)`;
+      ctx.lineWidth = 2.4;
       ctx.beginPath(); ctx.ellipse(px, py, pr * 1.95, pr * 0.42, -0.28 + scrollShift * 0.12, 0, Math.PI * 2); ctx.stroke();
     } else if (g.mode === 'crown') {
       // Champagne gold radial celestial rays rotating gently with scroll
@@ -154,9 +161,9 @@ window.mountGalaxyEngine = function mountGalaxyEngine(canvas, getState) {
       ctx.rotate(t * 0.25 + scrollShift * 0.7);
       for (let i = 0; i < 18; i++) {
         const a = (i / 18) * Math.PI * 2;
-        ctx.strokeStyle = `rgba(${r1},${g1},${b1},${i % 2 ? 0.09 : 0.04})`;
-        ctx.lineWidth = i % 2 ? 2 : 1;
-        ctx.beginPath(); ctx.moveTo(Math.cos(a) * 60, Math.sin(a) * 60); ctx.lineTo(Math.cos(a) * unit * 0.6, Math.sin(a) * unit * 0.6); ctx.stroke();
+        ctx.strokeStyle = `rgba(${r1},${g1},${b1},${i % 2 ? 0.24 : 0.11})`;
+        ctx.lineWidth = i % 2 ? 2.4 : 1.2;
+        ctx.beginPath(); ctx.moveTo(Math.cos(a) * 60, Math.sin(a) * 60); ctx.lineTo(Math.cos(a) * unit * 0.65, Math.sin(a) * unit * 0.65); ctx.stroke();
       }
     }
     ctx.restore();
